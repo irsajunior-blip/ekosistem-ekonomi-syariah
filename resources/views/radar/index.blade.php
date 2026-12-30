@@ -42,11 +42,11 @@
                 </tr>
                 <tr>
                     <th scope="row">Nisab zakat penghasilan</th>
-                    <td>{{ $nisabPenghasilanBulanan ? 'Rp' . number_format($nisabPenghasilanBulanan, 0, ',', '.') : '—' }} per bulan — dihitung dari nisab tahunan setara 85 gram emas dibagi 12; penghasilan bulanan yang mencapai ambang ini dikenai zakat 2,5% dari penghasilan@if($zakatPenghasilanMinimal), setara {{ 'Rp' . number_format($zakatPenghasilanMinimal, 0, ',', '.') }} pada batas nisabnya@endif</td>
+                    <td>{{ $nisabPenghasilanBulanan ? 'Rp' . number_format($nisabPenghasilanBulanan, 0, ',', '.') : '—' }} per bulan — dihitung dari nisab tahunan setara 85 gram emas dibagi 12; penghasilan bulanan yang mencapai ambang ini dikenai zakat 2,5% dari penghasilan{{ $zakatPenghasilanMinimal ? ', setara Rp' . number_format($zakatPenghasilanMinimal, 0, ',', '.') . ' pada batas nisabnya' : '' }}</td>
                 </tr>
                 <tr>
                     <th scope="row">Pembaruan data</th>
-                    <td>Otomatis setiap hari pukul 07.30 WIB@if(\App\Data\Harian::diperbaruiTeks()); pembaruan terakhir {{ \App\Data\Harian::diperbaruiTeks() }}@endif</td>
+                    <td>Otomatis setiap hari pukul 07.30 WIB{{ \App\Data\Harian::diperbaruiTeks() ? '; pembaruan terakhir ' . \App\Data\Harian::diperbaruiTeks() : '' }}</td>
                 </tr>
             </tbody>
     </table>

@@ -35,7 +35,7 @@
         </div>
 </form>
 <div class="fb-jejak-hasil">
-    <p class="muted">Menampilkan <strong>{{ $entri->count() }}</strong> dari {{ $total }} entri@if($adaFilter) untuk filter yang dipilih@endif.</p>
+    <p class="muted">Menampilkan <strong>{{ $entri->count() }}</strong> dari {{ $total }} entri{{ $adaFilter ? ' untuk filter yang dipilih' : '' }}.</p>
     @if($adaFilter)
         <a class="fb-jejak-reset" href="{{ route('jejak.index') }}">Tampilkan semua entri</a>
     @endif
