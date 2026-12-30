@@ -1,0 +1,24 @@
+@extends('layouts.app')
+@section('title', 'Edukasi & Literasi — Ekosistem Ekonomi Syariah')
+@section('content')
+<h1 class="page-title">📚 Edukasi &amp; Literasi Ekonomi Syariah</h1>
+<p class="lead">Materi dasar untuk memahami prinsip dan akad ekonomi syariah.</p>
+<section class="grid">
+    @foreach($artikel as $a)
+        <article class="card">
+            <h3>{{ $a['judul'] }}</h3>
+            <p>{{ $a['ringkasan'] }}</p>
+            <a class="card-link" href="{{ route('edukasi.show', $a['slug']) }}">Baca materi →</a>
+        </article>
+    @endforeach
+</section>
+
+<h2 class="section-title">Glosarium Istilah</h2>
+<section class="panel">
+    <table class="table">
+        @foreach($glosarium as $g)
+            <tr><th>{{ $g['istilah'] }}</th><td>{{ $g['arti'] }}</td></tr>
+        @endforeach
+    </table>
+</section>
+@endsection

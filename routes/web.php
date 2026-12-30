@@ -1,0 +1,23 @@
+<?php
+use App\Http\Controllers\EdukasiController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\KeuanganController;
+use App\Http\Controllers\PasarController;
+use App\Http\Controllers\ZakatController;
+use App\Http\Controllers\ZiswafController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', [HomeController::class, 'index'])->name('home');
+
+Route::get('/kalkulator-zakat', [ZakatController::class, 'index'])->name('zakat.index');
+Route::post('/kalkulator-zakat', [ZakatController::class, 'hitung'])->name('zakat.hitung');
+
+Route::get('/ziswaf', [ZiswafController::class, 'index'])->name('ziswaf.index');
+
+Route::get('/keuangan-syariah', [KeuanganController::class, 'index'])->name('keuangan.index');
+Route::post('/keuangan-syariah/simulasi-murabahah', [KeuanganController::class, 'simulasiMurabahah'])->name('keuangan.murabahah');
+
+Route::get('/pasar-halal-umkm', [PasarController::class, 'index'])->name('pasar.index');
+
+Route::get('/edukasi', [EdukasiController::class, 'index'])->name('edukasi.index');
+Route::get('/edukasi/{slug}', [EdukasiController::class, 'show'])->name('edukasi.show');
