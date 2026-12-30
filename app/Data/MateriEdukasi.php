@@ -212,6 +212,30 @@ class MateriEdukasi
                 'contoh' => 'Platform mempertemukan pendana dan pelaku usaha dengan akad musyarakah dan nisbah tertulis di aplikasi.',
                 'sumber' => ['https://mui.or.id', 'https://ojk.go.id'],
             ],
+            [
+                'judul' => 'Investasi Syariah untuk Pemula', 'slug' => 'investasi-syariah-pemula',
+                'ringkasan' => 'Saham syariah, sukuk, dan reksa dana syariah: imbal hasil dari aktivitas riil, risiko ditanggung bersama, tanpa janji keuntungan pasti.',
+                'pengertian' => 'Investasi syariah menempatkan dana pada instrumen yang sesuai prinsip syariah: saham perusahaan yang masuk Daftar Efek Syariah, sukuk (surat berharga berbasis aset dan akad), dan reksa dana syariah yang portofolionya disaring dari usaha haram dan dibersihkan (cleansing) dari pendapatan nonhalal. Keuntungan tidak dijanjikan pasti; ia mengikuti kinerja aset dasar.',
+                'dalil' => [
+                    'QS Al-Hasyr [59]:7 — agar harta tidak hanya beredar di kalangan orang kaya saja.',
+                    'Fatwa DSN-MUI No. 20/DSN-MUI/IV/2001 tentang Pedoman Pelaksanaan Investasi untuk Reksa Dana Syariah; No. 41/DSN-MUI/III/2004 tentang Obligasi Syariah Ijarah (sukuk ijarah).',
+                ],
+                'penerapan' => 'Mulai dari tujuan dan dana darurat, pilih produk berizin OJK, baca prospektus dan akadnya, dan waspadai tawaran imbal hasil pasti yang tinggi: itu tanda bahaya, bukan investasi syariah.',
+                'contoh' => 'Pemula menyisihkan dana bulanan ke reksa dana syariah pasar uang, lalu naik ke sukuk ritel negara untuk tujuan jangka menengah.',
+                'sumber' => ['https://dsnmui.or.id', 'https://ojk.go.id', 'https://www.idx.co.id/id/idx-syariah/produk-syariah/'],
+            ],
+            [
+                'judul' => 'Aset Kripto dalam Pandangan Syariah', 'slug' => 'aset-kripto-syariah',
+                'ringkasan' => 'Menurut Ijtima Ulama MUI 2021: kripto sebagai mata uang haram; sebagai komoditas hanya sah bila memenuhi syarat sil\'ah, beraset dasar, dan bebas gharar, dharar, qimar.',
+                'pengertian' => 'Aset kripto adalah aset digital berbasis kriptografi. Keputusan Ijtima Ulama Komisi Fatwa MUI VII (November 2021) membedakan tiga hal: sebagai mata uang hukumnya haram karena gharar, dharar, dan bertentangan dengan UU Mata Uang; sebagai komoditas tidak sah diperjualbelikan bila mengandung gharar, dharar, qimar dan tidak memenuhi syarat sil\'ah; sah diperjualbelikan bila memenuhi syarat sil\'ah, memiliki underlying asset, dan bermanfaat jelas.',
+                'dalil' => [
+                    'QS Al-Maidah [5]:90 — larangan maysir (judi/untung-untungan).',
+                    'Keputusan Ijtima Ulama Komisi Fatwa MUI VII Tahun 2021 tentang Hukum Cryptocurrency.',
+                ],
+                'penerapan' => 'Jangan memakai kripto sebagai alat pembayaran di Indonesia, jangan mengejar koin spekulatif tanpa aset dasar, dan konsultasikan ke ulama/otoritas sebelum bertransaksi aset digital apa pun.',
+                'contoh' => 'Koin meme tanpa aset dasar dan manfaat jelas yang harganya digerakkan spekulasi termasuk pola yang dilarang keputusan tersebut.',
+                'sumber' => ['https://mui.or.id', 'https://dsnmui.or.id'],
+            ],
         ];
     }
 

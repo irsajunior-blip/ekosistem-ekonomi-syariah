@@ -10,26 +10,20 @@
     'kembali' => ['label' => 'Kembali ke Dashboard', 'url' => route('dashboard')],
 ])
 
-<section class="panel akun-kepala">
-  @include('partials.avatar', ['pengguna' => $user, 'kelas' => 'dash-avatar akun-avatar-besar'])
-  <div class="akun-kepala-teks">
-    <h1 class="page-title" style="margin:0">Pengaturan Akun</h1>
-    @if($user->memberIdLabel())<p class="akun-id">{{ $user->memberIdLabel() }}</p>@endif
-    <p class="muted akun-meta">
-      <span>{{ $user->name }}</span>
-      <span>{{ $user->email }}</span>
-      <span>{{ $user->hasVerifiedEmail() ? 'Email terverifikasi' : 'Email belum terverifikasi' }}</span>
-    </p>
-  </div>
-</section>
-
-@include('partials.akun-nav')
+<div class="akun-shell">
+@include('partials.akun-side')
+<div class="akun-utama">
+  <header class="akun-judul">
+    <p class="akun-eyebrow">Akun Saya</p>
+    <h1 class="page-title">Pengaturan</h1>
+    <p class="lead">Keamanan kata sandi, alamat email, dan pengelolaan akun Anda.</p>
+  </header>
 
 @if($errors->any())
   <div class="alert alert-error" role="alert"><ul>@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>
 @endif
 
-<section class="panel">
+<section class="panel akun-panel">
   <h2 style="margin-bottom:4px">Ubah Kata Sandi</h2>
   <p class="muted">
     Demi keamanan, kata sandi dapat diubah maksimal {{ $passwordInfo['maks'] }} kali dalam {{ $passwordInfo['jendela_hari'] }} hari.
@@ -63,7 +57,7 @@
   </form>
 </section>
 
-<section class="panel">
+<section class="panel akun-panel">
   <h2 style="margin-bottom:4px">Alamat Email</h2>
   <p class="muted">
     Email saat ini: <strong>{{ $user->email }}</strong>
@@ -82,16 +76,7 @@
   </form>
 </section>
 
-<section class="panel">
-  <h2 style="margin-bottom:4px">Profil dan Insight</h2>
-  <p class="muted">Ubah nama, bio, kota, dan foto profil, atau lihat ringkasan aktivitas akun Anda.</p>
-  <div class="akun-aksi-baris">
-    <a class="btn btn-primary" href="{{ route('akun.profil') }}">Ubah Profil</a>
-    <a class="btn btn-outline-dark" href="{{ route('akun.insight') }}">Lihat Insight</a>
-  </div>
-</section>
-
-<section class="panel" aria-label="Hapus akun">
+<section class="panel akun-panel akun-bahaya" aria-label="Hapus akun">
   <h2 style="margin-bottom:4px">Hapus Akun</h2>
   <p class="muted">Menghapus akun akan menghapus data pribadi Anda di portal ini, termasuk profil, riwayat zakat, skor kesiapan, dan pengingat haul. Tindakan ini tidak dapat dibatalkan.</p>
   <form method="post" action="{{ route('account.destroy') }}" class="form" onsubmit="return confirm('Hapus akun beserta seluruh data pribadi Anda?');">
@@ -102,4 +87,6 @@
     <button class="btn btn-outline-dark" type="submit">Hapus Akun Saya</button>
   </form>
 </section>
+</div>
+</div>
 @endsection

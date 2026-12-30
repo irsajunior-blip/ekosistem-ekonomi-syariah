@@ -100,6 +100,8 @@
 </div>
 </section>
 
+@include('partials.sponsor')
+
 <section class="section" aria-labelledby="judul-pilar">
 <h2 class="section-title" id="judul-pilar">Pilar Ekosistem</h2>
 <div class="grid grid-fitur">

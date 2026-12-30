@@ -60,29 +60,29 @@
 @media (min-width:860px){.dash-grid-2{grid-template-columns:1fr 1fr}}
 </style>
 
-<section class="panel">
-  <div class="dash-top">
-    <div class="dash-top-main">
-      @include('partials.avatar', ['pengguna' => $user, 'kelas' => 'dash-avatar'])
-      <div class="dash-top-teks">
-        <h1 class="page-title" style="margin:0">Assalamu'alaikum, {{ $user->name ?? 'Pengguna' }}</h1>
-        @if($user->memberIdLabel())<p class="akun-id">{{ $user->memberIdLabel() }}</p>@endif
-        @if(!empty($user->bio))<p class="akun-bio">{{ $user->bio }}</p>@endif
-        <p class="muted dash-meta" style="margin-bottom:0">
-          @if(!empty($user->city))<span>{{ $user->city }}</span>@endif
-          @if(!empty($user->email))<span>{{ $user->email }}</span>@endif
-          @if(!empty($user->created_at))<span>Anggota sejak {{ $user->created_at->translatedFormat('d F Y') }}</span>@endif
-        </p>
-      </div>
-    </div>
-    <form class="dash-logout" method="post" action="{{ route('logout') }}">
-      @csrf
-      <button class="btn btn-outline-dark" type="submit">Keluar dari Akun</button>
-    </form>
-  </div>
-</section>
-
-@include('partials.akun-nav')
+<div class="akun-shell">
+@include('partials.akun-side')
+<div class="akun-utama">
+  <header class="akun-judul">
+    <p class="akun-eyebrow">Dashboard</p>
+    <h1 class="page-title">Assalamu'alaikum, {{ $user->name ?? 'Pengguna' }}</h1>
+    <p class="lead">Skor kesiapan, pengingat haul, dan riwayat zakat Anda dalam satu pandangan.</p>
+  </header>
+  @isset($pengajuanKerjaSama)
+  <section class="panel akun-panel akun-admin" aria-label="Pengajuan kerja sama masuk">
+    <span class="badge">Pengelola</span>
+    <h2>Pengajuan Kerja Sama Masuk</h2>
+    @if($pengajuanKerjaSama->isEmpty())
+      <p class="muted" style="margin:0">Belum ada pengajuan sponsor atau kerja sama. Slot sponsor di beranda dan radar mengarah ke halaman <a href="{{ route('kerja-sama.index') }}">Kerja Sama</a>.</p>
+    @else
+      <ul class="akun-rincian">
+        @foreach($pengajuanKerjaSama as $k)
+          <li><span>{{ $k->nama }} · {{ $k->usaha }} · {{ $k->paket }}</span><strong>{{ $k->kontak }}</strong></li>
+        @endforeach
+      </ul>
+    @endif
+  </section>
+  @endisset
 
 <section class="dash-grid-2" aria-label="Ringkasan pribadi">
   <article class="panel dash-kartu">
@@ -199,30 +199,6 @@
   @endforeach
 </section>
 
-<section class="panel dash-bawah">
-  <div>
-    <h2 style="margin-bottom:4px">Akun Anda</h2>
-    <p class="muted" style="margin:0">
-      {{ $user->name ?? 'Pengguna' }}@if(!empty($user->email)) · {{ $user->email }}@endif
-      @if(!empty($user->created_at)) · Anggota sejak {{ $user->created_at->translatedFormat('d F Y') }}@endif
-    </p>
-  </div>
-  <form method="post" action="{{ route('logout') }}">
-    @csrf
-    <button class="btn btn-outline-dark" type="submit">Keluar dari Akun</button>
-  </form>
-</section>
-
-<section class="panel" aria-label="Hapus akun">
-  <h2 style="margin-bottom:4px">Hapus Akun</h2>
-  <p class="muted">Menghapus akun akan menghapus data pribadi Anda di portal ini, termasuk riwayat zakat, skor kesiapan, dan pengingat haul. Tindakan ini tidak dapat dibatalkan.</p>
-  @error('password')<div class="alert alert-error" role="alert">{{ $message }}</div>@enderror
-  <form method="post" action="{{ route('account.destroy') }}" class="form" onsubmit="return confirm('Hapus akun beserta seluruh data pribadi Anda?');">
-    @csrf
-    <label>Konfirmasi kata sandi
-      <input type="password" name="password" required autocomplete="current-password" placeholder="Kata sandi Anda">
-    </label>
-    <button class="btn btn-outline-dark" type="submit">Hapus Akun Saya</button>
-  </form>
-</section>
+</div>
+</div>
 @endsection

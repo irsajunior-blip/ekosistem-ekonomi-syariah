@@ -10,20 +10,14 @@
     'kembali' => ['label' => 'Kembali ke Dashboard', 'url' => route('dashboard')],
 ])
 
-<section class="panel akun-kepala">
-  @include('partials.avatar', ['pengguna' => $user, 'kelas' => 'dash-avatar akun-avatar-besar'])
-  <div class="akun-kepala-teks">
-    <h1 class="page-title" style="margin:0">Insight {{ $user->name }}</h1>
-    @if($user->memberIdLabel())<p class="akun-id">{{ $user->memberIdLabel() }}</p>@endif
-    <p class="muted akun-meta">
-      @if(!empty($user->created_at))<span>Anggota sejak {{ $user->created_at->translatedFormat('d F Y') }}</span>@endif
-      @if($hariAnggota)<span>Hari ke-{{ $hariAnggota }} menjadi anggota</span>@endif
-      <span>{{ $user->hasVerifiedEmail() ? 'Email terverifikasi' : 'Email belum terverifikasi' }}</span>
-    </p>
-  </div>
-</section>
-
-@include('partials.akun-nav')
+<div class="akun-shell">
+@include('partials.akun-side')
+<div class="akun-utama">
+  <header class="akun-judul">
+    <p class="akun-eyebrow">Akun Saya</p>
+    <h1 class="page-title">Insight</h1>
+    <p class="lead">Ringkasan aktivitas dan kesiapan keuangan syariah Anda.</p>
+  </header>
 
 <section class="akun-grid">
   <article class="panel akun-kartu">
@@ -114,4 +108,6 @@
     <p style="margin:0"><a class="card-link" href="{{ route('akun.pengaturan') }}">Kelola pengaturan akun →</a></p>
   </article>
 </section>
+</div>
+</div>
 @endsection

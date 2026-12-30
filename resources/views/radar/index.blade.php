@@ -59,6 +59,8 @@
     </div>
 </section>
 
+@include('partials.sponsor')
+
 <h2 class="section-title">Arsip Fatwa DSN-MUI &amp; Info Halal BPJPH</h2>
 <p class="lead">Telusuri {{ $totalArsip }} item terverifikasi dari publikasi resmi DSN-MUI, MUI, OJK, dan BPJPH. Setiap item mencantumkan tanggal, sumber, dan materi edukasi terkait untuk pendalaman.</p>
 

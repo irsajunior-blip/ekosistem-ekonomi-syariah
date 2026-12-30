@@ -483,3 +483,83 @@ main:focus{outline:none}
   .akun-nav a{padding:10px 16px}
   .akun-angka{font-size:2.2rem}
 }
+
+/* ===== Tata letak akun v18: sidebar identitas + konten, modern simple wah ===== */
+.akun-shell{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
+.akun-utama{min-width:0;display:grid;gap:20px;align-content:start}
+.akun-utama .panel{margin:0}
+.akun-judul .page-title{margin:2px 0 6px}
+.akun-judul .lead{margin:0}
+.akun-eyebrow{color:var(--emas-500);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;margin:0}
+.akun-side{display:grid;gap:14px}
+.akun-side-kartu{position:relative;overflow:hidden;border-radius:var(--radius-lg);color:#fff;padding:24px;
+  background:radial-gradient(420px 220px at 90% -20%,rgba(242,201,76,.35),transparent 60%),linear-gradient(150deg,var(--zamrud-950),var(--zamrud-900) 55%,var(--zamrud-800));
+  box-shadow:var(--bayang-hover)}
+.akun-side-atas{display:flex;gap:16px;align-items:center;min-width:0}
+.akun-side-avatar{display:grid;place-items:center;border-radius:50%;padding:3px;flex:none;
+  background:linear-gradient(140deg,var(--emas-300),var(--emas-500))}
+.akun-side-avatar .dash-avatar{border:3px solid var(--zamrud-950)}
+.akun-side-teks{min-width:0}
+.akun-side-nama{font-family:var(--font-judul);font-size:1.45rem;font-weight:700;line-height:1.2;margin:0;overflow-wrap:break-word}
+.akun-side-kartu .akun-id{margin-top:8px;box-shadow:0 8px 20px -8px rgba(117,80,0,.7)}
+.akun-side-bio{color:#d8ecdd;margin:14px 0 0;overflow-wrap:break-word}
+.akun-side-meta{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.18);
+  display:grid;gap:6px;color:#cfe3d5;font-size:.93rem}
+.akun-side-meta li{overflow-wrap:anywhere}
+.akun-chip{display:inline-block;padding:3px 12px;border-radius:999px;font-size:.8rem;font-weight:800}
+.akun-chip-ok{background:rgba(242,201,76,.22);color:var(--emas-300);border:1px solid rgba(242,201,76,.55)}
+.akun-chip-warn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.akun-side-progres{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18)}
+.akun-side-progres p{display:flex;justify-content:space-between;margin:0;color:#cfe3d5;font-size:.92rem}
+.akun-side-progres strong{color:var(--emas-300)}
+.akun-side-progres .akun-progress{background:rgba(255,255,255,.18);margin:8px 0 6px}
+.akun-side-progres .akun-progress>span{background:linear-gradient(90deg,var(--emas-400),var(--emas-300))}
+.akun-side-progres small{color:#a9cbb5}
+.akun-side .akun-nav{margin:0;display:grid;gap:8px}
+.akun-side .akun-nav a{justify-content:flex-start;background:var(--surface);box-shadow:var(--bayang)}
+.akun-side .akun-nav a.active{background:var(--zamrud-800);color:#fff}
+.akun-side-keluar{margin:0}
+.akun-panel{padding:clamp(20px,3.4vw,30px)}
+.akun-panel>h2{margin-bottom:6px}
+.akun-form{max-width:640px}
+.akun-form-grid{display:grid;grid-template-columns:1fr;gap:18px}
+.akun-form-aksi{display:flex;gap:12px;flex-wrap:wrap}
+.akun-unggah{flex:1 1 260px;border:1.5px dashed #b9cfb4;border-radius:var(--radius);padding:16px 18px;background:var(--zamrud-50)}
+.akun-unggah input[type=file]{padding:8px 0 2px}
+.akun-bahaya{border-color:#f0c9c9;background:linear-gradient(180deg,#fff7f7,#fff)}
+.akun-admin{border:2px solid var(--emas-400)}
+.akun-utama .akun-grid{margin:0}
+.akun-utama .dash-grid-2{margin:0}
+.akun-utama .section-title{margin:8px 0 0}
+@media (min-width:960px){
+  .akun-shell{grid-template-columns:300px minmax(0,1fr);gap:26px}
+  .akun-side{position:sticky;top:96px}
+  .akun-form-grid{grid-template-columns:1fr 1fr}
+  .akun-utama .akun-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:959px){
+  .akun-side .akun-nav{display:flex;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .akun-side .akun-nav::-webkit-scrollbar{display:none}
+  .akun-side .akun-nav a{flex:none}
+  .akun-side-keluar{display:none}
+  .akun-side-kartu{padding:20px}
+  .akun-side-meta{grid-template-columns:1fr 1fr;gap:6px 14px}
+}
+@media (max-width:560px){
+  .akun-side-meta{grid-template-columns:1fr}
+  .akun-form-aksi .btn{flex:1 1 100%}
+}
+
+/* ===== Slot sponsor & paket kerja sama ===== */
+.sponsor{position:relative;margin:40px 0 0;border:1.5px dashed var(--emas-400);border-radius:var(--radius-lg);
+  background:linear-gradient(180deg,var(--emas-50),#fff);padding:clamp(20px,3.4vw,30px)}
+.sponsor-label{position:absolute;top:-13px;left:22px;background:var(--emas-400);color:var(--zamrud-950);
+  font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 14px;border-radius:999px}
+.sponsor-isi{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.sponsor-judul{font-family:var(--font-judul);font-size:1.35rem;font-weight:700;color:var(--zamrud-950);margin:0 0 4px}
+.sponsor-teks{color:var(--tinta-2);margin:0;max-width:38em}
+.sponsor .btn{flex:none}
+.paket-card .layanan{margin-bottom:10px}
+.paket-utama{border:2px solid var(--emas-400);box-shadow:var(--bayang-hover)}
+.paket-harga{font-family:var(--font-judul);font-size:1.7rem;font-weight:700;color:var(--zamrud-900);margin:4px 0 12px}
+.paket-harga small{font-size:.95rem;color:var(--muted);font-family:var(--font)}

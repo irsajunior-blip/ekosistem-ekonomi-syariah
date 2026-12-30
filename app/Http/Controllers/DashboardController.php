@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 use App\Support\DatabaseSetup;
 use DateTimeImmutable;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 class DashboardController extends Controller
 {
@@ -50,7 +52,19 @@ class DashboardController extends Controller
             }
         }
 
+        $pengajuanKerjaSama = null;
+        if ($dbReady && (int) ($request->user()->member_no ?? 0) === 1) {
+            try {
+                if (Schema::hasTable('kerjasama_pengajuan')) {
+                    $pengajuanKerjaSama = DB::table('kerjasama_pengajuan')->latest()->take(10)->get();
+                }
+            } catch (\Throwable $e) {
+                $pengajuanKerjaSama = collect();
+            }
+        }
+
         return view('dashboard.index', [
+            'pengajuanKerjaSama' => $pengajuanKerjaSama,
             'user' => $request->user(),
             'riwayat' => $riwayat,
             'dbReady' => $dbReady,

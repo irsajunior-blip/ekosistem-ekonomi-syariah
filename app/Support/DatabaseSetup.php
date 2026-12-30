@@ -34,7 +34,18 @@ class DatabaseSetup
             if ($detail && $detail['tabel'] >= 9 && $detail['kolom'] >= 4) {
                 // Skema lengkap; hanya penomoran yang mungkin kurang.
                 if ($detail['tanpa_nomor'] > 0) {
-                    MemberId::backfill();
+                    if (!Schema::hasTable('kerjasama_pengajuan')) {
+                Schema::create('kerjasama_pengajuan', function (Blueprint $table) {
+                    $table->id();
+                    $table->string('nama', 100);
+                    $table->string('usaha', 150);
+                    $table->string('kontak', 150);
+                    $table->string('paket', 50);
+                    $table->text('pesan')->nullable();
+                    $table->timestamps();
+                });
+            }
+            MemberId::backfill();
                 }
                 self::$sudah = true;
                 return true;
@@ -150,6 +161,17 @@ class DatabaseSetup
                     $table->id();
                     $table->foreignId('user_id')->constrained()->cascadeOnDelete();
                     $table->timestamp('created_at')->index();
+                });
+            }
+            if (!Schema::hasTable('kerjasama_pengajuan')) {
+                Schema::create('kerjasama_pengajuan', function (Blueprint $table) {
+                    $table->id();
+                    $table->string('nama', 100);
+                    $table->string('usaha', 150);
+                    $table->string('kontak', 150);
+                    $table->string('paket', 50);
+                    $table->text('pesan')->nullable();
+                    $table->timestamps();
                 });
             }
             MemberId::backfill();

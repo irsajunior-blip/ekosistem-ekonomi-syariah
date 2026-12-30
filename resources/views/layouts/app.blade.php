@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=17' }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=18' }}">
     @include('partials.fitur-baru-css')
 </head>
 <body>
@@ -114,6 +114,7 @@
                 <li><a href="{{ route('ziswaf.index') }}">ZISWAF</a></li>
                 <li><a href="{{ route('pasar.index') }}">Pasar Halal &amp; UMKM</a></li>
                 <li><a href="{{ route('edukasi.index') }}">Edukasi &amp; Literasi</a></li>
+                <li><a href="{{ route('kerja-sama.index') }}">Kerja Sama &amp; Sponsor</a></li>
             </ul>
         </nav>
         <nav class="footer-nav" aria-label="Fitur utama">
