@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'ZISWAF — Ekosistem Ekonomi Syariah')
 @section('content')
-<h1 class="page-title">🤲 Zakat, Infak, Sedekah &amp; Wakaf</h1>
+<h1 class="page-title">Zakat, Infak, Sedekah &amp; Wakaf</h1>
 <p class="lead">Lembaga resmi pengelola dana sosial syariah Indonesia. Donasi dan zakat disalurkan langsung melalui kanal resmi masing-masing lembaga; portal ini tidak menghimpun dana dan tidak menampilkan angka penggalangan.</p>
 <section class="grid">
     @foreach($lembaga as $l)

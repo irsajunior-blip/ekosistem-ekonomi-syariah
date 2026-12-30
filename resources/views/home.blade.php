@@ -2,6 +2,7 @@
 @section('title', 'Beranda — Ekosistem Ekonomi Syariah Indonesia')
 @section('content')
 <section class="hero">
+    <img class="hero-logo" src="{{ asset('logo.svg') }}" alt="Logo Ekosistem Ekonomi Syariah" width="84" height="84">
     <p class="hero-eyebrow">Portal Informasi Ekonomi Syariah Indonesia</p>
     <h1>Satu Ekosistem, Lembaga Nyata: MUI, BSI, BAZNAS, BPJPH &amp; KNEKS</h1>
     <p>Menghubungkan regulator dan fatwa, perbankan syariah, zakat-wakaf, jaminan produk halal, pasar modal syariah, dan edukasi — dengan profil lembaga asli dan tautan ke situs resminya, bukan data contoh.</p>

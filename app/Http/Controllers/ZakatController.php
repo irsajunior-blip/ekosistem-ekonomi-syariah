@@ -1,6 +1,7 @@
 <?php
 namespace App\Http\Controllers;
 
+use App\Support\DatabaseStatus;
 use Illuminate\Http\Request;
 
 class ZakatController extends Controller
@@ -53,6 +54,22 @@ class ZakatController extends Controller
             'zakat' => $wajib ? $dasar * self::KADAR : 0,
             'keterangan' => $keterangan,
         ];
+
+        // Simpan ke riwayat bila pengguna masuk dan database terhubung.
+        if ($request->user() && DatabaseStatus::configured()) {
+            try {
+                $request->user()->zakatCalculations()->create([
+                    'jenis' => $hasil['jenis'],
+                    'harga_emas' => $data['harga_emas'],
+                    'dasar' => $hasil['dasar'],
+                    'nisab' => $hasil['nisab'],
+                    'wajib' => $hasil['wajib'],
+                    'zakat' => $hasil['zakat'],
+                ]);
+            } catch (\Throwable $e) {
+                // Riwayat gagal disimpan tidak boleh menggagalkan perhitungan.
+            }
+        }
 
         return view('zakat.index', ['hasil' => $hasil, 'input' => $data]);
     }

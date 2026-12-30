@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Kalkulator Zakat — Ekosistem Ekonomi Syariah')
 @section('content')
-<h1 class="page-title">🧮 Kalkulator Zakat</h1>
+<h1 class="page-title">Kalkulator Zakat</h1>
 <p class="lead">Nisab zakat mal setara <strong>85 gram emas</strong>, kadar zakat <strong>2,5%</strong>. Harga emas per gram dapat diubah sesuai harga yang Anda yakini.</p>
 
 @if($errors->any())

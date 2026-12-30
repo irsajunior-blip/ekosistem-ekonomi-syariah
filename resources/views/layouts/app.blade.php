@@ -5,12 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Ekosistem Ekonomi Syariah')</title>
     <meta name="description" content="Portal informasi ekosistem ekonomi syariah Indonesia: MUI, DSN-MUI, BSI, BAZNAS, BPJPH, KNEKS, OJK, keuangan syariah, ZISWAF, pasar halal, dan edukasi.">
+    <meta name="theme-color" content="#04382a">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="apple-touch-icon" href="{{ asset('logo.svg') }}">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
 <header class="site-header">
     <div class="container nav-wrap">
-        <a class="brand" href="{{ route('home') }}"><span class="brand-mark">۞</span> Ekosistem<span>Syariah</span></a>
+        <a class="brand" href="{{ route('home') }}" aria-label="Ekosistem Ekonomi Syariah — Beranda">
+            <img src="{{ asset('logo.svg') }}" alt="Logo Ekosistem Ekonomi Syariah" width="44" height="44">
+            <span class="brand-text">
+                <strong>Ekosistem <span>Syariah</span></strong>
+                <small>Ekonomi Syariah Indonesia</small>
+            </span>
+        </a>
         <nav class="main-nav" aria-label="Navigasi utama">
             <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Beranda</a>
             <a href="{{ route('lembaga.index') }}" class="{{ request()->routeIs('lembaga.*') ? 'active' : '' }}">Lembaga</a>
@@ -20,15 +29,36 @@
             <a href="{{ route('zakat.index') }}" class="{{ request()->routeIs('zakat.*') ? 'active' : '' }}">Kalkulator Zakat</a>
             <a href="{{ route('edukasi.index') }}" class="{{ request()->routeIs('edukasi.*') ? 'active' : '' }}">Edukasi</a>
         </nav>
+        <div class="header-actions">
+            @auth
+                <a class="user-chip" href="{{ route('dashboard') }}">
+                    <span class="avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span>
+                    <span>{{ auth()->user()->name }}</span>
+                </a>
+                <form class="logout-form" method="post" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit">Keluar</button>
+                </form>
+            @else
+                <a class="btn-login" href="{{ route('login') }}">Masuk</a>
+                <a class="btn-register" href="{{ route('register') }}">Daftar</a>
+            @endauth
+        </div>
     </div>
 </header>
 <main class="container">
+    @if(session('status'))
+        <div class="alert alert-success">{{ session('status') }}</div>
+    @endif
     @yield('content')
 </main>
 <footer class="site-footer">
     <div class="container footer-grid">
         <div>
-            <p><strong>Ekosistem Ekonomi Syariah</strong></p>
+            <div class="footer-brand">
+                <img src="{{ asset('logo.svg') }}" alt="Logo Ekosistem Ekonomi Syariah" width="48" height="48">
+                <strong>Ekosistem Ekonomi Syariah</strong>
+            </div>
             <p class="muted">Portal informasi dan literasi ekonomi syariah Indonesia: regulator, perbankan, ZISWAF, jaminan produk halal, pasar modal, dan edukasi dalam satu ekosistem.</p>
         </div>
         <div>
@@ -41,5 +71,16 @@
         </div>
     </div>
 </footer>
+<nav class="bottom-nav" aria-label="Navigasi bawah">
+    <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}"><span class="bn-icon">🏠</span>Beranda</a>
+    <a href="{{ route('lembaga.index') }}" class="{{ request()->routeIs('lembaga.*') ? 'active' : '' }}"><span class="bn-icon">🗂️</span>Lembaga</a>
+    <a href="{{ route('zakat.index') }}" class="{{ request()->routeIs('zakat.*') ? 'active' : '' }}"><span class="bn-icon">🧮</span>Zakat</a>
+    <a href="{{ route('edukasi.index') }}" class="{{ request()->routeIs('edukasi.*') ? 'active' : '' }}"><span class="bn-icon">📚</span>Edukasi</a>
+    @auth
+        <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}"><span class="bn-icon">👤</span>Akun</a>
+    @else
+        <a href="{{ route('login') }}" class="{{ request()->routeIs('login','register') ? 'active' : '' }}"><span class="bn-icon">👤</span>Masuk</a>
+    @endauth
+</nav>
 </body>
 </html>

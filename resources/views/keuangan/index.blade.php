@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Keuangan Syariah — Ekosistem Ekonomi Syariah')
 @section('content')
-<h1 class="page-title">🏦 Keuangan Syariah</h1>
+<h1 class="page-title">Keuangan Syariah</h1>
 <p class="lead">Bank syariah, BMT dan koperasi syariah, gadai syariah, fintech syariah, asuransi syariah, dan pasar modal syariah yang nyata dan berizin. Produk dan syarat terbaru cek langsung di situs resmi masing-masing lembaga.</p>
 <section class="grid">
     @foreach($lembaga as $l)

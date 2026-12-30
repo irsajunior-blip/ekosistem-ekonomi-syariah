@@ -1,4 +1,6 @@
 <?php
+use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EdukasiController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LembagaController;
@@ -25,3 +27,13 @@ Route::get('/edukasi/{slug}', [EdukasiController::class, 'show'])->name('edukasi
 
 Route::get('/lembaga', [LembagaController::class, 'index'])->name('lembaga.index');
 Route::get('/lembaga/{slug}', [LembagaController::class, 'show'])->name('lembaga.show');
+
+// Autentikasi & dashboard pengguna
+Route::middleware('guest')->group(function () {
+    Route::get('/masuk', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/masuk', [AuthController::class, 'login']);
+    Route::get('/daftar', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/daftar', [AuthController::class, 'register']);
+});
+Route::post('/keluar', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+Route::get('/dashboard', [DashboardController::class, 'index'])->middleware('auth')->name('dashboard');

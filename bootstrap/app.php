@@ -12,6 +12,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         // Di belakang proxy Vercel agar URL aset memakai https.
         $middleware->trustProxies(at: '*');
+        $middleware->redirectGuestsTo('/masuk');
+        $middleware->redirectUsersTo('/dashboard');
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

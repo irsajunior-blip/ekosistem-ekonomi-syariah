@@ -35,10 +35,19 @@ Live di **https://ekosistem-ekonomi-syariah.vercel.app**, di-deploy ke
    **simulasi angsuran murabahah** di sisi server.
 6. **Pasar Halal & UMKM** (`/pasar-halal-umkm`) — BPJPH, LPPOM MUI, cara cek
    produk halal, dan sertifikasi halal untuk UMKM.
-7. **Edukasi & Literasi** (`/edukasi`, `/edukasi/{slug}`) — materi dasar,
+7. **Akun Pengguna** (`/masuk`, `/daftar`, `/dashboard`) — login, daftar,
+   keluar, dashboard pribadi, dan riwayat hitungan zakat tersimpan.
+   Berfungsi penuh setelah database eksternal terhubung (lihat di bawah);
+   sebelum itu halaman masuk/daftar tampil dengan pemberitahuan jujur.
+8. **Edukasi & Literasi** (`/edukasi`, `/edukasi/{slug}`) — materi dasar,
    daftar fatwa DSN-MUI rujukan akad, dan glosarium istilah.
 
-Desain: hijau zamrud + aksen emas, responsif, CSS ditulis sendiri di
+Logo orisinal `public/logo.svg` (kubah/arch emas + bintang delapan sudut di
+atas fondasi, hijau zamrud + emas) dipakai di header, hero, halaman
+masuk/daftar, footer, dan favicon `public/favicon.svg`.
+
+Desain: hijau zamrud + aksen emas, responsif mobile-first dengan navigasi
+bawah di HP, CSS ditulis sendiri di
 `public/css/app.css` (tanpa build step, supaya deploy Vercel sederhana).
 
 ## Struktur
@@ -124,6 +133,29 @@ runtime komunitas `vercel-php`. Konsekuensinya:
 Bila nanti aplikasi tumbuh (auth penuh, pembayaran, upload banyak), pertimbangkan
 hosting PHP konvensional (VPS, Railway, Render, Laravel Forge/Cloud) — kode
 Laravel-nya sama, tinggal pindah.
+
+## Mengaktifkan Login (Database Gratis Neon/Supabase)
+
+Vercel tidak punya database persisten, jadi akun pengguna disimpan di
+database eksternal gratis. Langkah persisnya (sekali saja, oleh pemilik akun):
+
+1. Buat akun gratis di [neon.tech](https://neon.tech) (atau
+   [supabase.com](https://supabase.com)), buat project database baru,
+   region terdekat (mis. Singapore).
+2. Salin **connection string pooled**-nya (format
+   `postgresql://user:password@host/dbname?sslmode=require`).
+3. Di Vercel → project `ekosistem-ekonomi-syariah` → **Settings →
+   Environment Variables**, tambahkan `DATABASE_URL` dengan nilai connection
+   string itu untuk environment **Production**. Jangan kirim connection
+   string lewat chat dan jangan commit ke repo.
+4. Jalankan migrasi sekali dari komputer lokal yang punya PHP/Composer,
+   memakai connection string yang sama:
+   `DATABASE_URL="postgresql://..." php artisan migrate --force`
+   (membuat tabel `users`, `password_reset_tokens`, `sessions`,
+   `zakat_calculations`).
+5. Redeploy di Vercel (Deployments → Redeploy, atau push commit baru).
+   Setelah itu `/daftar` dan `/masuk` berfungsi penuh dan riwayat zakat
+   pengguna tersimpan di dashboard.
 
 ## Langkah Berikutnya
 

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Pasar Halal & UMKM — Ekosistem Ekonomi Syariah')
 @section('content')
-<h1 class="page-title">🛍️ Pasar Halal &amp; UMKM Syariah</h1>
+<h1 class="page-title">Pasar Halal &amp; UMKM Syariah</h1>
 <p class="lead">Jaminan produk halal di Indonesia diselenggarakan BPJPH dengan fatwa halal MUI. Cek status halal produk dan daftarkan sertifikasi UMKM Anda melalui kanal resmi berikut.</p>
 
 <section class="grid">

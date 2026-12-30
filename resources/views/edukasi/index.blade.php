@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Edukasi & Literasi — Ekosistem Ekonomi Syariah')
 @section('content')
-<h1 class="page-title">📚 Edukasi &amp; Literasi Ekonomi Syariah</h1>
+<h1 class="page-title">Edukasi &amp; Literasi Ekonomi Syariah</h1>
 <p class="lead">Materi dasar untuk memahami prinsip dan akad ekonomi syariah, merujuk fatwa Dewan Syariah Nasional MUI (DSN-MUI).</p>
 <section class="grid">
     @foreach($artikel as $a)

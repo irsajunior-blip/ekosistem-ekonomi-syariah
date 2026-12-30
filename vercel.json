@@ -11,6 +11,10 @@
             "dest": "/public/css/$1"
         },
         {
+            "src": "/(logo|favicon)\\.svg",
+            "dest": "/public/$1.svg"
+        },
+        {
             "src": "/(.*)",
             "dest": "/api/index.php"
         }
