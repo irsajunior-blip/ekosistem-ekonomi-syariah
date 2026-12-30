@@ -18,7 +18,7 @@
     <img class="auth-logo" src="{{ asset('logo.svg') }}" alt="Logo Ekosistem Ekonomi Syariah" width="64" height="64">
     <h1 id="verify-judul">Verifikasi Email Anda</h1>
     <p>Assalamu'alaikum {{ $user->name }}. Akun Anda sudah dibuat, tetapi dashboard pribadi baru aktif setelah alamat email berikut terverifikasi:</p>
-    <p><span class="verify-email">{{ $user->email }}</span></p>
+    <p><span class="verify-email">{{ $user->email }}</span>@if($user->memberIdLabel()) <span class="akun-id">{{ $user->memberIdLabel() }}</span>@endif</p>
 
     @if($errors->any())
         <div class="alert alert-error" role="alert"><ul>@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>

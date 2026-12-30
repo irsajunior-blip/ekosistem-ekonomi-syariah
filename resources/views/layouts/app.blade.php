@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=16' }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=17' }}">
     @include('partials.fitur-baru-css')
 </head>
 <body>
@@ -59,14 +59,30 @@
         </nav>
         <div class="header-actions">
             @auth
-                <a class="user-chip" href="{{ route('dashboard') }}">
-                    <span class="avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span>
-                    <span class="user-chip-nama">{{ auth()->user()->name }}</span>
-                </a>
-                <form class="logout-form" method="post" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit">Keluar</button>
-                </form>
+                {{-- Header akun ringkas: avatar kecil saja, ditekan membuka menu akun. --}}
+                <div class="akun-menu-wrap">
+                    <button class="akun-menu-tombol" type="button" id="akun-menu-tombol" aria-haspopup="true" aria-expanded="false" aria-controls="akun-menu" aria-label="Menu akun {{ auth()->user()->name }}">
+                        @include('partials.avatar', ['pengguna' => auth()->user(), 'kelas' => 'avatar avatar-kecil'])
+                    </button>
+                    <div class="akun-menu" id="akun-menu" role="menu" hidden>
+                        <p class="akun-menu-kepala">
+                            <strong>{{ auth()->user()->name }}</strong>
+                            @if(auth()->user()->memberIdLabel())<span>{{ auth()->user()->memberIdLabel() }}</span>@endif
+                        </p>
+                        @if(auth()->user()->hasVerifiedEmail())
+                            <a role="menuitem" href="{{ route('dashboard') }}">Dashboard</a>
+                        @else
+                            <a role="menuitem" href="{{ route('verification.notice') }}">Verifikasi Email</a>
+                        @endif
+                        <a role="menuitem" href="{{ route('akun.profil') }}">Profil</a>
+                        <a role="menuitem" href="{{ route('akun.insight') }}">Insight</a>
+                        <a role="menuitem" href="{{ route('akun.pengaturan') }}">Pengaturan</a>
+                        <form method="post" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" role="menuitem">Keluar</button>
+                        </form>
+                    </div>
+                </div>
             @else
                 <a class="btn-login" href="{{ route('login') }}">Masuk</a>
                 <a class="btn-register" href="{{ route('register') }}">Daftar</a>
@@ -135,7 +151,7 @@
     <a href="{{ route('zakat.index') }}" class="{{ request()->routeIs('zakat.*') ? 'active' : '' }}" {!! request()->routeIs('zakat.*') ? 'aria-current="page"' : '' !!}><span class="bn-icon">@include('partials.ikon', ['nama' => 'kalkulator'])</span><span class="bn-label">Zakat</span></a>
     <a href="{{ route('edukasi.index') }}" class="{{ request()->routeIs('edukasi.*') ? 'active' : '' }}" {!! request()->routeIs('edukasi.*') ? 'aria-current="page"' : '' !!}><span class="bn-icon">@include('partials.ikon', ['nama' => 'edukasi'])</span><span class="bn-label">Edukasi</span></a>
     @auth
-        <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}" {!! request()->routeIs('dashboard') ? 'aria-current="page"' : '' !!}><span class="bn-icon">@include('partials.ikon', ['nama' => 'akun'])</span><span class="bn-label">Akun</span></a>
+        <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard','akun.*') ? 'active' : '' }}" {!! request()->routeIs('dashboard','akun.*') ? 'aria-current="page"' : '' !!}><span class="bn-icon">@include('partials.ikon', ['nama' => 'akun'])</span><span class="bn-label">Akun</span></a>
     @else
         <a href="{{ route('login') }}" class="{{ request()->routeIs('login','register') ? 'active' : '' }}" {!! request()->routeIs('login','register') ? 'aria-current="page"' : '' !!}><span class="bn-icon">@include('partials.ikon', ['nama' => 'akun'])</span><span class="bn-label">Masuk</span></a>
     @endauth
@@ -179,6 +195,27 @@ document.querySelectorAll('[data-copy-target]').forEach(function (btn) {
         } else { fallback(); }
     });
 });
+</script>
+<script>
+// Menu akun ringkas di header: avatar kecil membuka menu.
+(function () {
+  var tombol = document.getElementById('akun-menu-tombol');
+  var menu = document.getElementById('akun-menu');
+  if (!tombol || !menu) return;
+  function tutup() { menu.hidden = true; tombol.setAttribute('aria-expanded', 'false'); }
+  tombol.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var buka = menu.hidden;
+    menu.hidden = !buka;
+    tombol.setAttribute('aria-expanded', buka ? 'true' : 'false');
+  });
+  document.addEventListener('click', function (e) {
+    if (!menu.hidden && !menu.contains(e.target)) tutup();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { tutup(); tombol.focus(); }
+  });
+})();
 </script>
 </body>
 </html>

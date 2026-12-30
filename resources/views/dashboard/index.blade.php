@@ -63,10 +63,13 @@
 <section class="panel">
   <div class="dash-top">
     <div class="dash-top-main">
-      <div class="dash-avatar" aria-hidden="true">{{ strtoupper(substr($user->name ?? 'P', 0, 1)) }}</div>
+      @include('partials.avatar', ['pengguna' => $user, 'kelas' => 'dash-avatar'])
       <div class="dash-top-teks">
         <h1 class="page-title" style="margin:0">Assalamu'alaikum, {{ $user->name ?? 'Pengguna' }}</h1>
+        @if($user->memberIdLabel())<p class="akun-id">{{ $user->memberIdLabel() }}</p>@endif
+        @if(!empty($user->bio))<p class="akun-bio">{{ $user->bio }}</p>@endif
         <p class="muted dash-meta" style="margin-bottom:0">
+          @if(!empty($user->city))<span>{{ $user->city }}</span>@endif
           @if(!empty($user->email))<span>{{ $user->email }}</span>@endif
           @if(!empty($user->created_at))<span>Anggota sejak {{ $user->created_at->translatedFormat('d F Y') }}</span>@endif
         </p>
@@ -78,6 +81,8 @@
     </form>
   </div>
 </section>
+
+@include('partials.akun-nav')
 
 <section class="dash-grid-2" aria-label="Ringkasan pribadi">
   <article class="panel dash-kartu">

@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Support\DatabaseSetup;
 use App\Support\DatabaseStatus;
 use App\Support\EmailVerification;
+use App\Support\MemberId;
 use App\Support\RegistrationGuard;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -119,6 +120,9 @@ class AuthController extends Controller
             // pemilik email menekan tautan verifikasi.
         ]);
 
+        // ID anggota unik berurutan sejak pendaftaran: 1, 2, 3, ...
+        MemberId::assign($user);
+
         RegistrationGuard::clearCaptcha($request);
         $sent = EmailVerification::send($user);
         if ($sent) {
@@ -163,6 +167,7 @@ class AuthController extends Controller
         if (!$user->hasVerifiedEmail()) {
             $user->forceFill(['email_verified_at' => now()])->save();
         }
+        MemberId::assign($user);
 
         return redirect()->route('dashboard')
             ->with('status', 'Email berhasil terverifikasi. Selamat datang, ' . $user->name . '; dashboard pribadi Anda sudah aktif.');

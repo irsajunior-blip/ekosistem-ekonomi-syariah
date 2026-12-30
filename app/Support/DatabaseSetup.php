@@ -107,6 +107,38 @@ class DatabaseSetup
                     $table->timestamp('created_at')->index();
                 });
             }
+            // Kolom profil & ID anggota unik berurutan (1, 2, 3, ...).
+            if (!Schema::hasColumn('users', 'member_no')) {
+                Schema::table('users', function (Blueprint $table) {
+                    $table->unsignedBigInteger('member_no')->nullable()->unique();
+                });
+            }
+            if (!Schema::hasColumn('users', 'bio')) {
+                Schema::table('users', function (Blueprint $table) {
+                    $table->string('bio', 160)->nullable();
+                });
+            }
+            if (!Schema::hasColumn('users', 'city')) {
+                Schema::table('users', function (Blueprint $table) {
+                    $table->string('city', 80)->nullable();
+                });
+            }
+            if (!Schema::hasColumn('users', 'avatar_data')) {
+                Schema::table('users', function (Blueprint $table) {
+                    // Foto profil terkompresi (data URI JPEG kecil) disimpan
+                    // di basis data karena penyimpanan berkas Vercel tidak
+                    // persisten. Ukuran dibatasi ketat saat unggah.
+                    $table->longText('avatar_data')->nullable();
+                });
+            }
+            if (!Schema::hasTable('password_changes')) {
+                Schema::create('password_changes', function (Blueprint $table) {
+                    $table->id();
+                    $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+                    $table->timestamp('created_at')->index();
+                });
+            }
+            MemberId::backfill();
             self::cleanup();
             self::$sudah = true;
             return true;
