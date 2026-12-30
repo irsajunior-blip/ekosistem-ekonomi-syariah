@@ -61,9 +61,9 @@
                     @endif
                     <p class="muted">Sumber: {{ $e['sumber'] }} · ditinjau {{ $e['diperiksa'] }}</p>
                     <div class="card-actions">
-                        <a class="btn btn-primary" style="flex:1 1 auto" href="{{ route('jejak.show', $e['slug']) }}">Lihat profil →</a>
+                        <a class="btn btn-primary" style="flex:1 1 auto" href="{{ route('jejak.show', $e['slug']) }}">Lihat profil @include('partials.ikon-panah', ['jenis' => 'kanan'])</a>
                         @if(!empty($e['url']))
-                            <a class="btn btn-outline-dark" style="flex:1 1 auto" href="{{ $e['url'] }}" target="_blank" rel="noopener" referrerpolicy="no-referrer">Kanal resmi ↗</a>
+                            <a class="btn btn-outline-dark" style="flex:1 1 auto" href="{{ $e['url'] }}" target="_blank" rel="noopener" referrerpolicy="no-referrer">Kanal resmi @include('partials.ikon-panah', ['jenis' => 'keluar'])</a>
                         @endif
                     </div>
                 </article>

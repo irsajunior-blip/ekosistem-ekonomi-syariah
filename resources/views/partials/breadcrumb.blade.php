@@ -42,7 +42,7 @@
                     @foreach($jejak as $item)
                         <li>
                             @if(!$loop->first)
-                                <span class="breadcrumb-pemisah" aria-hidden="true">›</span>
+                                <span class="breadcrumb-pemisah" aria-hidden="true">@include('partials.ikon-panah', ['jenis' => 'chevron'])</span>
                             @endif
                             @if($loop->last)
                                 <span aria-current="page">{{ $item['label'] ?? '' }}</span>

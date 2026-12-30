@@ -16,7 +16,7 @@
     <ul class="layanan">
         @foreach($lembaga['layanan'] as $layanan)<li>{{ $layanan }}</li>@endforeach
     </ul>
-    <p><a class="btn btn-primary" href="{{ $lembaga['url'] }}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Kunjungi {{ $lembaga['url_label'] ?? 'Situs Resmi' }} ↗</a></p>
+    <p><a class="btn btn-primary" href="{{ $lembaga['url'] }}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Kunjungi {{ $lembaga['url_label'] ?? 'Situs Resmi' }} @include('partials.ikon-panah', ['jenis' => 'keluar'])</a></p>
     @isset($lembaga['url_catatan'])<p class="muted">{{ $lembaga['url_catatan'] }}</p>@endisset
     <p class="muted">Sumber: {{ $lembaga['sumber'] }}, ditinjau {{ $lembaga['diperiksa'] ?? $tanggalAkses }}. Layanan dan transaksi {{ $lembaga['singkatan'] }} tersedia melalui kanal resmi lembaga.</p>
 </section>

@@ -91,13 +91,13 @@
                 <p class="muted"><strong>Dalam 90 hari:</strong> {{ $langkah['target90'] }}</p>
                 <div class="card-actions">
                     @if($langkah['lembaga'])
-                        <a class="btn btn-outline-dark" href="{{ route('lembaga.show', $langkah['lembaga']['slug']) }}">{{ $langkah['lembaga']['singkatan'] }} &rarr;</a>
+                        <a class="btn btn-outline-dark" href="{{ route('lembaga.show', $langkah['lembaga']['slug']) }}">{{ $langkah['lembaga']['singkatan'] }} @include('partials.ikon-panah', ['jenis' => 'kanan'])</a>
                     @endif
                     @if($langkah['materi'])
-                        <a class="btn btn-outline-dark" href="{{ route('edukasi.show', $langkah['materi']['slug']) }}">Materi: {{ $langkah['materi']['judul'] }} &rarr;</a>
+                        <a class="btn btn-outline-dark" href="{{ route('edukasi.show', $langkah['materi']['slug']) }}">Materi: {{ $langkah['materi']['judul'] }} @include('partials.ikon-panah', ['jenis' => 'kanan'])</a>
                     @endif
                     @if($langkah['fitur'])
-                        <a class="btn btn-outline-dark" href="{{ route($langkah['fitur']['route']) }}">{{ $langkah['fitur']['label'] }} &rarr;</a>
+                        <a class="btn btn-outline-dark" href="{{ route($langkah['fitur']['route']) }}">{{ $langkah['fitur']['label'] }} @include('partials.ikon-panah', ['jenis' => 'kanan'])</a>
                     @endif
                 </div>
             </article>
@@ -108,8 +108,8 @@
         <h2>Seluruh aspek sudah berjalan</h2>
         <p>Sepuluh aspek kesiapan syariah Anda terpenuhi. Pertahankan konsistensinya, tinjau kembali zakat dan investasi secara berkala, dan bagikan pengalaman Anda kepada keluarga serta lingkungan.</p>
         <div class="card-actions">
-            <a class="btn btn-outline-dark" href="{{ route('edukasi.index') }}">Perdalam materi edukasi &rarr;</a>
-            <a class="btn btn-outline-dark" href="{{ route('lembaga.index') }}">Jelajahi direktori lembaga &rarr;</a>
+            <a class="btn btn-outline-dark" href="{{ route('edukasi.index') }}">Perdalam materi edukasi @include('partials.ikon-panah', ['jenis' => 'kanan'])</a>
+            <a class="btn btn-outline-dark" href="{{ route('lembaga.index') }}">Jelajahi direktori lembaga @include('partials.ikon-panah', ['jenis' => 'kanan'])</a>
         </div>
     </section>
 @endif

@@ -19,7 +19,7 @@
         <li>Isi nama produk, nama pelaku usaha, atau nomor sertifikat yang tertera di label Halal Indonesia.</li>
         <li>Cocokkan hasil pencarian: nama produk, produsen, dan nomor sertifikat harus sama dengan kemasan.</li>
     </ol>
-    <div class="fb-aksi"><a class="btn btn-primary" href="https://bpjph.halal.go.id" target="_blank" rel="noopener">Cek di BPJPH ↗</a></div>
+    <div class="fb-aksi"><a class="btn btn-primary" href="https://bpjph.halal.go.id" target="_blank" rel="noopener">Cek di BPJPH @include('partials.ikon-panah', ['jenis' => 'keluar'])</a></div>
     <p class="muted">Sertifikat halal berlaku sejak diterbitkan dan tetap berlaku sepanjang tidak ada perubahan komposisi bahan dan/atau proses produk halal (PP No. 42 Tahun 2024).</p>
 </section>
 

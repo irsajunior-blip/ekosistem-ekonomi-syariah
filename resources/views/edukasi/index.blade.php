@@ -10,7 +10,7 @@
         <article class="card">
             <h3>{{ $a['judul'] }}</h3>
             <p>{{ $a['ringkasan'] }}</p>
-            <div class="card-actions"><a class="btn btn-outline-dark" href="{{ route('edukasi.show', $a['slug']) }}">Baca materi →</a></div>
+            <div class="card-actions"><a class="btn btn-outline-dark" href="{{ route('edukasi.show', $a['slug']) }}">Baca materi @include('partials.ikon-panah', ['jenis' => 'kanan'])</a></div>
         </article>
     @endforeach
 </section>
@@ -24,7 +24,7 @@
         @endforeach
     </table>
     </div>
-    <p class="muted">Daftar lengkap fatwa tersedia di situs resmi DSN-MUI. <a href="https://dsnmui.or.id" target="_blank" rel="noopener">dsnmui.or.id ↗</a></p>
+    <p class="muted">Daftar lengkap fatwa tersedia di situs resmi DSN-MUI. <a href="https://dsnmui.or.id" target="_blank" rel="noopener">dsnmui.or.id @include('partials.ikon-panah', ['jenis' => 'keluar'])</a></p>
 </section>
 
 <h2 class="section-title">Glosarium Istilah</h2>
@@ -43,7 +43,7 @@
 <section class="panel">
     <ul class="sumber-list ux-edukasi-sumber">
         @foreach($referensi as $r)
-            <li><a href="{{ $r['url'] }}" target="_blank" rel="noopener noreferrer">{{ $r['nama'] }} ↗</a></li>
+            <li><a href="{{ $r['url'] }}" target="_blank" rel="noopener noreferrer">{{ $r['nama'] }} @include('partials.ikon-panah', ['jenis' => 'keluar'])</a></li>
         @endforeach
     </ul>
     <p class="muted">Ayat Al-Qur'an dikutip dengan nama surah dan nomor ayat, terjemahan ringkas merujuk terjemahan Kementerian Agama RI. Hadis disertai perawi dan nomornya, fatwa disertai nomor dan tahun DSN-MUI.</p>

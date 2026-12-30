@@ -25,7 +25,7 @@
     <h2>Sumber Rujukan</h2>
     <ul class="sumber-list">
         @foreach($artikel['sumber'] as $sumber)
-            <li><a href="{{ $sumber }}" target="_blank" rel="noopener noreferrer">{{ parse_url($sumber, PHP_URL_HOST) }} ↗</a></li>
+            <li><a href="{{ $sumber }}" target="_blank" rel="noopener noreferrer">{{ parse_url($sumber, PHP_URL_HOST) }} @include('partials.ikon-panah', ['jenis' => 'keluar'])</a></li>
         @endforeach
     </ul>
 </section>
@@ -36,7 +36,7 @@
         <article class="card">
             <h3>{{ $a['judul'] }}</h3>
             <p>{{ $a['ringkasan'] }}</p>
-            <div class="card-actions"><a class="btn btn-outline-dark" href="{{ route('edukasi.show', $a['slug']) }}">Baca materi →</a></div>
+            <div class="card-actions"><a class="btn btn-outline-dark" href="{{ route('edukasi.show', $a['slug']) }}">Baca materi @include('partials.ikon-panah', ['jenis' => 'kanan'])</a></div>
         </article>
     @endforeach
 </section>

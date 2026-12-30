@@ -283,7 +283,7 @@
             <blockquote class="dalil">Fatwa DSN-MUI No. 07/DSN-MUI/IV/2000 tentang Pembiayaan Mudharabah dan No. 08/DSN-MUI/IV/2000 tentang Pembiayaan Musyarakah — keuntungan dibagi menurut nisbah yang disepakati, kerugian mengikuti kaidah masing-masing akad.</blockquote>
         </div>
         <div class="card-actions">
-            <a class="btn btn-outline-dark" href="{{ route('edukasi.show', 'bagi-hasil-mudharabah-musyarakah') }}">Materi: Bagi Hasil Mudharabah dan Musyarakah &rarr;</a>
+            <a class="btn btn-outline-dark" href="{{ route('edukasi.show', 'bagi-hasil-mudharabah-musyarakah') }}">Materi: Bagi Hasil Mudharabah dan Musyarakah @include('partials.ikon-panah', ['jenis' => 'kanan'])</a>
         </div>
         <div class="fb-copy-box">
             <h3>Ringkasan Siap Salin</h3>
@@ -370,7 +370,7 @@
             <blockquote class="dalil">Fatwa DSN-MUI No. 09/DSN-MUI/IV/2000 tentang Pembiayaan Ijarah — ujrah dan jangka waktu sewa harus disepakati dan dinyatakan jelas dalam akad.</blockquote>
         </div>
         <div class="card-actions">
-            <a class="btn btn-outline-dark" href="{{ route('edukasi.show', 'ijarah') }}">Materi: Ijarah (Sewa dan Upah) &rarr;</a>
+            <a class="btn btn-outline-dark" href="{{ route('edukasi.show', 'ijarah') }}">Materi: Ijarah (Sewa dan Upah) @include('partials.ikon-panah', ['jenis' => 'kanan'])</a>
         </div>
         <div class="fb-copy-box">
             <h3>Ringkasan Siap Salin</h3>

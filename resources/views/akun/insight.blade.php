@@ -28,7 +28,7 @@
       <span style="width:{{ $kelengkapan['persen'] }}%"></span>
     </div>
     <p class="muted">{{ $kelengkapan['terisi'] }} dari {{ $kelengkapan['total'] }} terisi.@if(!empty($kelengkapan['kurang'])) Kurang: {{ implode(', ', $kelengkapan['kurang']) }}.@endif</p>
-    <p style="margin:0"><a class="card-link" href="{{ route('akun.profil') }}">Lengkapi profil →</a></p>
+    <p style="margin:0"><a class="card-link" href="{{ route('akun.profil') }}">Lengkapi profil @include('partials.ikon-panah', ['jenis' => 'kanan'])</a></p>
   </article>
 
   <article class="panel akun-kartu">
@@ -56,7 +56,7 @@
     @else
       <p class="muted">Belum ada skor tersimpan. Hitung skor kesiapan untuk melihat posisi dan peta jalan Anda.</p>
     @endif
-    <p style="margin:0"><a class="card-link" href="{{ route('skor.index') }}">Hitung skor kesiapan →</a></p>
+    <p style="margin:0"><a class="card-link" href="{{ route('skor.index') }}">Hitung skor kesiapan @include('partials.ikon-panah', ['jenis' => 'kanan'])</a></p>
   </article>
 
   <article class="panel akun-kartu">
@@ -70,7 +70,7 @@
         <li><span>Jenis terakhir</span><strong>{{ ucfirst($zakatTerakhir->jenis ?? '-') }}</strong></li>
       @endif
     </ul>
-    <p style="margin:0"><a class="card-link" href="{{ route('zakat.index') }}">Hitung zakat →</a></p>
+    <p style="margin:0"><a class="card-link" href="{{ route('zakat.index') }}">Hitung zakat @include('partials.ikon-panah', ['jenis' => 'kanan'])</a></p>
   </article>
 
   <article class="panel akun-kartu">
@@ -92,7 +92,7 @@
     @else
       <p class="muted">Pengingat haul belum diatur. Tetapkan tanggal mulai haul agar jatuh temponya terpantau.</p>
     @endif
-    <p style="margin:0"><a class="card-link" href="{{ route('kalender.index') }}">Atur pengingat haul →</a></p>
+    <p style="margin:0"><a class="card-link" href="{{ route('kalender.index') }}">Atur pengingat haul @include('partials.ikon-panah', ['jenis' => 'kanan'])</a></p>
   </article>
 
   <article class="panel akun-kartu">
@@ -105,7 +105,7 @@
       @if(!empty($passwordInfo['terakhir_teks']))<li><span>Terakhir diubah</span><strong>{{ $passwordInfo['terakhir_teks'] }}</strong></li>@endif
       @if(!empty($passwordInfo['boleh_lagi_teks']))<li><span>Boleh ubah lagi</span><strong>{{ $passwordInfo['boleh_lagi_teks'] }}</strong></li>@endif
     </ul>
-    <p style="margin:0"><a class="card-link" href="{{ route('akun.pengaturan') }}">Kelola pengaturan akun →</a></p>
+    <p style="margin:0"><a class="card-link" href="{{ route('akun.pengaturan') }}">Kelola pengaturan akun @include('partials.ikon-panah', ['jenis' => 'kanan'])</a></p>
   </article>
 </section>
 </div>

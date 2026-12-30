@@ -33,11 +33,11 @@
         <h2>Sumber</h2>
         <ul class="sumber-list">
             @foreach($m['sumber'] as $sumber)
-                <li><a href="{{ $sumber }}" target="_blank" rel="noopener">{{ parse_url($sumber, PHP_URL_HOST) }} ↗</a></li>
+                <li><a href="{{ $sumber }}" target="_blank" rel="noopener">{{ parse_url($sumber, PHP_URL_HOST) }} @include('partials.ikon-panah', ['jenis' => 'keluar'])</a></li>
             @endforeach
         </ul>
         <div class="card-actions">
-            <a class="btn btn-primary" href="{{ route('edukasi.show', $m['slug']) }}">Baca materi lengkap: {{ $m['judul'] }} &rarr;</a>
+            <a class="btn btn-primary" href="{{ route('edukasi.show', $m['slug']) }}">Baca materi lengkap: {{ $m['judul'] }} @include('partials.ikon-panah', ['jenis' => 'kanan'])</a>
         </div>
     </article>
 
@@ -61,7 +61,7 @@
                     <h3>{{ $item['materi']['judul'] }}</h3>
                     <p>{{ $item['materi']['ringkasan'] }}</p>
                     <div class="card-actions">
-                        <a class="btn btn-outline-dark" href="{{ route('edukasi.show', $item['materi']['slug']) }}">Baca materi &rarr;</a>
+                        <a class="btn btn-outline-dark" href="{{ route('edukasi.show', $item['materi']['slug']) }}">Baca materi @include('partials.ikon-panah', ['jenis' => 'kanan'])</a>
                     </div>
                 </article>
             @endforeach
@@ -77,7 +77,7 @@
                     <h3>{{ $item['materi']['judul'] }}</h3>
                     <p>{{ $item['materi']['ringkasan'] }}</p>
                     <div class="card-actions">
-                        <a class="btn btn-outline-dark" href="{{ route('edukasi.show', $item['materi']['slug']) }}">Baca materi &rarr;</a>
+                        <a class="btn btn-outline-dark" href="{{ route('edukasi.show', $item['materi']['slug']) }}">Baca materi @include('partials.ikon-panah', ['jenis' => 'kanan'])</a>
                     </div>
                 </article>
             @endforeach
