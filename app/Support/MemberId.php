@@ -32,14 +32,16 @@ class MemberId
                 if (!self::lock()) {
                     throw new \RuntimeException('Kunci penomoran sedang dipakai.');
                 }
-                $fresh = DB::table('users')->where('id', $user->id)->value('member_no');
-                if (!empty($fresh)) {
-                    $user->member_no = (int) $fresh;
-                    return;
+                $row = DB::selectOne(
+                    'UPDATE users SET member_no = (SELECT COALESCE(MAX(member_no), 0) + 1 FROM users) '
+                    . 'WHERE id = ? AND member_no IS NULL RETURNING member_no',
+                    [$user->id]
+                );
+                if ($row) {
+                    $user->member_no = (int) $row->member_no;
+                } else {
+                    $user->member_no = (int) DB::table('users')->where('id', $user->id)->value('member_no');
                 }
-                $next = (int) DB::table('users')->max('member_no') + 1;
-                DB::table('users')->where('id', $user->id)->update(['member_no' => $next]);
-                $user->member_no = $next;
             });
         } catch (\Throwable $e) {
             Log::warning('MemberId assign gagal: ' . get_class($e) . ': ' . $e->getMessage());
@@ -62,19 +64,16 @@ class MemberId
                 if (!self::lock()) {
                     return;
                 }
-                $next = (int) DB::table('users')->max('member_no') + 1;
-                // Terverifikasi paling awal lebih dulu, lalu sisanya
-                // menurut urutan pendaftaran.
-                $ids = DB::table('users')
-                    ->whereNull('member_no')
-                    ->orderByRaw('CASE WHEN email_verified_at IS NULL THEN 1 ELSE 0 END')
-                    ->orderByRaw('COALESCE(email_verified_at, created_at) ASC')
-                    ->orderBy('id')
-                    ->pluck('id');
-                foreach ($ids as $id) {
-                    DB::table('users')->where('id', $id)->update(['member_no' => $next]);
-                    $next++;
-                }
+                // Satu UPDATE: terverifikasi paling awal lebih dulu,
+                // lalu sisanya menurut urutan pendaftaran.
+                DB::statement(
+                    'UPDATE users u SET member_no = sub.nomor FROM ('
+                    . 'SELECT id, (SELECT COALESCE(MAX(member_no), 0) FROM users) '
+                    . '+ ROW_NUMBER() OVER (ORDER BY CASE WHEN email_verified_at IS NULL THEN 1 ELSE 0 END, '
+                    . 'COALESCE(email_verified_at, created_at) ASC, id ASC) AS nomor '
+                    . 'FROM users WHERE member_no IS NULL'
+                    . ') sub WHERE u.id = sub.id'
+                );
             });
         } catch (\Throwable $e) {
             Log::warning('MemberId backfill gagal: ' . get_class($e) . ': ' . $e->getMessage());

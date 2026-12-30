@@ -30,7 +30,12 @@ class DatabaseSetup
             // Jalur cepat: satu query memastikan seluruh tabel/kolom
             // sudah ada dan semua akun sudah bernomor, tanpa belasan
             // query skema ke Neon pada setiap permintaan akun.
-            if (self::sudahLengkap()) {
+            $detail = self::detailKelengkapan();
+            if ($detail && $detail['tabel'] >= 9 && $detail['kolom'] >= 4) {
+                // Skema lengkap; hanya penomoran yang mungkin kurang.
+                if ($detail['tanpa_nomor'] > 0) {
+                    MemberId::backfill();
+                }
                 self::$sudah = true;
                 return true;
             }
@@ -181,8 +186,11 @@ class DatabaseSetup
         }
     }
 
-    /** Seluruh tabel/kolom akun ada dan tidak ada akun tanpa nomor. */
-    private static function sudahLengkap(): bool
+    /**
+     * Kelengkapan skema akun dalam satu query.
+     * @return array{tabel:int, kolom:int, tanpa_nomor:int}|null
+     */
+    private static function detailKelengkapan(): ?array
     {
         try {
             $row = DB::selectOne(
@@ -194,9 +202,16 @@ class DatabaseSetup
                 . "AND table_name = 'users' AND column_name IN ('member_no','bio','city','avatar_data')) AS kolom, "
                 . "(SELECT count(*) FROM users WHERE member_no IS NULL) AS tanpa_nomor"
             );
-            return $row && (int) $row->tabel >= 9 && (int) $row->kolom >= 4 && (int) $row->tanpa_nomor === 0;
+            if (!$row) {
+                return null;
+            }
+            return [
+                'tabel' => (int) $row->tabel,
+                'kolom' => (int) $row->kolom,
+                'tanpa_nomor' => (int) $row->tanpa_nomor,
+            ];
         } catch (\Throwable $e) {
-            return false;
+            return null;
         }
     }
 
