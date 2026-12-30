@@ -1,7 +1,7 @@
 @extends('layouts.app')
-@section('title', '{{ \App\Support\Bahasa::t('ks.title') }}')
+@section('title', \App\Support\Bahasa::t('ks.title'))
 @section('content')
-@include('partials.breadcrumb', ['jejak' => [['label' => \App\Support\Bahasa::t('nav.home'), 'url' => route('home')], ['label' => '{{ \App\Support\Bahasa::t('ks.crumb') }}', 'url' => null]], 'kembali' => null])
+@include('partials.breadcrumb', ['jejak' => [['label' => \App\Support\Bahasa::t('nav.home'), 'url' => route('home')], ['label' => \App\Support\Bahasa::t('ks.crumb'), 'url' => null]], 'kembali' => null])
 
 <section class="hero" aria-labelledby="judul-kerja-sama">
   <p class="hero-eyebrow">{{ \App\Support\Bahasa::t('ks.eyebrow') }}</p>
@@ -60,7 +60,7 @@
     <p class="muted">{{ \App\Support\Bahasa::t('ks.contact_p') }}</p>
     <div class="hero-actions">
       @if($kontakEmail)
-        <a class="btn btn-primary" href="mailto:{{ $kontakEmail }}?subject={{ rawurlencode('{{ \App\Support\Bahasa::t('ks.email_subject') }}') }}">Email: {{ $kontakEmail }}</a>
+        <a class="btn btn-primary" href="mailto:{{ $kontakEmail }}?subject={{ rawurlencode(\App\Support\Bahasa::t('ks.email_subject')) }}">Email: {{ $kontakEmail }}</a>
       @endif
       @if($kontakWhatsappUrl)
         <a class="btn btn-gold" href="{{ $kontakWhatsappUrl }}" target="_blank" rel="noopener">WhatsApp: {{ $kontakWhatsapp }}</a>

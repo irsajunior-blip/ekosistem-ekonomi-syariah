@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', '{{ \App\Support\Bahasa::t('login.title') }}')
+@section('title', \App\Support\Bahasa::t('login.title'))
 @section('content')
 <style>
 .auth-shell{display:grid;grid-template-columns:1fr;gap:22px;max-width:980px;margin:8px auto 0;align-items:stretch}
