@@ -14,7 +14,7 @@
     </div>
     <div class="hero-stats" aria-label="Data hari ini">
         <div class="hero-stat"><b>{{ $totalLembaga }}</b><span>Lembaga ekosistem</span></div>
-        <div class="hero-stat"><b>{{ \App\Data\Harian::hargaEmasTeks() ?? '—' }}</b><span>Emas Antam / gram@if(\App\Data\Harian::tanggalHargaSingkat()) · per {{ \App\Data\Harian::tanggalHargaSingkat() }}@endif</span></div>
+        <div class="hero-stat"><b>{{ \App\Data\Harian::hargaEmasTeks() ?? '—' }}</b><span>Emas Antam / gram @if(\App\Data\Harian::tanggalHargaSingkat()) · per {{ \App\Data\Harian::tanggalHargaSingkat() }}@endif</span></div>
         <div class="hero-stat"><b>{{ \App\Data\Harian::tanggalHijriahTeks() ?? '—' }}</b><span>Tanggal Hijriah</span></div>
         <div class="hero-stat"><b>{{ count(\App\Data\JejakLokal::all()) }}</b><span>Titik lokal Ponorogo–Madiun</span></div>
     </div>
