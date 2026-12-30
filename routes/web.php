@@ -116,7 +116,7 @@ Route::get('/diag-db-778899', function () {
     ));
     $langkah('transaksi', function () {
         return \Illuminate\Support\Facades\DB::transaction(function () {
-            \Illuminate\Support\Facades\DB::statement('SELECT pg_advisory_xact_lock(778899001)');
+            \Illuminate\Support\Facades\DB::select('SELECT pg_advisory_xact_lock(CAST(? AS bigint)) AS kunci', [778899001]);
             return \Illuminate\Support\Facades\DB::table('users')->whereNull('member_no')->count();
         });
     });

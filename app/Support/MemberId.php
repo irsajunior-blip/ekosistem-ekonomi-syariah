@@ -86,7 +86,7 @@ class MemberId
     {
         try {
             if (DB::connection()->getDriverName() === 'pgsql') {
-                DB::statement('SELECT pg_advisory_xact_lock(778899001)');
+                DB::select('SELECT pg_advisory_xact_lock(CAST(? AS bigint)) AS kunci', [778899001]);
             }
         } catch (\Throwable $e) {
             // Abaikan: indeks unik tetap mencegah nomor ganda.
