@@ -117,8 +117,14 @@ class Lembaga
                 'kategori' => 'perbankan',
                 'peran' => 'Bank umum syariah bagian dari grup BCA.',
                 'deskripsi' => 'BCA Syariah menyediakan tabungan, deposito, dan pembiayaan kendaraan serta rumah berakad syariah.',
-                'layanan' => ['Tahapan iB', 'Deposito iB', 'KKB iB & KPR iB BCA Syariah'],
-                'url' => 'https://www.bcasyariah.co.id',
+                'layanan' => ['Tahapan iB', 'Deposito iB', 'KKB iB & KPR iB BCA Syariah', 'BSya by BCA Syariah (mobile banking)'],
+                // Situs www.bcasyariah.co.id memblokir sebagian browser
+                // dengan 403 Forbidden (terbukti di HP pengunjung,
+                // 30 Des 2026), jadi tautan diarahkan ke kanal resmi
+                // aplikasi BSya yang terbuka di browser biasa.
+                'url' => 'https://play.google.com/store/apps/details?id=id.co.bcasyariah.bsya',
+                'url_label' => 'Kanal resmi',
+                'url_catatan' => 'Situs resmi BCA Syariah beralamat di www.bcasyariah.co.id. Sebagian browser terhalang perlindungan situs tersebut (403 Forbidden), sehingga tombol di atas membuka kanal resmi aplikasi BSya by BCA Syariah.',
                 'sumber' => 'Situs resmi BCA Syariah & publikasi OJK',
             ],
             [
