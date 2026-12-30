@@ -1,20 +1,22 @@
 @extends('layouts.app')
 @section('title', 'Beranda — Ekosistem Ekonomi Syariah Indonesia')
 @section('content')
-<section class="hero" aria-labelledby="judul-beranda">
-    <img class="hero-logo" src="{{ asset('logo.svg') }}" alt="Logo Ekosistem Ekonomi Syariah" width="48" height="48">
-    <p class="hero-eyebrow">Ekosistem Ekonomi Syariah Indonesia</p>
+<section class="hero hero-home" aria-labelledby="judul-beranda">
+    <div class="hero-top">
+        <img class="hero-logo" src="{{ asset('logo.svg') }}" alt="Logo Ekosistem Ekonomi Syariah" width="40" height="40">
+        <p class="hero-eyebrow">Ekosistem Ekonomi Syariah Indonesia</p>
+    </div>
     <h1 id="judul-beranda">Menggerakkan Ekonomi Syariah Indonesia dalam Satu Ekosistem</h1>
-    <p>Regulator, perbankan, zakat dan wakaf, halal, pasar modal, dan edukasi syariah dalam satu portal.</p>
+    <p class="hero-lead">Regulator, perbankan, zakat dan wakaf, halal, pasar modal, dan edukasi syariah dalam satu portal.</p>
     <div class="hero-actions">
         <a class="btn btn-gold" href="{{ route('lembaga.index') }}">Jelajahi {{ $totalLembaga }} Lembaga</a>
         <a class="btn btn-outline" href="{{ route('zakat.index') }}">Hitung Zakat</a>
     </div>
     <div class="hero-stats" aria-label="Data hari ini">
-        <div class="hero-stat"><b>{{ $totalLembaga }} lembaga</b><span>Regulator, perbankan, ZISWAF, halal, pasar modal, fintech</span></div>
-        <div class="hero-stat"><b>{{ \App\Data\Harian::hargaEmasTeks() ?? '—' }}</b><span>Emas Antam 1 gram · {{ \App\Data\Harian::tanggalHargaTeks() }}</span></div>
-        <div class="hero-stat"><b>{{ \App\Data\Harian::tanggalHijriahTeks() ?? '—' }}</b><span>{{ \App\Data\Harian::tanggalMasehi() }}</span></div>
-        <div class="hero-stat"><b>{{ count(\App\Data\JejakLokal::all()) }} titik lokal</b><span>Jejak ekonomi syariah Ponorogo–Madiun</span></div>
+        <div class="hero-stat"><b>{{ $totalLembaga }}</b><span>Lembaga ekosistem</span></div>
+        <div class="hero-stat"><b>{{ \App\Data\Harian::hargaEmasTeks() ?? '—' }}</b><span>Emas Antam / gram</span></div>
+        <div class="hero-stat"><b>{{ \App\Data\Harian::tanggalHijriahTeks() ?? '—' }}</b><span>Tanggal Hijriah</span></div>
+        <div class="hero-stat"><b>{{ count(\App\Data\JejakLokal::all()) }}</b><span>Titik lokal Ponorogo–Madiun</span></div>
     </div>
     <p class="hero-note">Profil lembaga ditinjau dari publikasi resmi, terakhir {{ $tanggalAkses }}. Harga emas dan penanggalan Hijriah diperbarui otomatis setiap hari pukul 07.30 WIB.</p>
 </section>

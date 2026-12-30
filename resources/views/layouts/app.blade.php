@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=21' }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=22' }}">
     @include('partials.fitur-baru-css')
 </head>
 <body>
@@ -20,13 +20,13 @@
     <div class="container">
         <span class="dot" aria-hidden="true"></span>
         @if(\App\Data\Harian::tanggalMasehi())
-            <span>{{ \App\Data\Harian::tanggalMasehi() }}@if(\App\Data\Harian::tanggalHijriahTeks()) · <b>{{ \App\Data\Harian::tanggalHijriahTeks() }}</b>@endif</span>
+            <span class="strip-tanggal">{{ \App\Data\Harian::tanggalMasehi() }}@if(\App\Data\Harian::tanggalHijriahTeks()) · <b>{{ \App\Data\Harian::tanggalHijriahTeks() }}</b>@endif</span>
         @endif
         @if(\App\Data\Harian::hargaEmasTeks())
-            <span>Emas Antam 1 gram <b>{{ \App\Data\Harian::hargaEmasTeks() }}</b>@if(\App\Data\Harian::tanggalHargaTeks()) ({{ \App\Data\Harian::tanggalHargaTeks() }})@endif</span>
+            <span class="strip-emas">Emas Antam 1 gram <b>{{ \App\Data\Harian::hargaEmasTeks() }}</b>@if(\App\Data\Harian::tanggalHargaTeks()) <span class="strip-emas-tanggal">({{ \App\Data\Harian::tanggalHargaTeks() }})</span>@endif</span>
         @endif
         @if(\App\Data\Harian::diperbaruiTeks())
-            <span>Data diperbarui otomatis setiap hari · terakhir {{ \App\Data\Harian::diperbaruiTeks() }}</span>
+            <span class="strip-update">Data diperbarui otomatis setiap hari · terakhir {{ \App\Data\Harian::diperbaruiTeks() }}</span>
         @endif
     </div>
 </div>
