@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#04382a">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="apple-touch-icon" href="{{ asset('logo.svg') }}">
-    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=5' }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=6' }}">
 </head>
 <body>
 <div class="data-strip">
@@ -100,5 +100,15 @@
         <a href="{{ route('login') }}" class="{{ request()->routeIs('login','register') ? 'active' : '' }}"><span class="bn-icon">@include('partials.ikon', ['nama' => 'akun'])</span>Masuk</a>
     @endauth
 </nav>
+<script>
+// Fallback monogram: logo yang gagal/kosong/tidak selesai dimuat
+// (anti-bot lembaga) diganti monogram, kartu tidak pernah kosong.
+document.querySelectorAll('.logo-lembaga img').forEach(function(img){
+  function gagal(){ if(img.parentElement){img.parentElement.classList.add('tanpa-logo');} img.remove(); }
+  if(img.complete && img.naturalWidth===0){ gagal(); return; }
+  img.addEventListener('error', gagal);
+  setTimeout(function(){ if(!img.complete || img.naturalWidth===0){ gagal(); } }, 6000);
+});
+</script>
 </body>
 </html>

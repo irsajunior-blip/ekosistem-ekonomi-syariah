@@ -63,9 +63,10 @@ class LogoLembaga
             'bsi' => ['url' => 'https://www.bankbsi.co.id/img/logo-dark.png', 'gelap' => true],
             // Logo bertumpuk resmi bankmuamalat.co.id (1663x752).
             'bank-muamalat' => ['url' => 'https://www.bankmuamalat.co.id/assets/images/pages/BMI_Logo.png'],
-            // Logo full-color resmi bcasyariah.co.id (1941x331); fetch dari
-            // jaringan pemeriksaan timeout, arsip web 16 Des 2026 HTTP 200.
-            'bca-syariah' => ['url' => 'https://www.bcasyariah.co.id/cfind/source/images/logo-bcas-full-color.png'],
+            // Logo resmi dari halaman program resmi bcasyariah.co.id
+            // (sahabatberkahmu); URL cfind sebelumnya tampil kosong di
+            // browser pengunjung karena anti-bot host www.
+            'bca-syariah' => ['url' => 'https://bcasyariah.co.id/sahabatberkahmu/images/bca-syariah-logo.png'],
             // SVG logo berwarna resmi megasyariah.co.id (header situs baru).
             'bank-mega-syariah' => ['url' => 'https://www.megasyariah.co.id/bms-new/asset/images/LogoColor.svg'],
             // Favicon resmi btpnsyariah.com; file logo lebih besar tidak

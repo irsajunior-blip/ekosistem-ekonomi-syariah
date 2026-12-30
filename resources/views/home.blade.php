@@ -24,7 +24,7 @@
     @foreach(\App\Data\Lembaga::all() as $l)
         <a href="{{ route('lembaga.show', $l['slug']) }}">
             @include('partials.logo-lembaga', ['l' => $l])
-            <span>{{ $l['singkatan'] }}</span>
+            <span>{{ $l['slug'] === 'dompet-dhuafa' ? $l['nama'] : $l['singkatan'] }}</span>
         </a>
     @endforeach
 </section>
