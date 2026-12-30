@@ -1,7 +1,7 @@
 {{-- Ikon garis orisinal (SVG inline, hijau zamrud + aksen emas).
      Pemakaian: @include('partials.ikon', ['nama' => 'keuangan'])
      Nama tersedia: keuangan, ziswaf, pasar, lembaga, edukasi,
-     kalkulator, beranda, akun. Warna mengikuti color elemen induk. --}}
+     kalkulator, beranda, akun, kembali. Warna mengikuti color elemen induk. --}}
 <svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
      aria-hidden="true" focusable="false">
@@ -55,6 +55,11 @@
         {{-- Pengguna --}}
         <circle cx="12" cy="8" r="3.7"/>
         <path d="M4.8 20.4c1.5-3.3 4.1-5 7.2-5s5.7 1.7 7.2 5"/>
+        @break
+    @case('kembali')
+        {{-- Panah kembali ke kiri --}}
+        <path d="M20 12H5"/>
+        <path class="aksen" d="m11 5.5-6.5 6.5 6.5 6.5"/>
         @break
     @default
         {{-- Bintang delapan sudut --}}

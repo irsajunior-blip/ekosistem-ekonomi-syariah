@@ -1,10 +1,10 @@
 @extends('layouts.app')
 @section('title', 'Jejak Ponorogo–Madiun — Ekosistem Ekonomi Syariah')
 @section('content')
+@include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Jejak Ponorogo–Madiun', 'url' => null]], 'kembali' => null])
 <section class="panel">
-    <p class="hero-eyebrow" style="color:var(--zamrud-700)">Jejak Ponorogo–Madiun</p>
-    <h1 style="margin:.2em 0">Ekosistem Syariah yang Hidup di Sekitar Kita</h1>
-    <p>{{ $total }} lembaga dan titik ekonomi syariah di Kabupaten Ponorogo, Kota Madiun, dan Kabupaten Madiun: perbankan syariah, BMT dan koperasi, zakat dan wakaf, kampung halal, pesantren, perguruan tinggi, dan masjid — lengkap dengan alamat dan layanan, disusun dari publikasi resmi, dengan penambahan entri terakhir ditinjau {{ $tanggalAkses }}. Ketuk nama lembaga untuk membuka profil lengkapnya.</p>
+    <h1 class="page-title">Ekosistem Syariah yang Hidup di Sekitar Kita</h1>
+    <p class="lead">{{ $total }} lembaga dan titik ekonomi syariah di Kabupaten Ponorogo, Kota Madiun, dan Kabupaten Madiun: perbankan syariah, BMT dan koperasi, zakat dan wakaf, kampung halal, pesantren, perguruan tinggi, dan masjid — lengkap dengan alamat dan layanan, disusun dari publikasi resmi, dengan penambahan entri terakhir ditinjau {{ $tanggalAkses }}. Ketuk nama lembaga untuk membuka profil lengkapnya.</p>
 </section>
 
 <form method="get" action="{{ route('jejak.index') }}" class="panel filter-bar">
@@ -37,7 +37,7 @@
 <div class="fb-jejak-hasil">
     <p class="muted">Menampilkan <strong>{{ $entri->count() }}</strong> dari {{ $total }} entri{{ $adaFilter ? ' untuk filter yang dipilih' : '' }}.</p>
     @if($adaFilter)
-        <a class="fb-jejak-reset" href="{{ route('jejak.index') }}">Tampilkan semua entri</a>
+        <a class="btn btn-outline-dark" href="{{ route('jejak.index') }}">Tampilkan Semua Entri</a>
     @endif
 </div>
 
@@ -61,9 +61,9 @@
                     @endif
                     <p class="muted">Sumber: {{ $e['sumber'] }} · ditinjau {{ $e['diperiksa'] }}</p>
                     <div class="card-actions">
-                        <a class="card-link" href="{{ route('jejak.show', $e['slug']) }}">Lihat profil →</a>
+                        <a class="btn btn-primary" style="flex:1 1 auto" href="{{ route('jejak.show', $e['slug']) }}">Lihat profil →</a>
                         @if(!empty($e['url']))
-                            <a class="card-link eksternal" href="{{ $e['url'] }}" target="_blank" rel="noopener" referrerpolicy="no-referrer">Kanal resmi ↗</a>
+                            <a class="btn btn-outline-dark" style="flex:1 1 auto" href="{{ $e['url'] }}" target="_blank" rel="noopener" referrerpolicy="no-referrer">Kanal resmi ↗</a>
                         @endif
                     </div>
                 </article>
@@ -73,8 +73,9 @@
 @endforeach
 
 @if($entri->count() === 0)
-    <section class="panel">
-        <p>Tidak ada entri yang cocok dengan pencarian dan filter tersebut.</p>
+    <section class="panel" aria-live="polite">
+        <h2>Tidak Ada Entri yang Cocok</h2>
+        <p>Tidak ada entri yang cocok dengan pencarian dan filter tersebut. Coba kata kunci yang lebih umum atau tampilkan kembali seluruh entri.</p>
         <p><a class="btn btn-primary" href="{{ route('jejak.index') }}">Reset filter dan tampilkan semua</a></p>
     </section>
 @endif

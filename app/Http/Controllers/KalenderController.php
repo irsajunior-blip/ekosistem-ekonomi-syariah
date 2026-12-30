@@ -98,6 +98,24 @@ class KalenderController extends Controller
             'Penanggalan Hijriah hisab tabular; penetapan resmi mengikuti pemerintah. Ekosistem Ekonomi Syariah: ' . route('kalender.index'),
         ]));
 
+        // Simpan pengingat haul ke sesi agar tampil di dashboard pengguna.
+        // Sisa hari dihitung ulang di dashboard dari tanggal jatuh tempo,
+        // sehingga tetap akurat pada kunjungan berikutnya.
+        $request->session()->put('pengingat_haul', [
+            'tanggal_mulai' => $mulai->format('Y-m-d'),
+            'mulai_teks' => $hasilHaul['mulai_teks'],
+            'mulai_hijriah' => $hasilHaul['mulai_hijriah'],
+            'jatuh_tempo' => $jatuhTempo->format('Y-m-d'),
+            'jatuh_tempo_teks' => $hasilHaul['jatuh_tempo_teks'],
+            'jatuh_tempo_hijriah' => $hasilHaul['jatuh_tempo_hijriah'],
+            'sisa_hari' => $selisihHari,
+            'harta' => $harta,
+            'zakat' => $hasilHaul['zakat'],
+            'nisab' => $nisab,
+            'wajib' => $wajib,
+            'disimpan_pada' => now()->translatedFormat('j F Y, H:i') . ' WIB',
+        ]);
+
         return view('kalender.index', $this->dataHalaman([
             'inputHaul' => $input,
             'hasilHaul' => $hasilHaul,

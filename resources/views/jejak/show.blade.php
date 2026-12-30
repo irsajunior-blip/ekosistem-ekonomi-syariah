@@ -1,14 +1,14 @@
 @extends('layouts.app')
 @section('title', $entri['nama'] . ' — Jejak Ponorogo–Madiun')
 @section('content')
-<a class="fb-jejak-kembali" href="{{ route('jejak.index', ['wilayah' => $entri['wilayah']]) }}">← Kembali ke Jejak Ponorogo–Madiun</a>
+@include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Jejak Ponorogo–Madiun', 'url' => route('jejak.index')], ['label' => $entri['nama'], 'url' => null]], 'kembali' => ['label' => 'Kembali ke Jejak Ponorogo–Madiun', 'url' => route('jejak.index', ['wilayah' => $entri['wilayah']])]])
 
 <section class="panel">
     <div class="fb-jejak-badge-row">
         <span class="badge">{{ $kategoriList[$entri['kategori']] ?? $entri['kategori'] }}</span>
         <span class="badge">{{ $wilayahList[$entri['wilayah']] ?? $entri['wilayah'] }}</span>
     </div>
-    <h1 style="margin:.2em 0">{{ $entri['nama'] }}</h1>
+    <h1 class="page-title">{{ $entri['nama'] }}</h1>
     @if(!empty($entri['singkatan']))
         <p class="muted" style="margin-top:0">{{ $entri['singkatan'] }}</p>
     @endif
@@ -54,10 +54,6 @@
     @endif
 
     <p class="muted">Jam layanan dan alamat dapat berubah; konfirmasikan melalui kanal resmi lembaga sebelum berkunjung.</p>
-    <p>
-        <a class="btn btn-outline-dark" href="{{ route('jejak.index', ['kategori' => $entri['kategori']]) }}">Lihat kategori yang sama</a>
-        <a class="btn btn-outline-dark" href="{{ route('jejak.index', ['wilayah' => $entri['wilayah']]) }}">Lihat wilayah yang sama</a>
-    </p>
 </section>
 
 @if(!empty($terkait))
@@ -70,10 +66,16 @@
                 <p class="muted">{{ $wilayahList[$e['wilayah']] ?? $e['wilayah'] }} · {{ $e['alamat'] }}</p>
                 <p>{{ $e['peran'] }}</p>
                 <div class="card-actions">
-                    <a class="card-link" href="{{ route('jejak.show', $e['slug']) }}">Lihat profil →</a>
+                    <a class="btn btn-outline-dark" href="{{ route('jejak.show', $e['slug']) }}">Lihat profil →</a>
                 </div>
             </article>
         @endforeach
     </section>
 @endif
+
+<nav class="fb-aksi" aria-label="Navigasi bawah halaman">
+    <a class="btn btn-primary" href="{{ route('jejak.index', ['wilayah' => $entri['wilayah']]) }}">Kembali ke Jejak Ponorogo–Madiun</a>
+    <a class="btn btn-outline-dark" href="{{ route('jejak.index', ['kategori' => $entri['kategori']]) }}">Lihat Kategori yang Sama</a>
+    <a class="btn btn-outline-dark" href="{{ route('jejak.index', ['wilayah' => $entri['wilayah']]) }}">Lihat Wilayah yang Sama</a>
+</nav>
 @endsection

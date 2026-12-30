@@ -1,8 +1,10 @@
 @extends('layouts.app')
 @section('title', 'Keuangan Syariah — Ekosistem Ekonomi Syariah')
 @section('content')
+@include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Keuangan Syariah', 'url' => null]], 'kembali' => null])
 <h1 class="page-title">Keuangan Syariah</h1>
 <p class="lead">Perbankan, BMT dan koperasi, gadai, fintech, asuransi, serta pasar modal syariah berizin di Indonesia. Ketentuan produk terbaru tersedia di kanal resmi masing-masing lembaga.</p>
+<h2 class="section-title">Lembaga Keuangan Syariah</h2>
 <section class="grid">
     @foreach($lembaga as $l)
         @include('partials.kartu-lembaga', ['l' => $l, 'kategoriList' => $kategoriList])
@@ -25,6 +27,7 @@
 @if($simulasi)
     <section class="panel result">
         <h2>Hasil Simulasi Murabahah</h2>
+        <div class="fb-table-wrap">
         <table class="table">
             <tr><th>Harga pokok</th><td>Rp {{ number_format($simulasi['pokok'], 0, ',', '.') }}</td></tr>
             <tr><th>Margin keuntungan</th><td>Rp {{ number_format($simulasi['margin'], 0, ',', '.') }}</td></tr>
@@ -33,7 +36,11 @@
             <tr><th>Sisa yang diangsur</th><td>Rp {{ number_format($simulasi['sisa'], 0, ',', '.') }}</td></tr>
             <tr><th>Angsuran per bulan ({{ $simulasi['tenor'] }} bulan, tetap)</th><td><strong>Rp {{ number_format($simulasi['angsuran'], 0, ',', '.') }}</strong></td></tr>
         </table>
+        </div>
         <p class="muted">Dalam murabahah, harga jual dan angsuran ditetapkan tetap sejak akad dan tidak mengikuti perubahan suku bunga. Hasil perhitungan bersifat estimasi; ketentuan akhir mengikuti penawaran lembaga pembiayaan.</p>
+        <div class="fb-aksi">
+            <a class="btn btn-outline-dark" href="{{ route('simulasi.index') }}">Bandingkan di Simulasi Akad</a>
+        </div>
     </section>
 @endif
 @endsection

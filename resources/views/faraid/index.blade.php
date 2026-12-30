@@ -4,6 +4,7 @@
 @php
     $rp = fn ($n) => 'Rp ' . number_format($n, 0, ',', '.');
 @endphp
+@include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Kalkulator Faraid', 'url' => null]], 'kembali' => null])
 <h1 class="page-title">Kalkulator Faraid (Waris Islam)</h1>
 <p class="lead">Hitung pembagian harta waris untuk ahli waris inti — pasangan, anak, ayah, ibu, dan saudara kandung — setelah biaya pengurusan jenazah, utang, dan wasiat diselesaikan. Setiap bagian disertai kaidah dan dalilnya, dan hasilnya siap disalin untuk dibahas bersama keluarga.</p>
 
@@ -108,6 +109,9 @@
                 <button class="btn btn-primary" type="button" data-copy-target="teks-faraid">Salin Ringkasan</button>
                 <span class="fb-copy-status" data-copy-status aria-live="polite"></span>
             </div>
+        </div>
+        <div class="fb-aksi">
+            <a class="btn btn-outline-dark" href="{{ route('edukasi.index') }}">Pelajari Materi Edukasi Ekonomi Syariah</a>
         </div>
     </section>
 @endif

@@ -1,6 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Skor Kesiapan Syariah Personal — Ekosistem Ekonomi Syariah')
 @section('content')
+@include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Skor Kesiapan Syariah', 'url' => null]], 'kembali' => null])
 <h1 class="page-title">Skor Kesiapan Syariah Personal</h1>
 <p class="lead">Sepuluh pertanyaan singkat untuk memetakan kesiapan keuangan syariah Anda: rekening, zakat, infak, produk halal, investasi, takaful, utang, pembiayaan, wakaf, dan literasi akad. Jawab sesuai kondisi saat ini; hasil berupa skor 0–100, kategori, dan peta jalan langkah berikutnya.</p>
 

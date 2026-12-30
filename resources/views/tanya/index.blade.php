@@ -1,6 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Tanya Syariah Berdalil — Ekosistem Ekonomi Syariah')
 @section('content')
+@include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Tanya Syariah', 'url' => null]], 'kembali' => null])
 <h1 class="page-title">Tanya Syariah Berdalil</h1>
 <p class="lead">Tulis pertanyaan seputar ekonomi dan keuangan syariah. Jawaban diambil dari 16 materi edukasi terkurasi portal ini, lengkap dengan dalil Al-Qur'an, hadis, fatwa DSN-MUI, dan sumber rujukannya.</p>
 
@@ -32,11 +33,11 @@
         <h2>Sumber</h2>
         <ul class="sumber-list">
             @foreach($m['sumber'] as $sumber)
-                <li><a href="{{ $sumber }}" target="_blank" rel="noopener">{{ $sumber }}</a></li>
+                <li><a href="{{ $sumber }}" target="_blank" rel="noopener">{{ parse_url($sumber, PHP_URL_HOST) }} ↗</a></li>
             @endforeach
         </ul>
         <div class="card-actions">
-            <a class="card-link" href="{{ route('edukasi.show', $m['slug']) }}">Baca materi lengkap: {{ $m['judul'] }} &rarr;</a>
+            <a class="btn btn-primary" href="{{ route('edukasi.show', $m['slug']) }}">Baca materi lengkap: {{ $m['judul'] }} &rarr;</a>
         </div>
     </article>
 
@@ -60,7 +61,7 @@
                     <h3>{{ $item['materi']['judul'] }}</h3>
                     <p>{{ $item['materi']['ringkasan'] }}</p>
                     <div class="card-actions">
-                        <a class="card-link" href="{{ route('edukasi.show', $item['materi']['slug']) }}">Baca materi &rarr;</a>
+                        <a class="btn btn-outline-dark" href="{{ route('edukasi.show', $item['materi']['slug']) }}">Baca materi &rarr;</a>
                     </div>
                 </article>
             @endforeach
@@ -76,7 +77,7 @@
                     <h3>{{ $item['materi']['judul'] }}</h3>
                     <p>{{ $item['materi']['ringkasan'] }}</p>
                     <div class="card-actions">
-                        <a class="card-link" href="{{ route('edukasi.show', $item['materi']['slug']) }}">Baca materi &rarr;</a>
+                        <a class="btn btn-outline-dark" href="{{ route('edukasi.show', $item['materi']['slug']) }}">Baca materi &rarr;</a>
                     </div>
                 </article>
             @endforeach

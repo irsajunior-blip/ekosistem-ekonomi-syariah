@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', $lembaga['nama'] . ' — Ekosistem Ekonomi Syariah')
 @section('content')
-<p><a href="{{ route('lembaga.index') }}">← Kembali ke Direktori Lembaga</a></p>
+@include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Lembaga', 'url' => route('lembaga.index')], ['label' => $lembaga['nama'], 'url' => null]], 'kembali' => ['label' => 'Kembali ke Direktori Lembaga', 'url' => route('lembaga.index')]])
 <section class="panel lembaga-detail">
     <div class="lembaga-head">
         @include('partials.logo-lembaga', ['l' => $lembaga, 'besar' => true])
@@ -29,4 +29,9 @@
         @endforeach
     </section>
 @endif
+
+<nav class="fb-aksi" aria-label="Navigasi bawah halaman">
+    <a class="btn btn-primary" href="{{ route('lembaga.index') }}">Kembali ke Direktori Lembaga</a>
+    <a class="btn btn-outline-dark" href="{{ route('lembaga.index', ['kategori' => $lembaga['kategori']]) }}">Lembaga Sekategori: {{ $kategoriNama }}</a>
+</nav>
 @endsection

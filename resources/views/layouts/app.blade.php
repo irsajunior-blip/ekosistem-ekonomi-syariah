@@ -8,10 +8,11 @@
     <meta name="theme-color" content="#04382a">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="apple-touch-icon" href="{{ asset('logo.svg') }}">
-    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=10' }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=11' }}">
     @include('partials.fitur-baru-css')
 </head>
 <body>
+<a class="skip-link" href="#konten">Lewati ke konten</a>
 <div class="data-strip">
     <div class="container">
         <span class="dot" aria-hidden="true"></span>
@@ -36,28 +37,28 @@
             </span>
         </a>
         <nav class="main-nav" aria-label="Navigasi utama">
-            <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Beranda</a>
-            <a href="{{ route('lembaga.index') }}" class="{{ request()->routeIs('lembaga.*') ? 'active' : '' }}">Lembaga</a>
-            <a href="{{ route('keuangan.index') }}" class="{{ request()->routeIs('keuangan.*') ? 'active' : '' }}">Keuangan</a>
-            <a href="{{ route('ziswaf.index') }}" class="{{ request()->routeIs('ziswaf.*') ? 'active' : '' }}">ZISWAF</a>
-            <a href="{{ route('pasar.index') }}" class="{{ request()->routeIs('pasar.*') ? 'active' : '' }}">Pasar Halal</a>
-            <a href="{{ route('zakat.index') }}" class="{{ request()->routeIs('zakat.*') ? 'active' : '' }}">Kalkulator Zakat</a>
-            <a href="{{ route('edukasi.index') }}" class="{{ request()->routeIs('edukasi.*') ? 'active' : '' }}">Edukasi</a>
-            <a href="{{ route('skor.index') }}" class="{{ request()->routeIs('skor.*') ? 'active' : '' }}">Skor Kesiapan</a>
-            <a href="{{ route('radar.index') }}" class="{{ request()->routeIs('radar.*') ? 'active' : '' }}">Radar Harian</a>
-            <a href="{{ route('jejak.index') }}" class="{{ request()->routeIs('jejak.*') ? 'active' : '' }}">Jejak Lokal</a>
-            <a href="{{ route('simulasi.index') }}" class="{{ request()->routeIs('simulasi.*') ? 'active' : '' }}">Simulasi Akad</a>
-            <a href="{{ route('tanya.index') }}" class="{{ request()->routeIs('tanya.*') ? 'active' : '' }}">Tanya Syariah</a>
-            <a href="{{ route('faraid.index') }}" class="{{ request()->routeIs('faraid.*') ? 'active' : '' }}">Faraid</a>
-            <a href="{{ route('kalender.index') }}" class="{{ request()->routeIs('kalender.*') ? 'active' : '' }}">Kalender Syariah</a>
-            <a href="{{ route('halal.panduan') }}" class="{{ request()->routeIs('halal.*') ? 'active' : '' }}">Sertifikasi Halal</a>
-            <a href="{{ route('umkm-halal.index') }}" class="{{ request()->routeIs('umkm-halal.*') ? 'active' : '' }}">UMKM Halal Lokal</a>
+            <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}" {!! request()->routeIs('home') ? 'aria-current="page"' : '' !!}>Beranda</a>
+            <a href="{{ route('lembaga.index') }}" class="{{ request()->routeIs('lembaga.*') ? 'active' : '' }}" {!! request()->routeIs('lembaga.*') ? 'aria-current="page"' : '' !!}>Lembaga</a>
+            <a href="{{ route('keuangan.index') }}" class="{{ request()->routeIs('keuangan.*') ? 'active' : '' }}" {!! request()->routeIs('keuangan.*') ? 'aria-current="page"' : '' !!}>Keuangan</a>
+            <a href="{{ route('ziswaf.index') }}" class="{{ request()->routeIs('ziswaf.*') ? 'active' : '' }}" {!! request()->routeIs('ziswaf.*') ? 'aria-current="page"' : '' !!}>ZISWAF</a>
+            <a href="{{ route('pasar.index') }}" class="{{ request()->routeIs('pasar.*') ? 'active' : '' }}" {!! request()->routeIs('pasar.*') ? 'aria-current="page"' : '' !!}>Pasar Halal</a>
+            <a href="{{ route('zakat.index') }}" class="{{ request()->routeIs('zakat.*') ? 'active' : '' }}" {!! request()->routeIs('zakat.*') ? 'aria-current="page"' : '' !!}>Kalkulator Zakat</a>
+            <a href="{{ route('edukasi.index') }}" class="{{ request()->routeIs('edukasi.*') ? 'active' : '' }}" {!! request()->routeIs('edukasi.*') ? 'aria-current="page"' : '' !!}>Edukasi</a>
+            <a href="{{ route('skor.index') }}" class="{{ request()->routeIs('skor.*') ? 'active' : '' }}" {!! request()->routeIs('skor.*') ? 'aria-current="page"' : '' !!}>Skor Kesiapan</a>
+            <a href="{{ route('radar.index') }}" class="{{ request()->routeIs('radar.*') ? 'active' : '' }}" {!! request()->routeIs('radar.*') ? 'aria-current="page"' : '' !!}>Radar Harian</a>
+            <a href="{{ route('jejak.index') }}" class="{{ request()->routeIs('jejak.*') ? 'active' : '' }}" {!! request()->routeIs('jejak.*') ? 'aria-current="page"' : '' !!}>Jejak Lokal</a>
+            <a href="{{ route('simulasi.index') }}" class="{{ request()->routeIs('simulasi.*') ? 'active' : '' }}" {!! request()->routeIs('simulasi.*') ? 'aria-current="page"' : '' !!}>Simulasi Akad</a>
+            <a href="{{ route('tanya.index') }}" class="{{ request()->routeIs('tanya.*') ? 'active' : '' }}" {!! request()->routeIs('tanya.*') ? 'aria-current="page"' : '' !!}>Tanya Syariah</a>
+            <a href="{{ route('faraid.index') }}" class="{{ request()->routeIs('faraid.*') ? 'active' : '' }}" {!! request()->routeIs('faraid.*') ? 'aria-current="page"' : '' !!}>Faraid</a>
+            <a href="{{ route('kalender.index') }}" class="{{ request()->routeIs('kalender.*') ? 'active' : '' }}" {!! request()->routeIs('kalender.*') ? 'aria-current="page"' : '' !!}>Kalender Syariah</a>
+            <a href="{{ route('halal.panduan') }}" class="{{ request()->routeIs('halal.*') ? 'active' : '' }}" {!! request()->routeIs('halal.*') ? 'aria-current="page"' : '' !!}>Sertifikasi Halal</a>
+            <a href="{{ route('umkm-halal.index') }}" class="{{ request()->routeIs('umkm-halal.*') ? 'active' : '' }}" {!! request()->routeIs('umkm-halal.*') ? 'aria-current="page"' : '' !!}>UMKM Halal Lokal</a>
         </nav>
         <div class="header-actions">
             @auth
                 <a class="user-chip" href="{{ route('dashboard') }}">
                     <span class="avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span>
-                    <span>{{ auth()->user()->name }}</span>
+                    <span class="user-chip-nama">{{ auth()->user()->name }}</span>
                 </a>
                 <form class="logout-form" method="post" action="{{ route('logout') }}">
                     @csrf
@@ -70,7 +71,7 @@
         </div>
     </div>
 </header>
-<main class="container">
+<main class="container" id="konten" tabindex="-1">
     @if(session('status'))
         <div class="alert alert-success">{{ session('status') }}</div>
     @endif
@@ -85,12 +86,38 @@
             </div>
             <p class="muted">Portal informasi dan literasi ekonomi syariah Indonesia: regulator, perbankan, ZISWAF, jaminan produk halal, pasar modal, dan edukasi dalam satu ekosistem.</p>
         </div>
+        <nav class="footer-nav" aria-label="Jelajahi portal">
+            <p class="footer-judul"><strong>Jelajahi</strong></p>
+            <ul class="footer-links">
+                <li><a href="{{ route('home') }}">Beranda</a></li>
+                <li><a href="{{ route('lembaga.index') }}">Direktori Lembaga</a></li>
+                <li><a href="{{ route('keuangan.index') }}">Keuangan Syariah</a></li>
+                <li><a href="{{ route('ziswaf.index') }}">ZISWAF</a></li>
+                <li><a href="{{ route('pasar.index') }}">Pasar Halal &amp; UMKM</a></li>
+                <li><a href="{{ route('edukasi.index') }}">Edukasi &amp; Literasi</a></li>
+            </ul>
+        </nav>
+        <nav class="footer-nav" aria-label="Fitur utama">
+            <p class="footer-judul"><strong>Fitur Utama</strong></p>
+            <ul class="footer-links">
+                <li><a href="{{ route('zakat.index') }}">Kalkulator Zakat</a></li>
+                <li><a href="{{ route('skor.index') }}">Skor Kesiapan Syariah</a></li>
+                <li><a href="{{ route('radar.index') }}">Radar Syariah Harian</a></li>
+                <li><a href="{{ route('simulasi.index') }}">Simulasi Akad</a></li>
+                <li><a href="{{ route('tanya.index') }}">Tanya Syariah Berdalil</a></li>
+                <li><a href="{{ route('faraid.index') }}">Kalkulator Faraid</a></li>
+                <li><a href="{{ route('kalender.index') }}">Kalender Syariah</a></li>
+                <li><a href="{{ route('halal.panduan') }}">Panduan Sertifikasi Halal</a></li>
+                <li><a href="{{ route('umkm-halal.index') }}">UMKM Halal Lokal</a></li>
+                <li><a href="{{ route('jejak.index') }}">Jejak Ponorogo–Madiun</a></li>
+            </ul>
+        </nav>
         <div>
-            <p><strong>Sumber data</strong></p>
+            <p class="footer-judul"><strong>Sumber data</strong></p>
             <p class="muted">Harga emas Antam dan penanggalan diperbarui otomatis setiap hari pukul 07.30 WIB dari <a href="{{ \App\Data\Harian::sumberEmas()['url'] }}" target="_blank" rel="noopener">Logam Mulia</a>@if(\App\Data\Harian::diperbaruiTeks()), terakhir {{ \App\Data\Harian::diperbaruiTeks() }}@endif. Profil lembaga disusun dari publikasi resmi masing-masing lembaga dan ditinjau berkala.</p>
         </div>
         <div>
-            <p><strong>Ketentuan</strong></p>
+            <p class="footer-judul"><strong>Ketentuan</strong></p>
             <p class="muted footer-legal">Nama dan logo lembaga merupakan milik masing-masing lembaga dan ditampilkan untuk keperluan identifikasi. Seluruh transaksi, donasi, dan layanan dilakukan melalui kanal resmi lembaga terkait. Konten portal bersifat informatif dan bukan merupakan fatwa maupun nasihat keuangan.</p>
         </div>
     </div>
@@ -100,14 +127,14 @@
     </div>
 </footer>
 <nav class="bottom-nav" aria-label="Navigasi bawah">
-    <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}"><span class="bn-icon">@include('partials.ikon', ['nama' => 'beranda'])</span>Beranda</a>
-    <a href="{{ route('lembaga.index') }}" class="{{ request()->routeIs('lembaga.*') ? 'active' : '' }}"><span class="bn-icon">@include('partials.ikon', ['nama' => 'lembaga'])</span>Lembaga</a>
-    <a href="{{ route('zakat.index') }}" class="{{ request()->routeIs('zakat.*') ? 'active' : '' }}"><span class="bn-icon">@include('partials.ikon', ['nama' => 'kalkulator'])</span>Zakat</a>
-    <a href="{{ route('edukasi.index') }}" class="{{ request()->routeIs('edukasi.*') ? 'active' : '' }}"><span class="bn-icon">@include('partials.ikon', ['nama' => 'edukasi'])</span>Edukasi</a>
+    <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}" {!! request()->routeIs('home') ? 'aria-current="page"' : '' !!}><span class="bn-icon">@include('partials.ikon', ['nama' => 'beranda'])</span><span class="bn-label">Beranda</span></a>
+    <a href="{{ route('lembaga.index') }}" class="{{ request()->routeIs('lembaga.*') ? 'active' : '' }}" {!! request()->routeIs('lembaga.*') ? 'aria-current="page"' : '' !!}><span class="bn-icon">@include('partials.ikon', ['nama' => 'lembaga'])</span><span class="bn-label">Lembaga</span></a>
+    <a href="{{ route('zakat.index') }}" class="{{ request()->routeIs('zakat.*') ? 'active' : '' }}" {!! request()->routeIs('zakat.*') ? 'aria-current="page"' : '' !!}><span class="bn-icon">@include('partials.ikon', ['nama' => 'kalkulator'])</span><span class="bn-label">Zakat</span></a>
+    <a href="{{ route('edukasi.index') }}" class="{{ request()->routeIs('edukasi.*') ? 'active' : '' }}" {!! request()->routeIs('edukasi.*') ? 'aria-current="page"' : '' !!}><span class="bn-icon">@include('partials.ikon', ['nama' => 'edukasi'])</span><span class="bn-label">Edukasi</span></a>
     @auth
-        <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}"><span class="bn-icon">@include('partials.ikon', ['nama' => 'akun'])</span>Akun</a>
+        <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}" {!! request()->routeIs('dashboard') ? 'aria-current="page"' : '' !!}><span class="bn-icon">@include('partials.ikon', ['nama' => 'akun'])</span><span class="bn-label">Akun</span></a>
     @else
-        <a href="{{ route('login') }}" class="{{ request()->routeIs('login','register') ? 'active' : '' }}"><span class="bn-icon">@include('partials.ikon', ['nama' => 'akun'])</span>Masuk</a>
+        <a href="{{ route('login') }}" class="{{ request()->routeIs('login','register') ? 'active' : '' }}" {!! request()->routeIs('login','register') ? 'aria-current="page"' : '' !!}><span class="bn-icon">@include('partials.ikon', ['nama' => 'akun'])</span><span class="bn-label">Masuk</span></a>
     @endauth
 </nav>
 <script>

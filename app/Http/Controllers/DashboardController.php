@@ -2,20 +2,113 @@
 namespace App\Http\Controllers;
 
 use App\Support\DatabaseStatus;
+use DateTimeImmutable;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
     public function index(Request $request)
     {
+        $dbReady = DatabaseStatus::configured();
+
         $riwayat = collect();
-        if (DatabaseStatus::configured()) {
+        if ($dbReady) {
             try {
                 $riwayat = $request->user()->zakatCalculations()->latest()->take(10)->get();
             } catch (\Throwable $e) {
                 $riwayat = collect();
             }
         }
-        return view('dashboard.index', ['user' => $request->user(), 'riwayat' => $riwayat]);
+
+        return view('dashboard.index', [
+            'user' => $request->user(),
+            'riwayat' => $riwayat,
+            'dbReady' => $dbReady,
+            'skor' => self::skorDariSesi($request),
+            'haul' => self::haulDariSesi($request),
+        ]);
+    }
+
+    /**
+     * Skor kesiapan terakhir dari sesi (diisi SkorController):
+     * ['skor' => int, 'kategori' => string, 'dihitung_pada' => string],
+     * ditambah selisih terhadap perhitungan sebelumnya dari riwayat sesi
+     * 'skor_kesiapan_riwayat' bila tersedia. Null bila belum pernah dihitung.
+     */
+    private static function skorDariSesi(Request $request): ?array
+    {
+        $skor = $request->session()->get('skor_kesiapan');
+        if (! is_array($skor) || ! isset($skor['skor']) || ! is_numeric($skor['skor'])) {
+            return null;
+        }
+
+        $nilai = max(0, min(100, (int) round((float) $skor['skor'])));
+
+        $selisih = null;
+        $riwayatSkor = $request->session()->get('skor_kesiapan_riwayat', []);
+        if (is_array($riwayatSkor) && count($riwayatSkor) >= 2) {
+            $entri = array_values($riwayatSkor);
+            $terakhir = end($entri);
+            $sebelumnya = $entri[count($entri) - 2] ?? null;
+            if (is_array($terakhir) && is_array($sebelumnya)
+                && isset($terakhir['skor'], $sebelumnya['skor'])
+                && is_numeric($terakhir['skor']) && is_numeric($sebelumnya['skor'])) {
+                $selisih = (int) $terakhir['skor'] - (int) $sebelumnya['skor'];
+            }
+        }
+
+        return [
+            'skor' => $nilai,
+            'kategori' => isset($skor['kategori']) && is_string($skor['kategori']) && $skor['kategori'] !== ''
+                ? $skor['kategori'] : null,
+            'dihitung_pada' => isset($skor['dihitung_pada']) && is_string($skor['dihitung_pada']) && $skor['dihitung_pada'] !== ''
+                ? $skor['dihitung_pada'] : null,
+            'selisih' => $selisih,
+        ];
+    }
+
+    /**
+     * Pengingat haul dari sesi (diisi KalenderController::haul):
+     * tanggal mulai, jatuh tempo, sisa hari, nilai harta, zakat, nisab.
+     * Sisa hari dihitung ulang dari tanggal jatuh tempo agar selalu akurat.
+     * Null bila pengguna belum mengatur pengingat haul.
+     */
+    private static function haulDariSesi(Request $request): ?array
+    {
+        $haul = $request->session()->get('pengingat_haul');
+        if (! is_array($haul) || empty($haul['jatuh_tempo'])) {
+            return null;
+        }
+
+        try {
+            $jatuhTempo = new DateTimeImmutable((string) $haul['jatuh_tempo']);
+        } catch (\Throwable $e) {
+            return null;
+        }
+
+        $hariIni = new DateTimeImmutable('today');
+        $sisaHari = (int) $hariIni->diff($jatuhTempo)->format('%r%a');
+
+        $angka = static function ($nilai) {
+            return isset($nilai) && is_numeric($nilai) ? (float) $nilai : null;
+        };
+        $teks = static function ($nilai) {
+            return isset($nilai) && is_string($nilai) && $nilai !== '' ? $nilai : null;
+        };
+
+        return [
+            'tanggal_mulai' => $teks($haul['tanggal_mulai'] ?? null),
+            'mulai_teks' => $teks($haul['mulai_teks'] ?? null),
+            'mulai_hijriah' => $teks($haul['mulai_hijriah'] ?? null),
+            'jatuh_tempo' => $jatuhTempo->format('Y-m-d'),
+            'jatuh_tempo_teks' => $teks($haul['jatuh_tempo_teks'] ?? null),
+            'jatuh_tempo_hijriah' => $teks($haul['jatuh_tempo_hijriah'] ?? null),
+            'sisa_hari' => $sisaHari,
+            'harta' => $angka($haul['harta'] ?? null),
+            'zakat' => $angka($haul['zakat'] ?? null),
+            'nisab' => $angka($haul['nisab'] ?? null),
+            'wajib' => isset($haul['wajib']) ? (bool) $haul['wajib'] : null,
+            'disimpan_pada' => $teks($haul['disimpan_pada'] ?? null),
+        ];
     }
 }

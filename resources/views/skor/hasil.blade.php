@@ -1,6 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Hasil Skor Kesiapan Syariah — Ekosistem Ekonomi Syariah')
 @section('content')
+@include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Skor Kesiapan Syariah', 'url' => route('skor.index')], ['label' => 'Hasil Skor', 'url' => null]], 'kembali' => ['label' => 'Kembali ke Skor Kesiapan Syariah', 'url' => route('skor.index')]])
 <h1 class="page-title">Hasil Skor Kesiapan Syariah</h1>
 <p class="lead">Dihitung {{ $hasil['dihitung_pada'] }} dari sepuluh aspek keuangan syariah personal.</p>
 
@@ -90,13 +91,13 @@
                 <p class="muted"><strong>Dalam 90 hari:</strong> {{ $langkah['target90'] }}</p>
                 <div class="card-actions">
                     @if($langkah['lembaga'])
-                        <a class="card-link" href="{{ route('lembaga.show', $langkah['lembaga']['slug']) }}">{{ $langkah['lembaga']['singkatan'] }} &rarr;</a>
+                        <a class="btn btn-outline-dark" href="{{ route('lembaga.show', $langkah['lembaga']['slug']) }}">{{ $langkah['lembaga']['singkatan'] }} &rarr;</a>
                     @endif
                     @if($langkah['materi'])
-                        <a class="card-link" href="{{ route('edukasi.show', $langkah['materi']['slug']) }}">Materi: {{ $langkah['materi']['judul'] }} &rarr;</a>
+                        <a class="btn btn-outline-dark" href="{{ route('edukasi.show', $langkah['materi']['slug']) }}">Materi: {{ $langkah['materi']['judul'] }} &rarr;</a>
                     @endif
                     @if($langkah['fitur'])
-                        <a class="card-link" href="{{ route($langkah['fitur']['route']) }}">{{ $langkah['fitur']['label'] }} &rarr;</a>
+                        <a class="btn btn-outline-dark" href="{{ route($langkah['fitur']['route']) }}">{{ $langkah['fitur']['label'] }} &rarr;</a>
                     @endif
                 </div>
             </article>
@@ -107,8 +108,8 @@
         <h2>Seluruh aspek sudah berjalan</h2>
         <p>Sepuluh aspek kesiapan syariah Anda terpenuhi. Pertahankan konsistensinya, tinjau kembali zakat dan investasi secara berkala, dan bagikan pengalaman Anda kepada keluarga serta lingkungan.</p>
         <div class="card-actions">
-            <a class="card-link" href="{{ route('edukasi.index') }}">Perdalam materi edukasi &rarr;</a>
-            <a class="card-link" href="{{ route('lembaga.index') }}">Jelajahi direktori lembaga &rarr;</a>
+            <a class="btn btn-outline-dark" href="{{ route('edukasi.index') }}">Perdalam materi edukasi &rarr;</a>
+            <a class="btn btn-outline-dark" href="{{ route('lembaga.index') }}">Jelajahi direktori lembaga &rarr;</a>
         </div>
     </section>
 @endif
@@ -143,8 +144,13 @@
         </ol>
     @endif
 
-    <a class="btn btn-primary" href="{{ route('skor.index') }}">Hitung Ulang Skor</a>
 </section>
+
+<nav class="fb-aksi" aria-label="Langkah berikutnya">
+    <a class="btn btn-primary" href="{{ route('skor.index') }}">Hitung Ulang Skor</a>
+    <a class="btn btn-outline-dark" href="{{ route('edukasi.index') }}">Perdalam Materi Edukasi</a>
+    <a class="btn btn-outline-dark" href="{{ route('home') }}">Kembali ke Beranda</a>
+</nav>
 
 <script>
 document.querySelectorAll('[data-copy-target]').forEach(function (btn) {

@@ -1,6 +1,7 @@
 @extends('layouts.app')
 @section('title', 'UMKM Halal Ponorogo–Madiun — Ekosistem Ekonomi Syariah')
 @section('content')
+@include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Direktori UMKM Halal', 'url' => null]], 'kembali' => null])
 <h1 class="page-title">Direktori UMKM Halal Ponorogo–Madiun</h1>
 <p class="lead">UMKM dan produk halal lokal Kabupaten Ponorogo, Kota Madiun, dan Kabupaten Madiun yang terverifikasi dari sumber publik resmi. Setiap entri mencantumkan status halal dan sumber verifikasinya, agar konsumen dapat memeriksa kembali ke sumbernya.</p>
 
@@ -23,11 +24,11 @@
     </label>
     <div class="fb-jejak-filter-aksi">
         <button class="btn btn-primary" type="submit">Tampilkan</button>
-        <a class="fb-jejak-reset" href="{{ route('umkm-halal.index') }}">Atur ulang filter</a>
+        <a class="btn btn-outline-dark" href="{{ route('umkm-halal.index') }}">Atur Ulang Filter</a>
     </div>
 </form>
 
-<p class="muted">Menampilkan {{ count($entri) }} dari {{ $total }} entri terverifikasi.</p>
+<p class="muted" aria-live="polite">Menampilkan {{ count($entri) }} dari {{ $total }} entri terverifikasi{{ ($cari !== '' || $wilayah !== '') ? ' untuk filter yang dipilih' : '' }}.</p>
 
 @if(count($entri) > 0)
 <section class="grid">
@@ -45,9 +46,13 @@
     @endforeach
 </section>
 @else
-<section class="panel">
+<section class="panel" aria-live="polite">
     <h2>Belum Ada Entri yang Cocok</h2>
-    <p>Tidak ada entri terverifikasi yang cocok dengan pencarian Anda. Coba kata kunci atau wilayah lain, atau periksa langsung status halal produk di <a href="https://bpjph.halal.go.id" target="_blank" rel="noopener">BPJPH</a>.</p>
+    <p>Tidak ada entri terverifikasi yang cocok dengan pencarian Anda. Coba kata kunci atau wilayah lain, tampilkan kembali seluruh direktori, atau periksa langsung status halal produk di BPJPH.</p>
+    <div class="fb-aksi">
+        <a class="btn btn-primary" href="{{ route('umkm-halal.index') }}">Reset Filter dan Tampilkan Semua</a>
+        <a class="btn btn-outline-dark" href="https://bpjph.halal.go.id" target="_blank" rel="noopener">Cek Produk Halal di BPJPH ↗</a>
+    </div>
 </section>
 @endif
 

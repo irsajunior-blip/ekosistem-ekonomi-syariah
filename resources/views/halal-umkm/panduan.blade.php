@@ -1,6 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Panduan Sertifikasi Halal UMKM — Ekosistem Ekonomi Syariah')
 @section('content')
+@include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Panduan Sertifikasi Halal UMKM', 'url' => null]], 'kembali' => null])
 <h1 class="page-title">Panduan Sertifikasi Halal UMKM</h1>
 <p class="lead">Jalur resmi sertifikasi halal bagi usaha mikro dan kecil melalui BPJPH: pernyataan halal (self declare) untuk produk berisiko rendah dan proses sederhana, serta jalur reguler dengan pemeriksaan Lembaga Pemeriksa Halal. Seluruh pengajuan dilakukan daring melalui SIHALAL.</p>
 
@@ -136,10 +137,16 @@ Pengajuan daring melalui SIHALAL di ptsp.halal.go.id.</textarea>
 <section class="panel">
     <h2>Sumber Resmi</h2>
     <p class="muted">Panduan ini disusun dari publikasi resmi BPJPH dan dicek pada 31 Desember 2026. Tarif, kuota SEHATI, dan jadwal dapat berubah; keputusan akhir mengikuti SIHALAL dan pengumuman BPJPH.</p>
-    <ul class="layanan">
+    <style>.ux-panduan-sumber a{display:inline-flex;align-items:center;min-height:48px;padding:4px 2px}</style>
+    <ul class="layanan ux-panduan-sumber">
         <li><a href="https://bpjph.halal.go.id/read/penyesuaian-penahapan-kewajiban-sertifikasi-halal-diatur-dalam-pp-40-tahun-2026-begini-rinciannya" target="_blank" rel="noopener">BPJPH — Penyesuaian penahapan kewajiban sertifikasi halal PP 40 Tahun 2026</a></li>
         <li><a href="https://ptsp.halal.go.id" target="_blank" rel="noopener">SIHALAL / PTSP BPJPH — pendaftaran sertifikasi halal</a></li>
         <li><a href="https://bpjph.halal.go.id" target="_blank" rel="noopener">BPJPH — cek produk halal dan informasi layanan</a></li>
     </ul>
 </section>
+
+<nav class="fb-aksi" aria-label="Langkah berikutnya">
+    <a class="btn btn-primary" href="{{ route('umkm-halal.index') }}">Lihat Direktori UMKM Halal</a>
+    <a class="btn btn-outline-dark" href="{{ route('pasar.index') }}">Kembali ke Pasar Halal &amp; UMKM</a>
+</nav>
 @endsection

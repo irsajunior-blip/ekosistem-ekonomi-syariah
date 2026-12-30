@@ -7,13 +7,16 @@
 --}}
 <style>
 /* Skor: pertanyaan dan pilihan jawaban bertingkat */
-.fb-pertanyaan{font-weight:600;color:var(--tinta-2);margin:0}
+.fb-pertanyaan{font-weight:600;color:var(--tinta-2);margin:0;overflow-wrap:break-word}
 .fb-opsi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .form label.fb-opsi{display:flex;align-items:flex-start;gap:10px;height:100%;
   padding:14px 16px;border:1.5px solid #c9d8ce;border-radius:var(--radius-sm);
   background:#fff;font-weight:600;cursor:pointer;
   transition:border-color .15s ease,background .15s ease,box-shadow .15s ease}
 .form label.fb-opsi:hover{border-color:var(--emas-500)}
+.form label.fb-opsi:focus-within{border-color:var(--emas-500);
+  box-shadow:0 0 0 4px rgba(245,158,11,.22)}
+.form label.fb-opsi span{min-width:0;overflow-wrap:break-word}
 .form label.fb-opsi:has(input:checked){border-color:var(--zamrud-700);
   background:var(--zamrud-50);box-shadow:0 0 0 3px rgba(5,150,105,.18)}
 .form label.fb-opsi input[type=radio]{width:20px;height:20px;flex:none;margin-top:2px;
@@ -38,7 +41,8 @@
   background:linear-gradient(90deg,var(--zamrud-600),var(--emas-400))}
 
 /* Tabel perbandingan simulasi dan rincian skor: aman di layar HP */
-.fb-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+.fb-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0;
+  border:1px solid var(--garis);border-radius:var(--radius-sm)}
 .fb-table-wrap .table{min-width:560px}
 @media (max-width:640px){
   .fb-table-wrap .table{min-width:480px}
@@ -47,7 +51,8 @@
 
 /* Tanya Syariah: tombol pertanyaan populer */
 .fb-chip-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.fb-chip{display:inline-flex;align-items:center;min-height:48px;
+.fb-chip{display:inline-flex;align-items:center;min-height:48px;max-width:100%;
+  overflow-wrap:anywhere;text-align:left;line-height:1.35;
   padding:10px 18px;border:1.5px solid #c9d8ce;border-radius:999px;
   background:#fff;color:var(--zamrud-900);font-weight:700;font-size:.95rem;
   transition:border-color .15s ease,background .15s ease,transform .15s ease}
@@ -58,22 +63,24 @@
 .fb-copy-box{margin-top:18px;padding:16px;border:1.5px dashed #c9d8ce;
   border-radius:var(--radius-sm);background:var(--zamrud-50)}
 .fb-copy-box h3{margin:0 0 8px;font-size:1rem}
-.fb-copy-text{width:100%;min-height:120px;padding:12px 14px;font:inherit;
+.fb-copy-text{width:100%;max-width:100%;min-height:120px;padding:12px 14px;font:inherit;
   font-size:.95rem;line-height:1.55;color:var(--tinta-2);background:#fff;
   border:1.5px solid #c9d8ce;border-radius:var(--radius-sm);resize:vertical}
 .fb-copy-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
 .fb-copy-status{font-weight:700;color:var(--zamrud-700);font-size:.92rem}
+.fb-copy-text:focus{outline:none;border-color:var(--emas-500);
+  box-shadow:0 0 0 4px rgba(245,158,11,.22)}
 
 /* Skor: target 30/90 hari, langkah konkret, riwayat & perkembangan */
 .fb-target-skor{font-size:1.6rem;font-weight:800;color:var(--zamrud-900);margin:4px 0}
 .fb-langkah-list{margin:10px 0;padding-left:20px;color:var(--tinta-2)}
-.fb-langkah-list li{margin-bottom:6px}
+.fb-langkah-list li{margin-bottom:6px;overflow-wrap:break-word}
 .fb-trend{font-weight:800}
 .fb-trend-naik{color:var(--zamrud-700)}
 .fb-trend-turun{color:#b91c1c}
 .fb-trend-tetap{color:var(--muted)}
 .fb-riwayat-list{margin:8px 0;padding-left:20px;color:var(--tinta-2)}
-.fb-riwayat-list li{margin-bottom:4px}
+.fb-riwayat-list li{margin-bottom:4px;overflow-wrap:break-word}
 
 /* Simulasi: tabel angsuran per bulan yang dapat digulir di HP */
 .fb-scroll-table{overflow:auto;-webkit-overflow-scrolling:touch;
@@ -100,8 +107,8 @@
   letter-spacing:.02em;text-transform:uppercase}
 .fb-jejak-meta dd{margin:2px 0 0;color:var(--tinta-2);overflow-wrap:break-word}
 .fb-jejak-badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
-.fb-jejak-kembali{display:inline-flex;align-items:center;gap:6px;
-  font-weight:800;color:var(--zamrud-700);margin-bottom:14px}
+.fb-jejak-kembali{display:inline-flex;align-items:center;gap:6px;min-height:48px;
+  padding:8px 0;font-weight:800;color:var(--zamrud-700);margin-bottom:8px}
 @media (max-width:640px){
   .fb-jejak-filter-aksi .btn{flex:1 1 auto}
   .fb-jejak-hasil{flex-direction:column;align-items:flex-start}
@@ -132,7 +139,7 @@
 
 /* Tanya Syariah: riwayat pertanyaan sesi */
 .fb-riwayat{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
-.fb-riwayat a{display:flex;align-items:center;min-height:48px;
+.fb-riwayat a{display:flex;align-items:center;min-height:48px;overflow-wrap:anywhere;
   padding:10px 16px;border:1.5px solid #c9d8ce;border-radius:var(--radius-sm);
   background:#fff;color:var(--zamrud-900);font-weight:600;
   transition:border-color .15s ease,background .15s ease}

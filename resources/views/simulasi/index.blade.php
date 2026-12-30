@@ -5,8 +5,16 @@
     $rp = fn ($n) => 'Rp ' . number_format($n, 0, ',', '.');
     $persen = fn ($n) => rtrim(rtrim(number_format($n, 2, ',', '.'), '0'), ',') . '%';
 @endphp
+@include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Simulasi Akad', 'url' => null]], 'kembali' => null])
 <h1 class="page-title">Simulasi Akad Interaktif</h1>
 <p class="lead">Bandingkan cara kerja akad syariah dengan skema konvensional memakai angka Anda sendiri: murabahah melawan kredit berbunga, titipan wadiah melawan investasi mudharabah, pembiayaan usaha musyarakah dan mudharabah, serta ijarah untuk sewa manfaat aset. Seluruh hasil adalah ilustrasi berdasarkan asumsi yang Anda isi, bukan penawaran produk dan bukan janji imbal hasil.</p>
+
+<nav class="fb-chip-grid" aria-label="Pilih simulasi akad">
+    <a class="fb-chip" href="#murabahah">Murabahah vs Kredit</a>
+    <a class="fb-chip" href="#wadiah-mudharabah">Wadiah vs Mudharabah</a>
+    <a class="fb-chip" href="#bagi-hasil-usaha">Musyarakah &amp; Mudharabah Usaha</a>
+    <a class="fb-chip" href="#ijarah">Ijarah</a>
+</nav>
 
 @if($errors->any())
     <div class="alert alert-error"><ul>@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>
@@ -275,7 +283,7 @@
             <blockquote class="dalil">Fatwa DSN-MUI No. 07/DSN-MUI/IV/2000 tentang Pembiayaan Mudharabah dan No. 08/DSN-MUI/IV/2000 tentang Pembiayaan Musyarakah — keuntungan dibagi menurut nisbah yang disepakati, kerugian mengikuti kaidah masing-masing akad.</blockquote>
         </div>
         <div class="card-actions">
-            <a class="card-link" href="{{ route('edukasi.show', 'bagi-hasil-mudharabah-musyarakah') }}">Materi: Bagi Hasil Mudharabah dan Musyarakah &rarr;</a>
+            <a class="btn btn-outline-dark" href="{{ route('edukasi.show', 'bagi-hasil-mudharabah-musyarakah') }}">Materi: Bagi Hasil Mudharabah dan Musyarakah &rarr;</a>
         </div>
         <div class="fb-copy-box">
             <h3>Ringkasan Siap Salin</h3>
@@ -362,7 +370,7 @@
             <blockquote class="dalil">Fatwa DSN-MUI No. 09/DSN-MUI/IV/2000 tentang Pembiayaan Ijarah — ujrah dan jangka waktu sewa harus disepakati dan dinyatakan jelas dalam akad.</blockquote>
         </div>
         <div class="card-actions">
-            <a class="card-link" href="{{ route('edukasi.show', 'ijarah') }}">Materi: Ijarah (Sewa dan Upah) &rarr;</a>
+            <a class="btn btn-outline-dark" href="{{ route('edukasi.show', 'ijarah') }}">Materi: Ijarah (Sewa dan Upah) &rarr;</a>
         </div>
         <div class="fb-copy-box">
             <h3>Ringkasan Siap Salin</h3>

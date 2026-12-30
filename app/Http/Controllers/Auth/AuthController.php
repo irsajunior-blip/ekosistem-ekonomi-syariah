@@ -25,7 +25,7 @@ class AuthController extends Controller
 
         if (!DatabaseStatus::configured()) {
             return back()->withInput($request->only('email'))
-                ->withErrors(['email' => 'Layanan akun sedang dalam tahap penyiapan. Silakan coba lagi beberapa saat lagi.']);
+                ->withErrors(['email' => 'Aktivasi akun menunggu basis data terhubung. Seluruh fitur portal tetap dapat digunakan tanpa masuk.']);
         }
 
         $key = 'login:' . strtolower($credentials['email']) . '|' . $request->ip();
@@ -61,7 +61,7 @@ class AuthController extends Controller
 
         if (!DatabaseStatus::configured()) {
             return back()->withInput($request->only('name', 'email'))
-                ->withErrors(['email' => 'Layanan akun sedang dalam tahap penyiapan. Silakan coba lagi beberapa saat lagi.']);
+                ->withErrors(['email' => 'Aktivasi akun menunggu basis data terhubung. Seluruh fitur portal tetap dapat digunakan tanpa masuk.']);
         }
 
         $request->validate(['email' => ['unique:users,email']]);

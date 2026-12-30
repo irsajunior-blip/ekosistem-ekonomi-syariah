@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', $artikel['judul'] . ' — Edukasi Ekonomi Syariah')
 @section('content')
-<p><a href="{{ route('edukasi.index') }}">← Kembali ke Edukasi</a></p>
+@include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Edukasi', 'url' => route('edukasi.index')], ['label' => $artikel['judul'], 'url' => null]], 'kembali' => ['label' => 'Kembali ke Edukasi', 'url' => route('edukasi.index')]])
 <h1 class="page-title">{{ $artikel['judul'] }}</h1>
 <p class="lead">{{ $artikel['ringkasan'] }}</p>
 
@@ -36,8 +36,13 @@
         <article class="card">
             <h3>{{ $a['judul'] }}</h3>
             <p>{{ $a['ringkasan'] }}</p>
-            <a class="card-link" href="{{ route('edukasi.show', $a['slug']) }}">Baca materi →</a>
+            <div class="card-actions"><a class="btn btn-outline-dark" href="{{ route('edukasi.show', $a['slug']) }}">Baca materi →</a></div>
         </article>
     @endforeach
 </section>
+
+<nav class="fb-aksi" aria-label="Navigasi bawah halaman">
+    <a class="btn btn-primary" href="{{ route('edukasi.index') }}">Kembali ke Daftar Materi Edukasi</a>
+    <a class="btn btn-outline-dark" href="{{ route('tanya.index') }}">Tanya Syariah Berdalil</a>
+</nav>
 @endsection

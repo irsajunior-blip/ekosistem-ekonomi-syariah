@@ -1,10 +1,10 @@
 @extends('layouts.app')
 @section('title', 'Radar Syariah Harian — Ekosistem Ekonomi Syariah')
 @section('content')
+@include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Radar Syariah Harian', 'url' => null]], 'kembali' => null])
 <section class="panel">
-    <p class="hero-eyebrow" style="color:var(--zamrud-700)">Radar Syariah Harian</p>
-    <h1 style="margin:.2em 0">Syariah Hari Ini, dalam Satu Pandangan</h1>
-    <p>Harga emas, nisab zakat hari ini, penanggalan Hijriah, fatwa DSN-MUI terbaru, dan perkembangan sertifikasi halal — dirangkum dari sumber resmi dan diperbarui berkala.</p>
+    <h1 class="page-title">Syariah Hari Ini, dalam Satu Pandangan</h1>
+    <p class="lead">Harga emas, nisab zakat hari ini, penanggalan Hijriah, fatwa DSN-MUI terbaru, dan perkembangan sertifikasi halal — dirangkum dari sumber resmi dan diperbarui berkala.</p>
 
     <div class="fb-stat-grid">
         <div class="fb-stat">
@@ -26,6 +26,7 @@
     </div>
 
     <h2 style="margin-top:1.4rem">Ringkasan Hari Ini</h2>
+    <div class="fb-table-wrap">
     <table class="table">
             <tbody>
                 <tr>
@@ -50,6 +51,7 @@
                 </tr>
             </tbody>
     </table>
+    </div>
     <p class="muted">Sumber harga emas: <a href="{{ \App\Data\Harian::sumberEmas()['url'] }}" target="_blank" rel="noopener">{{ \App\Data\Harian::sumberEmas()['nama'] }}</a>. Pendapat ulama tentang zakat penghasilan (zakat profesi) beragam; untuk kepastian personal, konsultasikan dengan amil zakat atau ustaz setempat.</p>
     <div class="fb-aksi">
         <a class="btn btn-gold" href="{{ route('zakat.index') }}">Hitung Zakat dengan Nisab Hari Ini</a>
@@ -84,6 +86,7 @@
     @endif
 </form>
 
+<style>.ux-radar-materi a{display:inline-flex;align-items:center;min-height:48px;padding:4px 2px}</style>
 <p class="muted" aria-live="polite">Menampilkan {{ count($arsip) }} dari {{ $totalArsip }} item{{ $kataKunci !== '' ? ' untuk kata kunci "' . $kataKunci . '"' : '' }}{{ $jenis === 'fatwa' ? ' pada jenis Fatwa DSN-MUI' : ($jenis === 'halal' ? ' pada jenis Info Halal BPJPH' : '') }}, urutan {{ $urutan === 'terlama' ? 'terlama dulu' : 'terbaru dulu' }}.</p>
 
 @if($arsip)
@@ -96,7 +99,7 @@
                 <p>{{ $item['ringkasan'] }}</p>
                 <p class="muted">Sumber: {{ $item['sumber'] }}</p>
                 @if(!empty($item['materi']))
-                    <p class="fb-materi-terkait">Materi terkait:
+                    <p class="fb-materi-terkait ux-radar-materi">Materi terkait:
                         @foreach($item['materi'] as $slug)
                             @if(isset($judulMateri[$slug]))
                                 <a href="{{ route('edukasi.show', $slug) }}">{{ $judulMateri[$slug] }}</a>{{ !$loop->last ? ' · ' : '' }}
@@ -105,7 +108,7 @@
                     </p>
                 @endif
                 <div class="card-actions">
-                    <a class="card-link" href="{{ $item['url'] }}" target="_blank" rel="noopener">Baca di sumber resmi ↗</a>
+                    <a class="btn btn-outline-dark" href="{{ $item['url'] }}" target="_blank" rel="noopener">Baca di sumber resmi ↗</a>
                 </div>
             </article>
         @endforeach

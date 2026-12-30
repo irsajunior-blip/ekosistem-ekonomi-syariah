@@ -4,6 +4,7 @@
 @php
     $rp = fn ($n) => 'Rp ' . number_format($n, 0, ',', '.');
 @endphp
+@include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Kalender Syariah', 'url' => null]], 'kembali' => null])
 <h1 class="page-title">Kalender dan Pengingat Syariah</h1>
 <p class="lead">Tanggal Hijriah hari ini, hitung mundur Ramadan dan hari raya, hari-hari penting Islam, serta pengingat haul zakat berdasarkan nisab hari ini — semuanya untuk perencanaan ibadah dan keuangan syariah Anda.</p>
 
@@ -89,7 +90,10 @@
                 <span class="fb-copy-status" data-copy-status aria-live="polite"></span>
             </div>
         </div>
-        <p class="muted">Simpan pengingat ini di kalender ponsel Anda pada tanggal jatuh tempo. Rincian jenis harta dan utang yang mengurangi zakat dapat dihitung pada <a href="{{ route('zakat.index') }}">Kalkulator Zakat</a>.</p>
+        <p class="muted">Simpan pengingat ini di kalender ponsel Anda pada tanggal jatuh tempo. Rincian jenis harta dan utang yang mengurangi zakat dapat dihitung pada Kalkulator Zakat.</p>
+        <div class="fb-aksi">
+            <a class="btn btn-primary" href="{{ route('zakat.index') }}">Buka Kalkulator Zakat</a>
+        </div>
     </section>
 @endif
 @endsection
