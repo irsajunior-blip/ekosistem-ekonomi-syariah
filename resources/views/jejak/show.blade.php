@@ -1,0 +1,79 @@
+@extends('layouts.app')
+@section('title', $entri['nama'] . ' — Jejak Ponorogo–Madiun')
+@section('content')
+<a class="fb-jejak-kembali" href="{{ route('jejak.index', ['wilayah' => $entri['wilayah']]) }}">← Kembali ke Jejak Ponorogo–Madiun</a>
+
+<section class="panel">
+    <div class="fb-jejak-badge-row">
+        <span class="badge">{{ $kategoriList[$entri['kategori']] ?? $entri['kategori'] }}</span>
+        <span class="badge">{{ $wilayahList[$entri['wilayah']] ?? $entri['wilayah'] }}</span>
+    </div>
+    <h1 style="margin:.2em 0">{{ $entri['nama'] }}</h1>
+    @if(!empty($entri['singkatan']))
+        <p class="muted" style="margin-top:0">{{ $entri['singkatan'] }}</p>
+    @endif
+    <p>{{ $entri['peran'] }}</p>
+
+    <dl class="fb-jejak-meta">
+        <div>
+            <dt>Alamat</dt>
+            <dd>{{ $entri['alamat'] }}</dd>
+        </div>
+        <div>
+            <dt>Wilayah</dt>
+            <dd>{{ $wilayahList[$entri['wilayah']] ?? $entri['wilayah'] }}</dd>
+        </div>
+        <div>
+            <dt>Kategori</dt>
+            <dd>{{ $kategoriList[$entri['kategori']] ?? $entri['kategori'] }}</dd>
+        </div>
+        @if(!empty($entri['url']))
+            <div>
+                <dt>Kanal Resmi</dt>
+                <dd><a href="{{ $entri['url'] }}" target="_blank" rel="noopener" referrerpolicy="no-referrer">{{ $entri['url'] }} ↗</a></dd>
+            </div>
+        @endif
+        <div>
+            <dt>Sumber Verifikasi</dt>
+            <dd>
+                {{ $entri['sumber'] }} · ditinjau {{ $entri['diperiksa'] }}
+                @if(!empty($entri['sumber_url']))
+                    <br><a href="{{ $entri['sumber_url'] }}" target="_blank" rel="noopener" referrerpolicy="no-referrer">Buka sumber ↗</a>
+                @endif
+            </dd>
+        </div>
+    </dl>
+
+    @if(!empty($entri['layanan']))
+        <h2>Layanan</h2>
+        <ul>
+            @foreach($entri['layanan'] as $layanan)
+                <li>{{ $layanan }}</li>
+            @endforeach
+        </ul>
+    @endif
+
+    <p class="muted">Jam layanan dan alamat dapat berubah; konfirmasikan melalui kanal resmi lembaga sebelum berkunjung.</p>
+    <p>
+        <a class="btn btn-outline-dark" href="{{ route('jejak.index', ['kategori' => $entri['kategori']]) }}">Lihat kategori yang sama</a>
+        <a class="btn btn-outline-dark" href="{{ route('jejak.index', ['wilayah' => $entri['wilayah']]) }}">Lihat wilayah yang sama</a>
+    </p>
+</section>
+
+@if(!empty($terkait))
+    <h2 class="section-title">Entri Terkait</h2>
+    <section class="grid">
+        @foreach($terkait as $e)
+            <article class="card fb-jejak-kartu">
+                <p class="badge">{{ $kategoriList[$e['kategori']] ?? $e['kategori'] }}</p>
+                <h3><a href="{{ route('jejak.show', $e['slug']) }}">{{ $e['nama'] }}</a></h3>
+                <p class="muted">{{ $wilayahList[$e['wilayah']] ?? $e['wilayah'] }} · {{ $e['alamat'] }}</p>
+                <p>{{ $e['peran'] }}</p>
+                <div class="card-actions">
+                    <a class="card-link" href="{{ route('jejak.show', $e['slug']) }}">Lihat profil →</a>
+                </div>
+            </article>
+        @endforeach
+    </section>
+@endif
+@endsection

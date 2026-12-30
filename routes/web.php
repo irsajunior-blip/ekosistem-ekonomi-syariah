@@ -48,6 +48,7 @@ Route::get('/skor-kesiapan', [SkorController::class, 'index'])->name('skor.index
 Route::post('/skor-kesiapan', [SkorController::class, 'hitung'])->name('skor.hitung');
 Route::get('/radar-syariah', [RadarController::class, 'index'])->name('radar.index');
 Route::get('/jejak-ponorogo-madiun', [JejakController::class, 'index'])->name('jejak.index');
+Route::get('/jejak-ponorogo-madiun/{slug}', [JejakController::class, 'show'])->name('jejak.show');
 Route::get('/simulasi-akad', [SimulasiController::class, 'index'])->name('simulasi.index');
 Route::post('/simulasi-akad', [SimulasiController::class, 'hitung'])->name('simulasi.hitung');
 Route::get('/tanya-syariah', [TanyaController::class, 'index'])->name('tanya.index');

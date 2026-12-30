@@ -4,7 +4,7 @@
 <section class="panel">
     <p class="hero-eyebrow" style="color:var(--zamrud-700)">Jejak Ponorogo–Madiun</p>
     <h1 style="margin:.2em 0">Ekosistem Syariah yang Hidup di Sekitar Kita</h1>
-    <p>{{ $total }} lembaga dan titik ekonomi syariah di Kabupaten Ponorogo, Kota Madiun, dan Kabupaten Madiun: perbankan syariah, BMT dan koperasi, zakat dan wakaf, kampung halal, pesantren, perguruan tinggi, dan masjid — lengkap dengan alamat dan layanan, disusun dari publikasi resmi dan ditinjau terakhir {{ $tanggalAkses }}.</p>
+    <p>{{ $total }} lembaga dan titik ekonomi syariah di Kabupaten Ponorogo, Kota Madiun, dan Kabupaten Madiun: perbankan syariah, BMT dan koperasi, zakat dan wakaf, kampung halal, pesantren, perguruan tinggi, dan masjid — lengkap dengan alamat dan layanan, disusun dari publikasi resmi, dengan penambahan entri terakhir ditinjau {{ $tanggalAkses }}. Ketuk nama lembaga untuk membuka profil lengkapnya.</p>
 </section>
 
 <form method="get" action="{{ route('jejak.index') }}" class="panel filter-bar">
@@ -13,33 +13,43 @@
         </label>
         <label>Wilayah
             <select name="wilayah">
-                <option value="">Semua wilayah</option>
+                <option value="">Semua wilayah ({{ $total }})</option>
                 @foreach($wilayahList as $k => $v)
-                    <option value="{{ $k }}" @selected($wilayah === $k)>{{ $v }}</option>
+                    <option value="{{ $k }}" @selected($wilayah === $k)>{{ $v }} ({{ $jumlahWilayah[$k] ?? 0 }})</option>
                 @endforeach
             </select>
         </label>
         <label>Kategori
             <select name="kategori">
-                <option value="">Semua kategori</option>
+                <option value="">Semua kategori ({{ $total }})</option>
                 @foreach($kategoriList as $k => $v)
-                    <option value="{{ $k }}" @selected($kategori === $k)>{{ $v }}</option>
+                    <option value="{{ $k }}" @selected($kategori === $k)>{{ $v }} ({{ $jumlahKategori[$k] ?? 0 }})</option>
                 @endforeach
             </select>
         </label>
-        <button class="btn btn-primary" type="submit">Filter</button>
+        <div class="fb-jejak-filter-aksi">
+            <button class="btn btn-primary" type="submit">Terapkan Filter</button>
+            @if($adaFilter)
+                <a class="btn btn-outline-dark" href="{{ route('jejak.index') }}">Reset</a>
+            @endif
+        </div>
 </form>
-<p class="muted">Menampilkan {{ $entri->count() }} dari {{ $total }} entri.</p>
+<div class="fb-jejak-hasil">
+    <p class="muted">Menampilkan <strong>{{ $entri->count() }}</strong> dari {{ $total }} entri@if($adaFilter) untuk filter yang dipilih@endif.</p>
+    @if($adaFilter)
+        <a class="fb-jejak-reset" href="{{ route('jejak.index') }}">Tampilkan semua entri</a>
+    @endif
+</div>
 
 @foreach($wilayahList as $wk => $wv)
     @php($grup = $entri->where('wilayah', $wk))
     @if($grup->count())
-        <h2 class="section-title">{{ $wv }}</h2>
+        <h2 class="section-title">{{ $wv }} <span class="muted">({{ $grup->count() }})</span></h2>
         <section class="grid">
             @foreach($grup as $e)
-                <article class="card">
+                <article class="card fb-jejak-kartu">
                     <p class="badge">{{ $kategoriList[$e['kategori']] ?? $e['kategori'] }}</p>
-                    <h3>{{ $e['nama'] }}</h3>
+                    <h3><a href="{{ route('jejak.show', $e['slug']) }}">{{ $e['nama'] }}</a></h3>
                     <p class="muted">{{ $e['alamat'] }}</p>
                     <p>{{ $e['peran'] }}</p>
                     @if(!empty($e['layanan']))
@@ -50,9 +60,12 @@
                         </ul>
                     @endif
                     <p class="muted">Sumber: {{ $e['sumber'] }} · ditinjau {{ $e['diperiksa'] }}</p>
-                    @if(!empty($e['url']))
-                        <a class="card-link" href="{{ $e['url'] }}" target="_blank" rel="noopener" referrerpolicy="no-referrer">Kanal resmi ↗</a>
-                    @endif
+                    <div class="card-actions">
+                        <a class="card-link" href="{{ route('jejak.show', $e['slug']) }}">Lihat profil →</a>
+                        @if(!empty($e['url']))
+                            <a class="card-link eksternal" href="{{ $e['url'] }}" target="_blank" rel="noopener" referrerpolicy="no-referrer">Kanal resmi ↗</a>
+                        @endif
+                    </div>
                 </article>
             @endforeach
         </section>
@@ -60,7 +73,10 @@
 @endforeach
 
 @if($entri->count() === 0)
-    <section class="panel"><p>Tidak ada entri yang cocok dengan filter tersebut. <a href="{{ route('jejak.index') }}">Tampilkan semua</a>.</p></section>
+    <section class="panel">
+        <p>Tidak ada entri yang cocok dengan pencarian dan filter tersebut.</p>
+        <p><a class="btn btn-primary" href="{{ route('jejak.index') }}">Reset filter dan tampilkan semua</a></p>
+    </section>
 @endif
 
 <section class="panel">

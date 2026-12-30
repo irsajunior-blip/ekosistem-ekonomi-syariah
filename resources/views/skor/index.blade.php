@@ -7,8 +7,30 @@
 @if($skorTerakhir)
     <div class="alert alert-info">
         Skor terakhir Anda <strong>{{ $skorTerakhir['skor'] }}/100 — {{ $skorTerakhir['kategori'] }}</strong>
-        (dihitung {{ $skorTerakhir['dihitung_pada'] }}). Isi kembali kuesioner di bawah untuk memperbarui skor setelah menjalankan langkah berikutnya.
+        (dihitung {{ $skorTerakhir['dihitung_pada'] }}).
+        @if($perkembangan)
+            @if($perkembangan['selisih'] > 0)
+                Perkembangan terakhir <span class="fb-trend fb-trend-naik">naik {{ $perkembangan['selisih'] }} poin</span> dari skor sebelumnya {{ $perkembangan['sebelumnya'] }}/100.
+            @elseif($perkembangan['selisih'] < 0)
+                Perkembangan terakhir <span class="fb-trend fb-trend-turun">turun {{ abs($perkembangan['selisih']) }} poin</span> dari skor sebelumnya {{ $perkembangan['sebelumnya'] }}/100.
+            @else
+                Skor Anda <span class="fb-trend fb-trend-tetap">tetap</span> dibandingkan perhitungan sebelumnya.
+            @endif
+        @endif
+        Isi kembali kuesioner di bawah untuk memperbarui skor setelah menjalankan langkah berikutnya.
     </div>
+@endif
+
+@if(count($riwayat) > 1)
+    <section class="panel">
+        <h2>Riwayat Skor Anda</h2>
+        <p class="muted">Tersimpan pada sesi peramban ini, terbaru lebih dulu. Gunakan untuk memantau perkembangan setelah menjalankan target 30 dan 90 hari.</p>
+        <ol class="fb-riwayat-list">
+            @foreach($riwayat as $r)
+                <li><strong>{{ $r['skor'] }}/100 — {{ $r['kategori'] }}</strong> <span class="muted">({{ $r['dihitung_pada'] }})</span></li>
+            @endforeach
+        </ol>
+    </section>
 @endif
 
 @if($errors->any())

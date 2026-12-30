@@ -17,6 +17,9 @@ class JejakLokal
 {
     public const TANGGAL_AKSES = '30 Desember 2026';
 
+    /** Tanggal penambahan/pembaruan entri terakhir. */
+    public const TANGGAL_PEMBARUAN = '31 Desember 2026';
+
     public const KATEGORI = [
         'perbankan' => 'Perbankan Syariah',
         'mikro' => 'BMT, Koperasi & Gadai Syariah',
@@ -91,6 +94,18 @@ class JejakLokal
                 'url' => null,
                 'sumber' => 'Penelitian Universitas Muhammadiyah Ponorogo tentang KSP BMT Surya Abadi Jenangan',
                 'sumber_url' => 'http://eprints.umpo.ac.id/6945/3/BAB_I_TA_NAILIN_NIKMAH%5B1%5D.pdf',
+            ],
+
+            [
+                'slug' => 'kspps-bmt-beringharjo-ponorogo', 'nama' => 'KSPPS BMT Beringharjo Cabang Ponorogo', 'singkatan' => 'BMT Beringharjo Ponorogo',
+                'kategori' => 'mikro', 'wilayah' => 'ponorogo',
+                'alamat' => 'Jl. Gatotkaca No. 10, Kepatihan, Ponorogo',
+                'peran' => 'Kantor cabang KSPPS BMT Beringharjo di Ponorogo, lembaga keuangan mikro syariah berbadan hukum koperasi untuk simpanan dan pembiayaan usaha kecil dan menengah.',
+                'layanan' => ['Simpanan syariah', 'Pembiayaan mudharabah dan musyarakah', 'Pemberdayaan usaha kecil dan menengah'],
+                'url' => 'https://bmtberingharjo.com/',
+                'sumber' => 'Buku Saku Anggota KSPPS BMT Beringharjo, daftar kantor cabang',
+                'sumber_url' => 'https://anyflip.com/mnnom/ghom/basic',
+                'diperiksa' => '31 Desember 2026',
             ],
 
             // ---------- Kabupaten Ponorogo: ZISWAF ----------
@@ -187,6 +202,40 @@ class JejakLokal
                 'sumber_url' => 'https://ponorogo.go.id/2026/08/26/sah-tiga-kelurahan-sentra-sate-ayam-ponorogo-dan-desa-dawet-jabung-jadi-kampung-halal/',
             ],
 
+            [
+                'slug' => 'pondok-pesantren-darul-huda-mayak', 'nama' => 'Pondok Pesantren Darul Huda Mayak', 'singkatan' => 'Darul Huda Mayak',
+                'kategori' => 'pendidikan', 'wilayah' => 'ponorogo',
+                'alamat' => 'Jl. Ir. H. Juanda VI No. 38 Mayak, Tonatan, Ponorogo',
+                'peran' => 'Pondok pesantren di Dusun Mayak, Kelurahan Tonatan, Kecamatan Ponorogo, didirikan oleh K.H. Hasyim Sholeh pada 1968 dengan pembelajaran kitab kuning dan madrasah formal.',
+                'layanan' => ['Pendidikan pesantren putra dan putri', 'Madrasah Tsanawiyah dan Madrasah Aliyah Darul Huda', 'Pembelajaran kitab kuning'],
+                'url' => 'https://darulhudamayak.net/',
+                'sumber' => 'Jurnal Al-Muraqabah UIN Kediri (2024), lokasi penelitian Pondok Pesantren Darul Huda',
+                'sumber_url' => 'https://jurnalfebi.uinkediri.ac.id/index.php/muraqobah/article/download/1813/677',
+                'diperiksa' => '31 Desember 2026',
+            ],
+            [
+                'slug' => 'universitas-muhammadiyah-ponorogo', 'nama' => 'Universitas Muhammadiyah Ponorogo', 'singkatan' => 'UMPO',
+                'kategori' => 'pendidikan', 'wilayah' => 'ponorogo',
+                'alamat' => 'Jl. Budi Utomo No. 10 Ronowijayan, Siman, Ponorogo, 63471',
+                'peran' => 'Perguruan tinggi Muhammadiyah di Kecamatan Siman, Kabupaten Ponorogo, dengan Fakultas Agama Islam dan Fakultas Ekonomi.',
+                'layanan' => ['Pendidikan tinggi Muhammadiyah', 'Fakultas Agama Islam', 'Fakultas Ekonomi'],
+                'url' => 'https://www.umpo.ac.id',
+                'sumber' => 'Dokumen kerja sama resmi Universitas Muhammadiyah Ponorogo (sikerma.umpo.ac.id)',
+                'sumber_url' => 'https://sikerma.umpo.ac.id/file/1787802412.docx',
+                'diperiksa' => '31 Desember 2026',
+            ],
+            [
+                'slug' => 'masjid-jami-tegalsari', 'nama' => 'Masjid Jami\' Tegalsari', 'singkatan' => 'Masjid Tegalsari',
+                'kategori' => 'masjid', 'wilayah' => 'ponorogo',
+                'alamat' => 'Desa Tegalsari, Kecamatan Jetis, Kabupaten Ponorogo',
+                'peran' => 'Masjid abad ke-18 peninggalan Kiai Ageng Muhammad Besari, tercatat sebagai bangunan cagar budaya dan bagian kompleks Pesantren Tegalsari (Gebang Tinatar).',
+                'layanan' => ['Ibadah dan kegiatan keagamaan', 'Wisata religi dan ziarah makam Kiai Ageng Muhammad Besari', 'Haul tahunan pada bulan Dzulkaidah'],
+                'url' => null,
+                'sumber' => 'Pemerintah Kabupaten Ponorogo (ponorogo.go.id), 4 April 2023',
+                'sumber_url' => 'https://ponorogo.go.id/2023/04/04/masjid-jami-tegalsari-ponorogo-perpaduan-nuansa-spritual-dan-kultural-bangunan-abad-ke-18/',
+                'diperiksa' => '31 Desember 2026',
+            ],
+
             // ---------- Kota Madiun: Perbankan & Gadai Syariah ----------
             [
                 'slug' => 'bsi-kcp-madiun', 'nama' => 'Bank Syariah Indonesia Kantor Cabang Pembantu Madiun', 'singkatan' => 'BSI KCP Madiun',
@@ -239,6 +288,18 @@ class JejakLokal
                 'sumber_url' => 'http://repository.itebisdewantara.ac.id/4350/1/Zuyina%20Rohma-2061044.pdf',
             ],
 
+            [
+                'slug' => 'kspps-bmt-beringharjo-madiun', 'nama' => 'KSPPS BMT Beringharjo Cabang Madiun', 'singkatan' => 'BMT Beringharjo Madiun',
+                'kategori' => 'mikro', 'wilayah' => 'kota-madiun',
+                'alamat' => 'Jl. Asahan 2B, Taman, Kota Madiun',
+                'peran' => 'Kantor cabang KSPPS BMT Beringharjo di Kota Madiun, lembaga keuangan mikro syariah berbadan hukum koperasi.',
+                'layanan' => ['Simpanan syariah', 'Pembiayaan syariah untuk usaha kecil', 'Pemberdayaan UMKM'],
+                'url' => 'https://bmtberingharjo.com/',
+                'sumber' => 'Buku Saku Anggota KSPPS BMT Beringharjo, daftar kantor cabang',
+                'sumber_url' => 'https://anyflip.com/mnnom/ghom/basic',
+                'diperiksa' => '31 Desember 2026',
+            ],
+
             // ---------- Kota Madiun: ZISWAF ----------
             [
                 'slug' => 'baznas-kota-madiun', 'nama' => 'Badan Amil Zakat Nasional Kota Madiun', 'singkatan' => 'BAZNAS Kota Madiun',
@@ -269,6 +330,51 @@ class JejakLokal
                 'url' => 'https://yatimmandiri.org',
                 'sumber' => 'Majalah resmi Yatim Mandiri edisi Juni 2025, daftar alamat kantor cabang (yatimmandiri.org)',
                 'sumber_url' => 'https://yatimmandiri.org/storage/uploads/pdf/Z6Wteh5zksSMUYEEJssnVB04DG6qEFI54ZFN9g8c.pdf',
+            ],
+
+            [
+                'slug' => 'nu-care-lazisnu-kota-madiun', 'nama' => 'NU Care-LAZISNU Kota Madiun', 'singkatan' => 'LAZISNU Kota Madiun',
+                'kategori' => 'ziswaf', 'wilayah' => 'kota-madiun',
+                'alamat' => 'Jln. Tuntang 21A, Kel. Pandean, Kec. Taman, Kota Madiun',
+                'peran' => 'Lembaga Amil Zakat, Infak, dan Sedekah Nahdlatul Ulama cabang Kota Madiun.',
+                'layanan' => ['Penghimpunan zakat, infak, sedekah', 'Layanan jemput zakat, infak, dan sedekah', 'Penyaluran bantuan mustahik'],
+                'url' => 'https://www.instagram.com/lazisnu_kotamadiun',
+                'sumber' => 'Skripsi IAIN Kediri, tabel data lembaga zakat di Kota Madiun',
+                'sumber_url' => 'https://etheses.iainkediri.ac.id/14979/2/934206619_bab1.pdf',
+                'diperiksa' => '31 Desember 2026',
+            ],
+            [
+                'slug' => 'stainu-madiun', 'nama' => 'Sekolah Tinggi Agama Islam Nahdlatul Ulama Madiun', 'singkatan' => 'STAINU Madiun',
+                'kategori' => 'pendidikan', 'wilayah' => 'kota-madiun',
+                'alamat' => 'Jl. Panglima Sudirman No. 8, Kartoharjo, Kec. Kartoharjo, Kota Madiun, Jawa Timur 63117',
+                'peran' => 'Perguruan tinggi agama Islam Nahdlatul Ulama di Kota Madiun, dikelola Badan Pengelola Pendidikan Tinggi Nahdlatul Ulama Madiun.',
+                'layanan' => ['Pendidikan tinggi agama Islam', 'Riset dan pengabdian masyarakat (LPPM)', 'Jurnal ilmiah keislaman'],
+                'url' => 'https://stainumadiun.ac.id',
+                'sumber' => 'Jurnal resmi STAINU Madiun (ejournal.stainumadiun.ac.id), alamat LPPM',
+                'sumber_url' => 'https://ejournal.stainumadiun.ac.id/index.php/opinia/publication-ethics',
+                'diperiksa' => '31 Desember 2026',
+            ],
+            [
+                'slug' => 'masjid-agung-baitul-hakim-kota-madiun', 'nama' => 'Masjid Agung Baitul Hakim Kota Madiun', 'singkatan' => 'Masjid Agung Madiun',
+                'kategori' => 'masjid', 'wilayah' => 'kota-madiun',
+                'alamat' => 'Jl. Aloon-Aloon Barat No. 12, Kel. Pangongangan, Kec. Manguharjo, Kota Madiun, Jawa Timur',
+                'peran' => 'Masjid terbesar di Kota Madiun, terletak di sebelah barat alun-alun Kota Madiun.',
+                'layanan' => ['Ibadah dan kegiatan keagamaan', 'Pembinaan umat'],
+                'url' => null,
+                'sumber' => 'Direktori masjid DKM.or.id, profil Masjid Agung Baitul Hakim',
+                'sumber_url' => 'https://dkm.or.id/dkm/169321/baitul-hakim-a90e9a32f0f6c058aae704e8ee268995',
+                'diperiksa' => '31 Desember 2026',
+            ],
+            [
+                'slug' => 'kawasan-ekosistem-halal-prc-psc-kota-madiun', 'nama' => 'Kawasan Ekosistem Halal Pahlawan Religi Center–Pahlawan Street Center', 'singkatan' => 'Ekosistem Halal PRC–PSC',
+                'kategori' => 'umkm-halal', 'wilayah' => 'kota-madiun',
+                'alamat' => 'Jalan Pahlawan, Kecamatan Manguharjo, Kota Madiun',
+                'peran' => 'Kawasan wisata religi dan pengembangan UMKM halal yang disiapkan Pemerintah Kota Madiun di PRC dan PSC dengan pendampingan pemerintah provinsi dan BPJPH.',
+                'layanan' => ['Lapak dan promosi UMKM halal', 'Wisata religi miniatur Kakbah Pahlawan Religi Center', 'Pendampingan sertifikasi halal UMKM'],
+                'url' => 'https://madiunkota.go.id/berita/2026/05/08/perkuat-ekonomi-daerah-plt-wali-kota-kembangkan-ekosistem-halal',
+                'sumber' => 'Pemerintah Kota Madiun (madiunkota.go.id), 8 Mei 2026',
+                'sumber_url' => 'https://madiunkota.go.id/berita/2026/05/08/perkuat-ekonomi-daerah-plt-wali-kota-kembangkan-ekosistem-halal',
+                'diperiksa' => '31 Desember 2026',
             ],
 
             // ---------- Kabupaten Madiun ----------
@@ -302,6 +408,39 @@ class JejakLokal
                 'sumber' => 'Profil Lembaga Lazismu Jawa Timur, daftar alamat kantor wilayah pembantu daerah',
                 'sumber_url' => 'https://info.lazismujatim.org/company-profil/',
             ],
+            [
+                'slug' => 'kspps-bmt-beringharjo-caruban', 'nama' => 'KSPPS BMT Beringharjo Cabang Caruban', 'singkatan' => 'BMT Beringharjo Caruban',
+                'kategori' => 'mikro', 'wilayah' => 'kabupaten-madiun',
+                'alamat' => 'Jl. Letjend Sutoyo, Ruko Caruban Kota Baru No. 13A, Karanglo, Buduran, Kec. Wonoasri, Kabupaten Madiun',
+                'peran' => 'Kantor cabang KSPPS BMT Beringharjo di kawasan Caruban, dekat Pasar Baru Caruban, melayani simpanan dan pembiayaan syariah anggota.',
+                'layanan' => ['Simpanan syariah', 'Pembiayaan musyarakah', 'Pembiayaan usaha pedagang dan UMKM'],
+                'url' => 'https://bmtberingharjo.com/',
+                'sumber' => 'Skripsi UIN Sunan Ampel Surabaya (2022) tentang praktik musyarakah di BMT Beringharjo Cabang Caruban',
+                'sumber_url' => 'https://digilib.uinsa.ac.id/id/eprint/54448/2/Della%20Elvidya%20Lista_C02218012%20ok.pdf',
+                'diperiksa' => '31 Desember 2026',
+            ],
+            [
+                'slug' => 'laznas-nurul-hayat-madiun', 'nama' => 'LAZNAS Nurul Hayat Madiun', 'singkatan' => 'Nurul Hayat Madiun',
+                'kategori' => 'ziswaf', 'wilayah' => 'kabupaten-madiun',
+                'alamat' => 'Jl. Kapten Tendean No. 28 A, Sogaten, Sidorejo, Kec. Wungu, Kabupaten Madiun, Jawa Timur 63181',
+                'peran' => 'Kantor cabang Lembaga Amil Zakat Nasional Nurul Hayat untuk wilayah Madiun Raya, dibuka pada 2010.',
+                'layanan' => ['Zakat, infak, sedekah, wakaf', 'Zakat produktif Ternak Desa Sejahtera', 'Layanan kesehatan dan ambulan gratis'],
+                'url' => 'https://nurulhayat.org',
+                'sumber' => 'Aqiqah Nurul Hayat (aqiqahnurulhayat.com), alamat Kantor Cabang Madiun',
+                'sumber_url' => 'https://aqiqahnurulhayat.com/aqiqah-madiun/',
+                'diperiksa' => '31 Desember 2026',
+            ],
+            [
+                'slug' => 'mahad-umar-bin-khattab-madiun', 'nama' => 'Ma\'had Umar bin Khattab Madiun', 'singkatan' => 'Ma\'had UBK Madiun',
+                'kategori' => 'pendidikan', 'wilayah' => 'kabupaten-madiun',
+                'alamat' => 'Jl. Raya Solo, City Garden Asri B. No. 28, Kec. Jiwan, Kab. Madiun, Jawa Timur',
+                'peran' => 'Pesantren tahfidz bersanad di Kecamatan Jiwan, Kabupaten Madiun, dengan pendidikan setara Madrasah Tsanawiyah.',
+                'layanan' => ['Tahfidzul Quran bersanad 30 juz', 'Tahsin, talaqi, dan tajwid bersanad', 'Pendidikan setara Madrasah Tsanawiyah'],
+                'url' => 'https://sites.google.com/view/ubkmadiun',
+                'sumber' => 'Situs resmi Ma\'had Umar bin Khattab Madiun',
+                'sumber_url' => 'https://sites.google.com/view/ubkmadiun',
+                'diperiksa' => '31 Desember 2026',
+            ],
         ];
     }
 
@@ -313,6 +452,22 @@ class JejakLokal
             }
         }
         return null;
+    }
+
+    /**
+     * Entri terkait: sewilayah dan/atau sekategori dengan entri acuan,
+     * yang cocok keduanya didahulukan.
+     */
+    public static function terkait(array $acuan, int $batas = 6): array
+    {
+        $kandidat = array_filter(self::all(), fn ($l) => $l['slug'] !== $acuan['slug']
+            && ($l['wilayah'] === $acuan['wilayah'] || $l['kategori'] === $acuan['kategori']));
+        usort($kandidat, function ($a, $b) use ($acuan) {
+            $skor = fn ($l) => ($l['wilayah'] === $acuan['wilayah'] ? 1 : 0)
+                + ($l['kategori'] === $acuan['kategori'] ? 1 : 0);
+            return $skor($b) <=> $skor($a);
+        });
+        return array_slice(array_values($kandidat), 0, $batas);
     }
 
     public static function byKategori(array $kategori): array

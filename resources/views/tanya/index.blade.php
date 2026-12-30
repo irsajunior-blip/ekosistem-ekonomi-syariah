@@ -2,25 +2,16 @@
 @section('title', 'Tanya Syariah Berdalil — Ekosistem Ekonomi Syariah')
 @section('content')
 <h1 class="page-title">Tanya Syariah Berdalil</h1>
-<p class="lead">Tulis pertanyaan seputar ekonomi dan keuangan syariah. Jawaban diambil dari materi edukasi terkurasi portal ini, lengkap dengan dalil Al-Qur'an, hadis, fatwa DSN-MUI, dan sumber rujukannya.</p>
+<p class="lead">Tulis pertanyaan seputar ekonomi dan keuangan syariah. Jawaban diambil dari 16 materi edukasi terkurasi portal ini, lengkap dengan dalil Al-Qur'an, hadis, fatwa DSN-MUI, dan sumber rujukannya.</p>
 
 <form method="get" action="{{ route('tanya.index') }}" class="panel form" role="search">
     <label>Pertanyaan Anda
         <input type="search" name="q" maxlength="200" value="{{ $pertanyaan }}"
             placeholder="Contoh: apa beda murabahah dengan kredit berbunga?">
-        <small>Gunakan kata kunci topiknya, misalnya zakat penghasilan, wakaf uang, saham syariah, atau gadai emas.</small>
+        <small>Gunakan kata kunci topiknya, misalnya zakat penghasilan, wakaf uang, saham syariah, gadai emas, asuransi, tabungan, atau kripto.</small>
     </label>
     <button class="btn btn-primary" type="submit">Tanya</button>
 </form>
-
-<section class="panel">
-    <h2>Pertanyaan Populer</h2>
-    <div class="fb-chip-grid">
-        @foreach($populer as $p)
-            <a class="fb-chip" href="{{ route('tanya.index', ['q' => $p]) }}">{{ $p }}</a>
-        @endforeach
-    </div>
-</section>
 
 @if($pertanyaan !== '' && $jawaban)
     @php($m = $jawaban['materi'])
@@ -48,6 +39,18 @@
             <a class="card-link" href="{{ route('edukasi.show', $m['slug']) }}">Baca materi lengkap: {{ $m['judul'] }} &rarr;</a>
         </div>
     </article>
+
+    @if($lanjutan)
+        <section class="panel">
+            <h2>Lanjutkan Bertanya</h2>
+            <p class="muted">Pertanyaan terkait materi {{ $m['judul'] }} dan topik yang berkaitan:</p>
+            <div class="fb-chip-grid">
+                @foreach($lanjutan as $p)
+                    <a class="fb-chip" href="{{ route('tanya.index', ['q' => $p]) }}">{{ $p }}</a>
+                @endforeach
+            </div>
+        </section>
+    @endif
 
     @if($terkait)
         <h2 class="section-title">Materi Terkait</h2>
@@ -79,6 +82,27 @@
             @endforeach
         </div>
         <p class="muted">Untuk persoalan hukum yang spesifik, rujuk fatwa DSN-MUI dan konsultasikan dengan ulama atau lembaga berwenang setempat.</p>
+    </section>
+@endif
+
+<section class="panel">
+    <h2>Pertanyaan Populer</h2>
+    <div class="fb-chip-grid">
+        @foreach($populer as $p)
+            <a class="fb-chip" href="{{ route('tanya.index', ['q' => $p]) }}">{{ $p }}</a>
+        @endforeach
+    </div>
+</section>
+
+@if($riwayat)
+    <section class="panel">
+        <h2>Riwayat Pertanyaan Anda</h2>
+        <p class="muted">Pertanyaan terakhir pada sesi ini. Ketuk untuk bertanya lagi.</p>
+        <ul class="fb-riwayat">
+            @foreach($riwayat as $p)
+                <li><a href="{{ route('tanya.index', ['q' => $p]) }}">{{ $p }}</a></li>
+            @endforeach
+        </ul>
     </section>
 @endif
 @endsection

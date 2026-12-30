@@ -53,4 +53,89 @@
   transition:border-color .15s ease,background .15s ease,transform .15s ease}
 .fb-chip:hover{border-color:var(--emas-500);background:var(--emas-50);
   text-decoration:none;transform:translateY(-1px)}
+
+/* Skor & Simulasi: kotak teks siap salin (WhatsApp) */
+.fb-copy-box{margin-top:18px;padding:16px;border:1.5px dashed #c9d8ce;
+  border-radius:var(--radius-sm);background:var(--zamrud-50)}
+.fb-copy-box h3{margin:0 0 8px;font-size:1rem}
+.fb-copy-text{width:100%;min-height:120px;padding:12px 14px;font:inherit;
+  font-size:.95rem;line-height:1.55;color:var(--tinta-2);background:#fff;
+  border:1.5px solid #c9d8ce;border-radius:var(--radius-sm);resize:vertical}
+.fb-copy-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.fb-copy-status{font-weight:700;color:var(--zamrud-700);font-size:.92rem}
+
+/* Skor: target 30/90 hari, langkah konkret, riwayat & perkembangan */
+.fb-target-skor{font-size:1.6rem;font-weight:800;color:var(--zamrud-900);margin:4px 0}
+.fb-langkah-list{margin:10px 0;padding-left:20px;color:var(--tinta-2)}
+.fb-langkah-list li{margin-bottom:6px}
+.fb-trend{font-weight:800}
+.fb-trend-naik{color:var(--zamrud-700)}
+.fb-trend-turun{color:#b91c1c}
+.fb-trend-tetap{color:var(--muted)}
+.fb-riwayat-list{margin:8px 0;padding-left:20px;color:var(--tinta-2)}
+.fb-riwayat-list li{margin-bottom:4px}
+
+/* Simulasi: tabel angsuran per bulan yang dapat digulir di HP */
+.fb-scroll-table{overflow:auto;-webkit-overflow-scrolling:touch;
+  max-height:420px;margin:14px 0;border:1.5px solid #e2e8f0;
+  border-radius:var(--radius-sm)}
+.fb-scroll-table .table{min-width:480px;margin:0}
+.fb-scroll-table thead th{position:sticky;top:0;background:#fff;z-index:1}
+@media (max-width:640px){
+  .fb-scroll-table .table{min-width:420px}
+  .fb-scroll-table .table th,.fb-scroll-table .table td{padding:9px 10px}
+  .fb-copy-text{min-height:140px}
+}
+
+/* Jejak Ponorogo–Madiun: filter, kartu, dan halaman detail entri */
+.fb-jejak-filter-aksi{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fb-jejak-hasil{display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+  justify-content:space-between;margin:14px 0 4px}
+.fb-jejak-hasil p{margin:0}
+.fb-jejak-reset{font-weight:800;color:var(--zamrud-700)}
+.fb-jejak-kartu h3 a{color:inherit}
+.fb-jejak-kartu h3 a:hover{color:var(--zamrud-700);text-decoration:none}
+.fb-jejak-meta{display:grid;gap:12px;margin:18px 0}
+.fb-jejak-meta dt{font-weight:800;color:var(--zamrud-950);font-size:.92rem;
+  letter-spacing:.02em;text-transform:uppercase}
+.fb-jejak-meta dd{margin:2px 0 0;color:var(--tinta-2);overflow-wrap:break-word}
+.fb-jejak-badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.fb-jejak-kembali{display:inline-flex;align-items:center;gap:6px;
+  font-weight:800;color:var(--zamrud-700);margin-bottom:14px}
+@media (max-width:640px){
+  .fb-jejak-filter-aksi .btn{flex:1 1 auto}
+  .fb-jejak-hasil{flex-direction:column;align-items:flex-start}
+}
+
+/* Radar: kartu angka ringkasan hari ini di panel terang */
+.fb-stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:12px;margin-top:1rem}
+.fb-stat{background:var(--zamrud-50);border:1px solid var(--garis);
+  border-radius:16px;padding:16px 18px}
+.fb-stat b{display:block;font-size:1.3rem;line-height:1.25;
+  color:var(--zamrud-900);overflow-wrap:anywhere}
+.fb-stat span{color:var(--tinta-2);font-size:.9rem}
+@media (max-width:640px){
+  .fb-stat-grid{grid-template-columns:1fr 1fr}
+  .fb-stat b{font-size:1.08rem}
+}
+
+/* Radar & Tanya: baris tombol aksi yang rapi di HP */
+.fb-aksi{display:flex;flex-wrap:wrap;gap:12px;margin-top:1rem}
+@media (max-width:640px){
+  .fb-aksi .btn{flex:1 1 100%;text-align:center}
+}
+
+/* Radar: tautan materi edukasi terkait pada kartu arsip */
+.fb-materi-terkait{font-size:.94rem;color:var(--tinta-2)}
+.fb-materi-terkait a{font-weight:700;color:var(--zamrud-700)}
+
+/* Tanya Syariah: riwayat pertanyaan sesi */
+.fb-riwayat{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.fb-riwayat a{display:flex;align-items:center;min-height:48px;
+  padding:10px 16px;border:1.5px solid #c9d8ce;border-radius:var(--radius-sm);
+  background:#fff;color:var(--zamrud-900);font-weight:600;
+  transition:border-color .15s ease,background .15s ease}
+.fb-riwayat a:hover{border-color:var(--emas-500);background:var(--emas-50);
+  text-decoration:none}
 </style>
