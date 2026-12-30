@@ -1,7 +1,7 @@
 <?php
 namespace App\Http\Controllers;
 
-use App\Support\DatabaseStatus;
+use App\Support\DatabaseSetup;
 use Illuminate\Http\Request;
 
 class ZakatController extends Controller
@@ -56,7 +56,7 @@ class ZakatController extends Controller
         ];
 
         // Simpan ke riwayat bila pengguna masuk dan database terhubung.
-        if ($request->user() && DatabaseStatus::configured()) {
+        if ($request->user() && DatabaseSetup::ensure()) {
             try {
                 $request->user()->zakatCalculations()->create([
                     'jenis' => $hasil['jenis'],

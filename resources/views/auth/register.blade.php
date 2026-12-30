@@ -41,14 +41,6 @@
     <h1 id="auth-judul">Buat Akun</h1>
     <p class="auth-sub">Daftarkan diri Anda untuk dashboard pribadi yang merangkum hitungan zakat, skor kesiapan, dan pengingat haul dalam satu tempat.</p>
 
-    @unless($dbReady ?? false)
-        <div class="alert alert-info auth-status" role="status">
-            <span class="auth-status-dot" aria-hidden="true"></span>
-            <span><strong>Aktivasi akun menunggu basis data terhubung.</strong>
-            Pendaftaran akan dibuka begitu basis data aktif dan akun Anda tersimpan dengan aman. Sementara itu, seluruh fitur portal — kalkulator zakat, skor kesiapan, kalender syariah, dan layanan lainnya — tetap dapat digunakan tanpa masuk.</span>
-        </div>
-    @endunless
-
     @if($errors->any())
         <div class="alert alert-error" role="alert"><ul>@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>
     @endif

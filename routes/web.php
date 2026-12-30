@@ -45,6 +45,7 @@ Route::middleware('guest')->group(function () {
 });
 Route::post('/keluar', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 Route::get('/dashboard', [DashboardController::class, 'index'])->middleware('auth')->name('dashboard');
+Route::post('/dashboard/hapus-akun', [AuthController::class, 'destroy'])->middleware('auth')->name('account.destroy');
 
 // Fitur pembeda ekosistem
 Route::get('/skor-kesiapan', [SkorController::class, 'index'])->name('skor.index');

@@ -3,7 +3,9 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Support\DatabaseSetup;
 use App\Support\DatabaseStatus;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
@@ -23,9 +25,9 @@ class AuthController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        if (!DatabaseStatus::configured()) {
+        if (!DatabaseSetup::ensure()) {
             return back()->withInput($request->only('email'))
-                ->withErrors(['email' => 'Aktivasi akun menunggu basis data terhubung. Seluruh fitur portal tetap dapat digunakan tanpa masuk.']);
+                ->withErrors(['email' => 'Layanan akun sedang tidak tersedia sesaat. Seluruh fitur portal tetap dapat digunakan tanpa masuk.']);
         }
 
         $key = 'login:' . strtolower($credentials['email']) . '|' . $request->ip();
@@ -59,9 +61,9 @@ class AuthController extends Controller
             'password' => ['required', 'confirmed', Password::min(8)],
         ]);
 
-        if (!DatabaseStatus::configured()) {
+        if (!DatabaseSetup::ensure()) {
             return back()->withInput($request->only('name', 'email'))
-                ->withErrors(['email' => 'Aktivasi akun menunggu basis data terhubung. Seluruh fitur portal tetap dapat digunakan tanpa masuk.']);
+                ->withErrors(['email' => 'Layanan akun sedang tidak tersedia sesaat. Seluruh fitur portal tetap dapat digunakan tanpa masuk.']);
         }
 
         $request->validate(['email' => ['unique:users,email']]);
@@ -76,6 +78,20 @@ class AuthController extends Controller
         $request->session()->regenerate();
         return redirect()->route('dashboard')
             ->with('status', 'Akun berhasil dibuat. Selamat datang, ' . $user->name . '.');
+    }
+
+    public function destroy(Request $request)
+    {
+        $request->validate(['password' => ['required', 'string']]);
+        $user = $request->user();
+        if (!Hash::check($request->input('password'), $user->password)) {
+            return back()->withErrors(['password' => 'Kata sandi tidak cocok. Akun tidak dihapus.']);
+        }
+        Auth::logout();
+        $user->delete();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect()->route('home')->with('status', 'Akun Anda beserta data pribadi di dalamnya telah dihapus.');
     }
 
     public function logout(Request $request)

@@ -157,14 +157,7 @@
 
 <h2 class="section-title">Riwayat Hitungan Zakat</h2>
 <section class="panel">
-  @if(! $dbReady)
-    <div class="alert alert-info dash-status" role="status" style="margin:0">
-      <span class="dash-status-dot" aria-hidden="true"></span>
-      <span><strong>Riwayat tersimpan otomatis setelah basis data aktif.</strong>
-      Begitu basis data terhubung, setiap hitungan dari Kalkulator Zakat akan tercatat pada akun Anda dan tampil di halaman ini. Kalkulatornya sendiri sudah dapat digunakan sekarang.</span>
-    </div>
-    <p style="margin:18px 0 0"><a class="btn btn-primary" href="{{ route('zakat.index') }}">Buka Kalkulator Zakat</a></p>
-  @elseif(! $adaRiwayat)
+  @if(! $adaRiwayat)
     <p class="muted" style="margin:0">Belum ada hitungan tersimpan. <a href="{{ route('zakat.index') }}">Hitung zakat pertama Anda</a>, hasilnya akan muncul di sini.</p>
   @else
     <div style="overflow-x:auto">
@@ -209,6 +202,19 @@
   <form method="post" action="{{ route('logout') }}">
     @csrf
     <button class="btn btn-outline-dark" type="submit">Keluar dari Akun</button>
+  </form>
+</section>
+
+<section class="panel" aria-label="Hapus akun">
+  <h2 style="margin-bottom:4px">Hapus Akun</h2>
+  <p class="muted">Menghapus akun akan menghapus data pribadi Anda di portal ini, termasuk riwayat zakat, skor kesiapan, dan pengingat haul. Tindakan ini tidak dapat dibatalkan.</p>
+  @error('password')<div class="alert alert-error" role="alert">{{ $message }}</div>@enderror
+  <form method="post" action="{{ route('account.destroy') }}" class="form" onsubmit="return confirm('Hapus akun beserta seluruh data pribadi Anda?');">
+    @csrf
+    <label>Konfirmasi kata sandi
+      <input type="password" name="password" required autocomplete="current-password" placeholder="Kata sandi Anda">
+    </label>
+    <button class="btn btn-outline-dark" type="submit">Hapus Akun Saya</button>
   </form>
 </section>
 @endsection

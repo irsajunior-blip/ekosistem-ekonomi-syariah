@@ -1,7 +1,7 @@
 <?php
 namespace App\Http\Controllers;
 
-use App\Support\DatabaseStatus;
+use App\Support\DatabaseSetup;
 use DateTimeImmutable;
 use Illuminate\Http\Request;
 
@@ -9,12 +9,42 @@ class DashboardController extends Controller
 {
     public function index(Request $request)
     {
-        $dbReady = DatabaseStatus::configured();
-
+        $dbReady = DatabaseSetup::ensure();
         $riwayat = collect();
+        $skor = null;
+        $haul = null;
         if ($dbReady) {
             try {
-                $riwayat = $request->user()->zakatCalculations()->latest()->take(10)->get();
+                $user = $request->user();
+                $riwayat = $user->zakatCalculations()->latest()->take(10)->get();
+                $skorDb = $user->readinessScores()->latest()->take(2)->get();
+                if ($skorDb->isNotEmpty()) {
+                    $terakhir = $skorDb->first();
+                    $skor = [
+                        'skor' => (int) $terakhir->skor,
+                        'kategori' => $terakhir->kategori,
+                        'dihitung_pada' => $terakhir->created_at?->translatedFormat('j F Y, H:i') . ' WIB',
+                        'selisih' => $skorDb->count() > 1 ? (int) $terakhir->skor - (int) $skorDb->get(1)->skor : null,
+                    ];
+                }
+                $haulDb = $user->haulReminder()->first();
+                if ($haulDb) {
+                    $jatuhTempo = new DateTimeImmutable($haulDb->jatuh_tempo->format('Y-m-d'));
+                    $haul = [
+                        'tanggal_mulai' => $haulDb->tanggal_mulai->format('Y-m-d'),
+                        'mulai_teks' => $haulDb->tanggal_mulai->translatedFormat('j F Y'),
+                        'mulai_hijriah' => $haulDb->mulai_hijriah,
+                        'jatuh_tempo' => $jatuhTempo->format('Y-m-d'),
+                        'jatuh_tempo_teks' => $haulDb->jatuh_tempo->translatedFormat('j F Y'),
+                        'jatuh_tempo_hijriah' => $haulDb->jatuh_tempo_hijriah,
+                        'sisa_hari' => (int) (new DateTimeImmutable('today'))->diff($jatuhTempo)->format('%r%a'),
+                        'harta' => (float) $haulDb->harta,
+                        'zakat' => (float) $haulDb->zakat,
+                        'nisab' => $haulDb->nisab !== null ? (float) $haulDb->nisab : null,
+                        'wajib' => (bool) $haulDb->wajib,
+                        'disimpan_pada' => $haulDb->updated_at?->translatedFormat('j F Y, H:i') . ' WIB',
+                    ];
+                }
             } catch (\Throwable $e) {
                 $riwayat = collect();
             }
@@ -24,8 +54,8 @@ class DashboardController extends Controller
             'user' => $request->user(),
             'riwayat' => $riwayat,
             'dbReady' => $dbReady,
-            'skor' => self::skorDariSesi($request),
-            'haul' => self::haulDariSesi($request),
+            'skor' => $skor ?? self::skorDariSesi($request),
+            'haul' => $haul ?? self::haulDariSesi($request),
         ]);
     }
 

@@ -1,0 +1,100 @@
+<?php
+namespace App\Support;
+
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+/**
+ * Menyiapkan tabel basis data secara idempoten dari dalam aplikasi.
+ *
+ * Lingkungan produksi (Vercel + Neon) tidak menjalankan migrasi CLI,
+ * jadi tabel dibuat saat pertama kali dibutuhkan dan hanya bila belum
+ * ada. Aman dipanggil berulang: pemeriksaan keberadaan tabel mendahului
+ * setiap pembuatan, dan kegagalan tidak menggagalkan halaman publik.
+ */
+class DatabaseSetup
+{
+    private static bool $sudah = false;
+
+    public static function ensure(): bool
+    {
+        if (self::$sudah) {
+            return true;
+        }
+        if (!DatabaseStatus::configured()) {
+            return false;
+        }
+        try {
+            if (!Schema::hasTable('users')) {
+                Schema::create('users', function (Blueprint $table) {
+                    $table->id();
+                    $table->string('name');
+                    $table->string('email')->unique();
+                    $table->timestamp('email_verified_at')->nullable();
+                    $table->string('password');
+                    $table->rememberToken();
+                    $table->timestamps();
+                });
+            }
+            if (!Schema::hasTable('password_reset_tokens')) {
+                Schema::create('password_reset_tokens', function (Blueprint $table) {
+                    $table->string('email')->primary();
+                    $table->string('token');
+                    $table->timestamp('created_at')->nullable();
+                });
+            }
+            if (!Schema::hasTable('sessions')) {
+                Schema::create('sessions', function (Blueprint $table) {
+                    $table->string('id')->primary();
+                    $table->foreignId('user_id')->nullable()->index();
+                    $table->string('ip_address', 45)->nullable();
+                    $table->text('user_agent')->nullable();
+                    $table->longText('payload');
+                    $table->integer('last_activity')->index();
+                });
+            }
+            if (!Schema::hasTable('zakat_calculations')) {
+                Schema::create('zakat_calculations', function (Blueprint $table) {
+                    $table->id();
+                    $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+                    $table->string('jenis');
+                    $table->decimal('harga_emas', 18, 2);
+                    $table->decimal('dasar', 20, 2);
+                    $table->decimal('nisab', 20, 2);
+                    $table->boolean('wajib')->default(false);
+                    $table->decimal('zakat', 20, 2)->default(0);
+                    $table->timestamps();
+                });
+            }
+            if (!Schema::hasTable('readiness_scores')) {
+                Schema::create('readiness_scores', function (Blueprint $table) {
+                    $table->id();
+                    $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+                    $table->unsignedSmallInteger('skor');
+                    $table->string('kategori');
+                    $table->json('jawaban')->nullable();
+                    $table->timestamps();
+                });
+            }
+            if (!Schema::hasTable('haul_reminders')) {
+                Schema::create('haul_reminders', function (Blueprint $table) {
+                    $table->id();
+                    $table->foreignId('user_id')->unique()->constrained()->cascadeOnDelete();
+                    $table->date('tanggal_mulai');
+                    $table->date('jatuh_tempo');
+                    $table->string('mulai_hijriah')->nullable();
+                    $table->string('jatuh_tempo_hijriah')->nullable();
+                    $table->decimal('harta', 20, 2)->default(0);
+                    $table->decimal('nisab', 20, 2)->nullable();
+                    $table->decimal('zakat', 20, 2)->default(0);
+                    $table->boolean('wajib')->default(false);
+                    $table->timestamps();
+                });
+            }
+            self::$sudah = true;
+            return true;
+        } catch (\Throwable $e) {
+            return false;
+        }
+    }
+}

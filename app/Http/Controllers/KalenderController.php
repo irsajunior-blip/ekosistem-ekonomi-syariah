@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Data\Harian;
 use DateTimeImmutable;
+use App\Support\DatabaseSetup;
 use Illuminate\Http\Request;
 
 /**
@@ -115,6 +116,19 @@ class KalenderController extends Controller
             'wajib' => $wajib,
             'disimpan_pada' => now()->translatedFormat('j F Y, H:i') . ' WIB',
         ]);
+
+        if ($request->user() && DatabaseSetup::ensure()) {
+            try {
+                $request->user()->haulReminder()->updateOrCreate([], [
+                    'tanggal_mulai' => $mulai->format('Y-m-d'),
+                    'jatuh_tempo' => $jatuhTempo->format('Y-m-d'),
+                    'mulai_hijriah' => $hasilHaul['mulai_hijriah'],
+                    'jatuh_tempo_hijriah' => $hasilHaul['jatuh_tempo_hijriah'],
+                    'harta' => $harta, 'nisab' => $nisab,
+                    'zakat' => $hasilHaul['zakat'], 'wajib' => $wajib,
+                ]);
+            } catch (\Throwable $e) { /* hasil tetap tampil */ }
+        }
 
         return view('kalender.index', $this->dataHalaman([
             'inputHaul' => $input,

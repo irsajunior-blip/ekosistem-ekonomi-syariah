@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Data\Lembaga;
 use App\Data\MateriEdukasi;
+use App\Support\DatabaseSetup;
 use Illuminate\Http\Request;
 
 /**
@@ -343,6 +344,13 @@ class SkorController extends Controller
             'kategori' => $kategori,
             'dihitung_pada' => $dihitungPada,
         ]);
+        if ($request->user() && DatabaseSetup::ensure()) {
+            try {
+                $request->user()->readinessScores()->create([
+                    'skor' => $skor, 'kategori' => $kategori, 'jawaban' => $jawaban,
+                ]);
+            } catch (\Throwable $e) { /* hasil tetap tampil */ }
+        }
 
         $hasil = [
             'skor' => $skor,

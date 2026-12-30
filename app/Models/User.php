@@ -13,6 +13,14 @@ class User extends Authenticatable
     {
         return $this->hasMany(ZakatCalculation::class);
     }
+    public function readinessScores(): HasMany
+    {
+        return $this->hasMany(ReadinessScore::class);
+    }
+    public function haulReminder(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(HaulReminder::class);
+    }
 
     protected function casts(): array
     {
