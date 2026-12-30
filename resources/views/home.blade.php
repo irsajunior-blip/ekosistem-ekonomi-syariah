@@ -14,11 +14,11 @@
     </div>
     <div class="hero-stats" aria-label="Data hari ini">
         <div class="hero-stat"><b>{{ $totalLembaga }}</b><span>Lembaga ekosistem</span></div>
-        <div class="hero-stat"><b>{{ \App\Data\Harian::hargaEmasTeks() ?? '—' }}</b><span>Emas Antam / gram</span></div>
+        <div class="hero-stat"><b>{{ \App\Data\Harian::hargaEmasTeks() ?? '—' }}</b><span>Emas Antam / gram@if(\App\Data\Harian::tanggalHargaSingkat()) · per {{ \App\Data\Harian::tanggalHargaSingkat() }}@endif</span></div>
         <div class="hero-stat"><b>{{ \App\Data\Harian::tanggalHijriahTeks() ?? '—' }}</b><span>Tanggal Hijriah</span></div>
         <div class="hero-stat"><b>{{ count(\App\Data\JejakLokal::all()) }}</b><span>Titik lokal Ponorogo–Madiun</span></div>
     </div>
-    <p class="hero-note">Profil lembaga ditinjau dari publikasi resmi, terakhir {{ $tanggalAkses }}. Harga emas dan penanggalan Hijriah diperbarui otomatis setiap hari pukul 07.30 WIB.</p>
+    <p class="hero-note">Profil lembaga ditinjau dari publikasi resmi, terakhir {{ $tanggalAkses }}. Tanggal mengikuti waktu Asia/Jakarta; harga emas Antam diperbarui otomatis setiap pagi.</p>
 </section>
 
 <section class="section" aria-labelledby="judul-lembaga-ekosistem">
@@ -46,7 +46,7 @@
     <article class="card">
         <div class="card-icon">@include('partials.ikon', ['nama' => 'edukasi'])</div>
         <h3>Radar Syariah Harian</h3>
-        <p>Harga emas, nisab zakat hari ini, tanggal Hijriah, fatwa DSN-MUI terbaru, dan perkembangan sertifikasi halal dalam satu pandangan.</p>
+        <p>Harga emas terbaru, nisab zakat, tanggal Hijriah hari ini, fatwa DSN-MUI terbaru, dan perkembangan sertifikasi halal dalam satu pandangan.</p>
         <p class="badge">Diperbarui setiap hari</p>
         <a class="card-link" href="{{ route('radar.index') }}">Lihat radar hari ini →</a>
     </article>
@@ -81,7 +81,7 @@
     <article class="card">
         <div class="card-icon">@include('partials.ikon', ['nama' => 'edukasi'])</div>
         <h3>Kalender dan Pengingat Syariah</h3>
-        <p>Tanggal Hijriah hari ini, hitung mundur Ramadan dan hari raya, hari penting Islam, serta pengingat jatuh tempo haul zakat dari nisab hari ini.</p>
+        <p>Tanggal Hijriah hari ini, hitung mundur Ramadan dan hari raya, hari penting Islam, serta pengingat jatuh tempo haul zakat dari nisab terkini.</p>
         <p class="badge">Hijriah · Haul zakat</p>
         <a class="card-link" href="{{ route('kalender.index') }}">Lihat kalender syariah →</a>
     </article>

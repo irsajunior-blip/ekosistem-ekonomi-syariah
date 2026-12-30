@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Data\Harian;
 use DateTimeImmutable;
+use DateTimeZone;
 use App\Support\DatabaseSetup;
 use Illuminate\Http\Request;
 
@@ -19,7 +20,7 @@ use Illuminate\Http\Request;
  * Pengingat haul zakat: pengguna memasukkan tanggal mulai haul dan
  * nilai harta; jatuh tempo adalah tanggal yang sama pada tahun
  * Hijriah berikutnya, dan zakat dihitung 2,5 persen bila harta
- * mencapai nisab hari ini (85 gram emas dari harga harian portal).
+ * mencapai nisab terkini (85 gram emas dari harga emas terakhir portal).
  */
 class KalenderController extends Controller
 {
@@ -67,7 +68,7 @@ class KalenderController extends Controller
         // Hari dibatasi 29 bila bulan tujuan pada tahun itu 29 hari.
         $hariTujuan = min($hijriahMulai['hari'], self::panjangBulan($hijriahMulai['tahun'] + 1, $hijriahMulai['bulan']));
         $jatuhTempo = self::keMasehi($hijriahMulai['tahun'] + 1, $hijriahMulai['bulan'], $hariTujuan);
-        $hariIni = new DateTimeImmutable('today');
+        $hariIni = new DateTimeImmutable('today', new DateTimeZone('Asia/Jakarta'));
         $selisihHari = (int) $hariIni->diff($jatuhTempo)->format('%r%a');
 
         $hargaEmas = Harian::hargaEmas();
@@ -93,7 +94,7 @@ class KalenderController extends Controller
             'Jatuh tempo haul: ' . $hasilHaul['jatuh_tempo_teks'] . ' (' . $hasilHaul['jatuh_tempo_hijriah'] . ')'
                 . ($selisihHari > 0 ? ', ' . $selisihHari . ' hari lagi.' : ($selisihHari === 0 ? ', hari ini.' : ', sudah lewat ' . abs($selisihHari) . ' hari.')),
             $nisab !== null
-                ? 'Harta ' . self::rp($harta) . ', nisab hari ini ' . self::rp($nisab) . ' (85 gram emas). '
+                ? 'Harta ' . self::rp($harta) . ', nisab terkini ' . self::rp($nisab) . ' (85 gram emas). '
                     . ($wajib ? 'Zakat yang wajib dikeluarkan 2,5% = ' . self::rp($hasilHaul['zakat']) . '.' : 'Harta belum mencapai nisab, zakat mal belum wajib.')
                 : 'Harta ' . self::rp($harta) . '.',
             'Penanggalan Hijriah hisab tabular; penetapan resmi mengikuti pemerintah. Ekosistem Ekonomi Syariah: ' . route('kalender.index'),
@@ -114,7 +115,7 @@ class KalenderController extends Controller
             'zakat' => $hasilHaul['zakat'],
             'nisab' => $nisab,
             'wajib' => $wajib,
-            'disimpan_pada' => now()->translatedFormat('j F Y, H:i') . ' WIB',
+            'disimpan_pada' => now('Asia/Jakarta')->translatedFormat('j F Y, H:i') . ' WIB',
         ]);
 
         if ($request->user() && $request->user()->hasVerifiedEmail() && DatabaseSetup::ensure()) {
@@ -138,7 +139,7 @@ class KalenderController extends Controller
 
     private function dataHalaman(array $timpa = []): array
     {
-        $hariIni = new DateTimeImmutable('today');
+        $hariIni = new DateTimeImmutable('today', new DateTimeZone('Asia/Jakarta'));
         $hijriah = self::keHijriah($hariIni);
 
         // Hitung mundur Ramadan, Idulfitri, Iduladha berikutnya.

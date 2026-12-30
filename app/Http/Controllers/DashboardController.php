@@ -3,6 +3,7 @@ namespace App\Http\Controllers;
 
 use App\Support\DatabaseSetup;
 use DateTimeImmutable;
+use DateTimeZone;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -39,7 +40,7 @@ class DashboardController extends Controller
                         'jatuh_tempo' => $jatuhTempo->format('Y-m-d'),
                         'jatuh_tempo_teks' => $haulDb->jatuh_tempo->translatedFormat('j F Y'),
                         'jatuh_tempo_hijriah' => $haulDb->jatuh_tempo_hijriah,
-                        'sisa_hari' => (int) (new DateTimeImmutable('today'))->diff($jatuhTempo)->format('%r%a'),
+                        'sisa_hari' => (int) (new DateTimeImmutable('today', new DateTimeZone('Asia/Jakarta')))->diff($jatuhTempo)->format('%r%a'),
                         'harta' => (float) $haulDb->harta,
                         'zakat' => (float) $haulDb->zakat,
                         'nisab' => $haulDb->nisab !== null ? (float) $haulDb->nisab : null,
@@ -151,7 +152,7 @@ class DashboardController extends Controller
             return null;
         }
 
-        $hariIni = new DateTimeImmutable('today');
+        $hariIni = new DateTimeImmutable('today', new DateTimeZone('Asia/Jakarta'));
         $sisaHari = (int) $hariIni->diff($jatuhTempo)->format('%r%a');
 
         $angka = static function ($nilai) {

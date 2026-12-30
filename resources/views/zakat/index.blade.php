@@ -20,7 +20,7 @@
     </label>
     <label>Harga emas per gram (Rp)
         <input type="number" name="harga_emas" step="any" min="1" required value="{{ $input['harga_emas'] ?? \App\Data\Harian::hargaEmas() ?? '' }}">
-        <small>Nilai awal {{ \App\Data\Harian::hargaEmasTeks() }}/gram: harga dasar emas batangan Antam 1 gram per {{ \App\Data\Harian::tanggalHargaTeks() }} dari <a href="{{ \App\Data\Harian::sumberEmas()['url'] }}" target="_blank" rel="noopener">Logam Mulia</a>, diperbarui otomatis setiap hari. Silakan ubah bila memakai acuan harga lain.</small>
+        <small>Nilai awal {{ \App\Data\Harian::hargaEmasTeks() }}/gram: harga dasar emas batangan Antam 1 gram per {{ \App\Data\Harian::tanggalHargaTeks() }} dari <a href="{{ \App\Data\Harian::sumberEmas()['url'] }}" target="_blank" rel="noopener">Logam Mulia</a> dan diperbarui otomatis setiap pagi. Silakan ubah bila memakai acuan harga lain.</small>
     </label>
 
     <fieldset><legend>Zakat Mal</legend>

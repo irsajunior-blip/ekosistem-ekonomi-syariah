@@ -23,10 +23,10 @@
             <span class="strip-tanggal">{{ \App\Data\Harian::tanggalMasehi() }}@if(\App\Data\Harian::tanggalHijriahTeks()) · <b>{{ \App\Data\Harian::tanggalHijriahTeks() }}</b>@endif</span>
         @endif
         @if(\App\Data\Harian::hargaEmasTeks())
-            <span class="strip-emas">Emas Antam 1 gram <b>{{ \App\Data\Harian::hargaEmasTeks() }}</b>@if(\App\Data\Harian::tanggalHargaTeks()) <span class="strip-emas-tanggal">({{ \App\Data\Harian::tanggalHargaTeks() }})</span>@endif</span>
+            <span class="strip-emas">Emas Antam 1 gram <b>{{ \App\Data\Harian::hargaEmasTeks() }}</b>@if(\App\Data\Harian::tanggalHargaTeks()) <span class="strip-emas-tanggal">(harga per {{ \App\Data\Harian::tanggalHargaTeks() }})</span>@endif</span>
         @endif
         @if(\App\Data\Harian::diperbaruiTeks())
-            <span class="strip-update">Data diperbarui otomatis setiap hari · terakhir {{ \App\Data\Harian::diperbaruiTeks() }}</span>
+            <span class="strip-update">Harga emas diperbarui otomatis setiap pagi · terakhir {{ \App\Data\Harian::diperbaruiTeks() }}</span>
         @endif
     </div>
 </div>
@@ -133,7 +133,7 @@
         </nav>
         <div>
             <p class="footer-judul"><strong>Sumber data</strong></p>
-            <p class="muted">Harga emas Antam dan penanggalan diperbarui otomatis setiap hari pukul 07.30 WIB dari <a href="{{ \App\Data\Harian::sumberEmas()['url'] }}" target="_blank" rel="noopener">Logam Mulia</a>@if(\App\Data\Harian::diperbaruiTeks()), terakhir {{ \App\Data\Harian::diperbaruiTeks() }}@endif. Profil lembaga disusun dari publikasi resmi masing-masing lembaga dan ditinjau berkala.</p>
+            <p class="muted">Tanggal mengikuti waktu Asia/Jakarta. Harga emas Antam diperbarui otomatis setiap pagi dari <a href="{{ \App\Data\Harian::sumberEmas()['url'] }}" target="_blank" rel="noopener">Logam Mulia</a>@if(\App\Data\Harian::diperbaruiTeks()), terakhir {{ \App\Data\Harian::diperbaruiTeks() }}@endif. Profil lembaga disusun dari publikasi resmi masing-masing lembaga dan ditinjau berkala.</p>
         </div>
         <div>
             <p class="footer-judul"><strong>Ketentuan</strong></p>
@@ -141,8 +141,8 @@
         </div>
     </div>
     <div class="container footer-bottom">
-        <span>© {{ date('Y') }} Ekosistem Ekonomi Syariah Indonesia.</span>
-        <span>Data harian: harga emas Logam Mulia · tanggal Hijriah hisab tabular, penetapan resmi mengikuti pemerintah.</span>
+        <span>© {{ \App\Data\Harian::hariIni()->format('Y') }} Ekosistem Ekonomi Syariah Indonesia.</span>
+        <span>Harga emas Logam Mulia diperbarui setiap pagi · tanggal Hijriah hisab tabular, penetapan resmi mengikuti pemerintah.</span>
     </div>
 </footer>
 <nav class="bottom-nav" aria-label="Navigasi bawah">

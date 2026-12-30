@@ -4,16 +4,16 @@
 @include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Radar Syariah Harian', 'url' => null]], 'kembali' => null])
 <section class="panel">
     <h1 class="page-title">Syariah Hari Ini, dalam Satu Pandangan</h1>
-    <p class="lead">Harga emas, nisab zakat hari ini, penanggalan Hijriah, fatwa DSN-MUI terbaru, dan perkembangan sertifikasi halal — dirangkum dari sumber resmi dan diperbarui berkala.</p>
+    <p class="lead">Harga emas terbaru, nisab zakat, penanggalan Hijriah hari ini, fatwa DSN-MUI terbaru, dan perkembangan sertifikasi halal — dirangkum dari sumber resmi dan diperbarui berkala.</p>
 
     <div class="fb-stat-grid">
         <div class="fb-stat">
             <b>{{ \App\Data\Harian::hargaEmasTeks() ?? '—' }}</b>
-            <span>Harga emas Antam 1 gram · {{ \App\Data\Harian::tanggalHargaTeks() ?? '—' }}</span>
+            <span>Harga emas Antam 1 gram · per {{ \App\Data\Harian::tanggalHargaTeks() ?? '—' }}</span>
         </div>
         <div class="fb-stat">
             <b>{{ $nisab ? 'Rp' . number_format($nisab, 0, ',', '.') : '—' }}</b>
-            <span>Nisab zakat mal hari ini (setara 85 gram emas)</span>
+            <span>Nisab zakat mal (setara 85 gram emas, harga per {{ \App\Data\Harian::tanggalHargaSingkat() ?? '—' }})</span>
         </div>
         <div class="fb-stat">
             <b>{{ $nisabPenghasilanBulanan ? 'Rp' . number_format($nisabPenghasilanBulanan, 0, ',', '.') : '—' }}</b>
@@ -47,14 +47,14 @@
                 </tr>
                 <tr>
                     <th scope="row">Pembaruan data</th>
-                    <td>Otomatis setiap hari pukul 07.30 WIB{{ \App\Data\Harian::diperbaruiTeks() ? '; pembaruan terakhir ' . \App\Data\Harian::diperbaruiTeks() : '' }}</td>
+                    <td>Tanggal dihitung langsung menurut waktu Asia/Jakarta; harga emas diperbarui otomatis setiap pagi{{ \App\Data\Harian::diperbaruiTeks() ? ', terakhir ' . \App\Data\Harian::diperbaruiTeks() : '' }}</td>
                 </tr>
             </tbody>
     </table>
     </div>
     <p class="muted">Sumber harga emas: <a href="{{ \App\Data\Harian::sumberEmas()['url'] }}" target="_blank" rel="noopener">{{ \App\Data\Harian::sumberEmas()['nama'] }}</a>. Pendapat ulama tentang zakat penghasilan (zakat profesi) beragam; untuk kepastian personal, konsultasikan dengan amil zakat atau ustaz setempat.</p>
     <div class="fb-aksi">
-        <a class="btn btn-gold" href="{{ route('zakat.index') }}">Hitung Zakat dengan Nisab Hari Ini</a>
+        <a class="btn btn-gold" href="{{ route('zakat.index') }}">Hitung Zakat dengan Nisab Terkini</a>
         <a class="btn btn-outline-dark" href="{{ route('edukasi.show', 'zakat') }}">Pelajari Materi Zakat</a>
     </div>
 </section>
@@ -125,6 +125,6 @@
 
 <section class="panel">
     <h2>Tentang Radar Ini</h2>
-    <p>Harga emas, nisab, dan penanggalan diperbarui otomatis setiap hari pukul 07.30 WIB. Fatwa dan informasi halal ditinjau berkala dari publikasi resmi DSN-MUI, MUI, OJK, dan BPJPH; peninjauan terakhir {{ $tanggalAkses }}. Setiap item mencantumkan tanggal dan sumbernya agar dapat diverifikasi langsung.</p>
+    <p>Tanggal dihitung langsung menurut waktu Asia/Jakarta; harga emas dan nisab diperbarui otomatis setiap pagi. Fatwa dan informasi halal ditinjau berkala dari publikasi resmi DSN-MUI, MUI, OJK, dan BPJPH; peninjauan terakhir {{ $tanggalAkses }}. Setiap item mencantumkan tanggal dan sumbernya agar dapat diverifikasi langsung.</p>
 </section>
 @endsection
