@@ -38,8 +38,8 @@
 .dash-angka-besar{font-size:3rem;font-weight:800;line-height:1;color:var(--zamrud-900)}
 .dash-angka-besar small{font-size:1.05rem;font-weight:700;color:var(--muted)}
 .dash-skor-baris{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:14px 0 6px}
-.dash-progress{height:12px;border-radius:999px;background:var(--zamrud-100);overflow:hidden;margin:14px 0 8px}
-.dash-progress>span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--zamrud-700),var(--emas-400))}
+.dash-progress{height:10px;border-radius:5px;background:var(--zamrud-100);overflow:hidden;margin:14px 0 8px}
+.dash-progress>span{display:block;height:100%;border-radius:5px;background:var(--zamrud-700)}
 .dash-rincian{margin:14px 0 0;padding:0;list-style:none}
 .dash-rincian li{display:flex;justify-content:space-between;gap:18px;padding:9px 0;border-bottom:1px dashed var(--garis)}
 .dash-rincian li:last-child{border-bottom:none}

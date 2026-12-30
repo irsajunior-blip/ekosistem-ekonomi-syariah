@@ -10,12 +10,12 @@
 .fb-pertanyaan{font-weight:600;color:var(--tinta-2);margin:0;overflow-wrap:break-word}
 .fb-opsi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .form label.fb-opsi{display:flex;align-items:flex-start;gap:10px;height:100%;
-  padding:14px 16px;border:1.5px solid #c9d8ce;border-radius:var(--radius-sm);
-  background:#fff;font-weight:600;cursor:pointer;
+  padding:14px 16px;border:1px solid #bfb49c;border-radius:var(--radius-sm);
+  background:#fffefb;font-weight:600;cursor:pointer;
   transition:border-color .15s ease,background .15s ease,box-shadow .15s ease}
 .form label.fb-opsi:hover{border-color:var(--emas-500)}
 .form label.fb-opsi:focus-within{border-color:var(--emas-500);
-  box-shadow:0 0 0 4px rgba(245,158,11,.22)}
+  box-shadow:0 0 0 3px rgba(176,138,60,.22)}
 .form label.fb-opsi span{min-width:0;overflow-wrap:break-word}
 .form label.fb-opsi:has(input:checked){border-color:var(--zamrud-700);
   background:var(--zamrud-50);box-shadow:0 0 0 3px rgba(5,150,105,.18)}
@@ -29,16 +29,16 @@
 .fb-skor-head{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
 .fb-skor-angka{display:flex;align-items:baseline;gap:4px;flex:none;
   padding:18px 24px;border-radius:var(--radius);color:#fff;
-  background:linear-gradient(140deg,var(--zamrud-900),var(--zamrud-700));
+  background:var(--zamrud-950);
   box-shadow:var(--bayang)}
 .fb-skor-angka strong{font-size:3rem;line-height:1;font-weight:800;color:var(--emas-300)}
 .fb-skor-angka span{font-weight:700;color:#cfe9da}
 .fb-skor-head>div:last-child{flex:1 1 260px;min-width:min(260px,100%)}
 .fb-skor-head p{margin:0;color:var(--tinta-2)}
-.fb-bar{height:16px;border-radius:999px;background:var(--zamrud-100);
+.fb-bar{height:10px;border-radius:5px;background:var(--zamrud-100);
   overflow:hidden;margin:6px 0 12px}
-.fb-bar span{display:block;height:100%;border-radius:999px;
-  background:linear-gradient(90deg,var(--zamrud-600),var(--emas-400))}
+.fb-bar span{display:block;height:100%;border-radius:5px;
+  background:var(--zamrud-700)}
 
 /* Tabel perbandingan simulasi dan rincian skor: aman di layar HP */
 .fb-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0;
@@ -53,7 +53,7 @@
 .fb-chip-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .fb-chip{display:inline-flex;align-items:center;min-height:48px;max-width:100%;
   overflow-wrap:anywhere;text-align:left;line-height:1.35;
-  padding:10px 18px;border:1.5px solid #c9d8ce;border-radius:999px;
+  padding:10px 16px;border:1px solid #bfb49c;border-radius:8px;
   background:#fff;color:var(--zamrud-900);font-weight:700;font-size:.95rem;
   transition:border-color .15s ease,background .15s ease,transform .15s ease}
 .fb-chip:hover{border-color:var(--emas-500);background:var(--emas-50);
@@ -69,7 +69,7 @@
 .fb-copy-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
 .fb-copy-status{font-weight:700;color:var(--zamrud-700);font-size:.92rem}
 .fb-copy-text:focus{outline:none;border-color:var(--emas-500);
-  box-shadow:0 0 0 4px rgba(245,158,11,.22)}
+  box-shadow:0 0 0 3px rgba(176,138,60,.22)}
 
 /* Skor: target 30/90 hari, langkah konkret, riwayat & perkembangan */
 .fb-target-skor{font-size:1.6rem;font-weight:800;color:var(--zamrud-900);margin:4px 0}
@@ -117,8 +117,8 @@
 /* Radar: kartu angka ringkasan hari ini di panel terang */
 .fb-stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
   gap:12px;margin-top:1rem}
-.fb-stat{background:var(--zamrud-50);border:1px solid var(--garis);
-  border-radius:16px;padding:16px 18px}
+.fb-stat{background:#fffdf8;border:1px solid var(--garis);border-top:3px solid var(--zamrud-800);
+  border-radius:10px;padding:16px 18px}
 .fb-stat b{display:block;font-size:1.3rem;line-height:1.25;
   color:var(--zamrud-900);overflow-wrap:anywhere}
 .fb-stat span{color:var(--tinta-2);font-size:.9rem}
