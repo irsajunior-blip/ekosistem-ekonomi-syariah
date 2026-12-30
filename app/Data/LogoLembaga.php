@@ -72,10 +72,14 @@ class LogoLembaga
             'bca-syariah' => ['url' => 'https://play-lh.googleusercontent.com/W3dfk9ApmQ66L_0usufi5Axned5uN_yz3Doh0d99E-LdyQ_6oaJIBJlpFRoGO5JYPJh3RWtd_wGx2Qm6-mraCg'],
             // SVG logo berwarna resmi megasyariah.co.id (header situs baru).
             'bank-mega-syariah' => ['url' => 'https://www.megasyariah.co.id/bms-new/asset/images/LogoColor.svg'],
-            // Favicon resmi btpnsyariah.com; file logo lebih besar tidak
-            // ditemukan di domain resmi dan situsnya memblokir fetch
-            // pemeriksaan (403), arsip web Nov 2026 HTTP 200.
-            'btpn-syariah' => ['url' => 'https://www.btpnsyariah.com/favicon.ico'],
+            // Wordmark resmi header + og:image btpnsyariah.com (WebP,
+            // "btpn" oranye + "syariah" cokelat keabu-abuan di atas
+            // transparan), terbaca penuh di kartu putih. Menggantikan
+            // favicon huruf "b" yang tidak jelas identitasnya.
+            // Domainnya memblokir fetch jaringan pemeriksaan (403),
+            // tetapi aset ini yang dipakai header situs resminya dan
+            // tercatat HTTP 200 pada arsip web Nov-Des 2026.
+            'btpn-syariah' => ['url' => 'https://www.btpnsyariah.com/api/asset/tag/path/logo'],
             // Logo biru resmi aladinbank.id (2358x1241).
             'bank-aladin-syariah' => ['url' => 'https://aladinbank.id/uploads/2022/01/Logo-Aladin-2025-blue-1.png'],
             // Logo resmi bmthasanah.com (1280x554).

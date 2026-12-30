@@ -147,6 +147,10 @@ main.container{padding:28px 0 56px}
 .logo-lembaga.logo-bpjph{padding:6px 8px}
 .logo-bpjph img{object-fit:contain;object-position:center}
 .logo-strip .logo-lembaga.logo-bpjph{padding:4px 6px}
+/* Wordmark BTPN Syariah: padding kecil agar kata syariah terbaca */
+.logo-lembaga.logo-btpn-syariah{padding:6px 8px}
+.logo-btpn-syariah img{object-fit:contain;object-position:center}
+.logo-strip .logo-lembaga.logo-btpn-syariah{padding:4px 6px}
 /* Ikon aplikasi persegi (ALAMI, BSya BCA Syariah): isi kotak logo */
 .logo-alami,.logo-bca-syariah{padding:0}
 .logo-alami img,.logo-bca-syariah img{width:100%;height:100%;object-fit:cover;border-radius:10px}
@@ -187,6 +191,17 @@ main.container{padding:28px 0 56px}
 .steps{padding-left:22px;color:var(--tinta-2)}
 .steps li{margin-bottom:10px}
 .article p{font-size:1.05rem;color:var(--tinta-2)}
+.materi h2{margin:26px 0 10px;font-size:1.22rem}
+.materi h2:first-child{margin-top:0}
+.dalil-list{display:grid;gap:12px;margin:6px 0 4px}
+.dalil{margin:0;padding:16px 18px;border-left:5px solid var(--emas-400);
+  background:linear-gradient(180deg,var(--emas-50),#fff);border-radius:0 14px 14px 0;
+  font-size:1.04rem;line-height:1.65;color:var(--zamrud-950);font-weight:600}
+.materi .contoh{background:var(--zamrud-50,#eef6f1);border:1px dashed var(--zamrud-600);
+  border-radius:14px;padding:14px 16px}
+.sumber-list{margin:0;padding-left:20px;color:var(--tinta-2)}
+.sumber-list li{margin:6px 0}
+.sumber-list a{font-weight:700;color:var(--zamrud-700);overflow-wrap:anywhere}
 .result{border:2px solid var(--emas-400);background:linear-gradient(180deg,var(--emas-50),#fff)}
 .form{display:grid;gap:18px}
 .form label,.filter-bar label{display:grid;gap:7px;font-weight:700;color:var(--zamrud-950)}

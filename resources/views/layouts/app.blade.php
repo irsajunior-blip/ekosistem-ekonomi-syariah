@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#04382a">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="apple-touch-icon" href="{{ asset('logo.svg') }}">
-    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=8' }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=9' }}">
 </head>
 <body>
 <div class="data-strip">
