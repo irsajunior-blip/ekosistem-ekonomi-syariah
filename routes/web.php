@@ -116,6 +116,12 @@ Route::get('/diag-db-778899', function () {
     ));
     $langkah('kunci_langsung', fn () => \Illuminate\Support\Facades\DB::selectOne('SELECT pg_try_advisory_xact_lock(CAST(? AS bigint)) AS kunci', [778899001]));
     $langkah('kunci_pasangan', fn () => \Illuminate\Support\Facades\DB::selectOne('SELECT pg_try_advisory_xact_lock(778899, 1) AS kunci'));
+    $langkah('transaksi_tanpa_kunci', fn () => \Illuminate\Support\Facades\DB::transaction(
+        fn () => \Illuminate\Support\Facades\DB::table('users')->count()
+    ));
+    $langkah('transaksi_kunci_saja', fn () => \Illuminate\Support\Facades\DB::transaction(
+        fn () => \Illuminate\Support\Facades\DB::selectOne('SELECT pg_try_advisory_xact_lock(CAST(? AS bigint)) AS kunci', [778899001])
+    ));
     $langkah('transaksi', function () {
         return \Illuminate\Support\Facades\DB::transaction(function () {
             \Illuminate\Support\Facades\DB::select('SELECT pg_advisory_xact_lock(CAST(? AS bigint)) AS kunci', [778899001]);
