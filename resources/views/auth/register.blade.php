@@ -9,15 +9,15 @@
 .auth-top .auth-logo{margin-bottom:0}
 .auth-back{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--zamrud-700);white-space:nowrap}
 .auth-back:hover{text-decoration:none;color:var(--zamrud-800)}
-.auth-benefits{position:relative;overflow:hidden;border-radius:12px;color:#fff;padding:clamp(26px,4.5vw,40px);
-  background:var(--zamrud-950);
+.auth-benefits{position:relative;overflow:hidden;border-radius:24px;color:#fff;padding:clamp(26px,4.5vw,40px);
+  background:linear-gradient(150deg,var(--zamrud-950),var(--zamrud-900) 55%,var(--zamrud-800));
   box-shadow:var(--bayang-hover)}
 .auth-benefits h2{color:#fff;font-size:clamp(1.3rem,3.4vw,1.65rem);font-weight:800;max-width:15em;position:relative;z-index:1}
 .auth-benefits>p{color:#cfe3d5;position:relative;z-index:1}
 .auth-benefit-list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:16px;position:relative;z-index:1}
 .auth-benefit-list li{display:flex;gap:13px;align-items:flex-start}
-.auth-benefit-ikon{flex:none;width:40px;height:40px;border-radius:7px;display:grid;place-items:center;
-  background:transparent;border:1px solid rgba(242,201,76,.5);color:var(--emas-300)}
+.auth-benefit-ikon{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:rgba(242,201,76,.14);border:1px solid rgba(242,201,76,.45);color:var(--emas-300)}
 .auth-benefit-ikon .ikon{width:22px;height:22px}
 .auth-benefit-list strong{display:block;color:#fff;line-height:1.35}
 .auth-benefit-list span{color:#b9d8c5;font-size:.93rem;line-height:1.55}

@@ -2,27 +2,21 @@
 @section('title', 'Beranda — Ekosistem Ekonomi Syariah Indonesia')
 @section('content')
 <section class="hero" aria-labelledby="judul-beranda">
-    <div class="hero-grid">
-        <div>
-            <p class="hero-eyebrow">Ekosistem Ekonomi Syariah Indonesia</p>
-            <h1 id="judul-beranda">Dari fatwa DSN-MUI sampai warung halal di Ponorogo</h1>
-            <p>Portal ini memetakan ekonomi syariah Indonesia apa adanya: siapa regulatornya, di mana bank dan BMT-nya, bagaimana zakat dihitung hari ini, dan lembaga mana yang benar-benar bisa Anda datangi. Setiap profil terhubung ke kanal resmi lembaganya, setiap materi edukasi disertai dalil dan sumbernya.</p>
-            <div class="hero-actions">
-                <a class="btn btn-primary" href="{{ route('lembaga.index') }}">Lihat direktori {{ $totalLembaga }} lembaga</a>
-                <a class="btn btn-outline" href="{{ route('zakat.index') }}">Hitung zakat hari ini</a>
-            </div>
-            <p class="hero-note">Profil lembaga ditinjau dari publikasi resmi, terakhir {{ $tanggalAkses }}. Harga emas dan penanggalan Hijriah diperbarui otomatis setiap hari pukul 07.30 WIB.</p>
-        </div>
-        <aside class="hero-panel" aria-label="Data hari ini">
-            <p class="hero-panel-judul">Catatan hari ini</p>
-            <div class="hero-stats">
-                <div class="hero-stat"><b>{{ \App\Data\Harian::hargaEmasTeks() ?? '—' }}</b><span>Emas Antam 1 gram · {{ \App\Data\Harian::tanggalHargaTeks() }}</span></div>
-                <div class="hero-stat"><b>{{ \App\Data\Harian::tanggalHijriahTeks() ?? '—' }}</b><span>{{ \App\Data\Harian::tanggalMasehi() }}</span></div>
-                <div class="hero-stat"><b>{{ $totalLembaga }} lembaga</b><span>Regulator, perbankan, ZISWAF, halal, pasar modal, fintech</span></div>
-                <div class="hero-stat"><b>{{ count(\App\Data\JejakLokal::all()) }} titik lokal</b><span>Jejak ekonomi syariah Ponorogo–Madiun</span></div>
-            </div>
-        </aside>
+    <img class="hero-logo" src="{{ asset('logo.svg') }}" alt="Logo Ekosistem Ekonomi Syariah" width="84" height="84">
+    <p class="hero-eyebrow">Ekosistem Ekonomi Syariah Indonesia</p>
+    <h1 id="judul-beranda">Menggerakkan Ekonomi Syariah Indonesia dalam Satu Ekosistem</h1>
+    <p>Regulator dan fatwa, perbankan syariah, zakat dan wakaf, jaminan produk halal, pasar modal syariah, serta edukasi — terhubung dalam satu portal dengan profil lembaga dan akses langsung ke kanal resminya.</p>
+    <div class="hero-actions">
+        <a class="btn btn-gold" href="{{ route('lembaga.index') }}">Jelajahi {{ $totalLembaga }} Lembaga</a>
+        <a class="btn btn-outline" href="{{ route('zakat.index') }}">Hitung Zakat</a>
     </div>
+    <div class="hero-stats" aria-label="Data hari ini">
+        <div class="hero-stat"><b>{{ $totalLembaga }} lembaga</b><span>Regulator, perbankan, ZISWAF, halal, pasar modal, fintech</span></div>
+        <div class="hero-stat"><b>{{ \App\Data\Harian::hargaEmasTeks() ?? '—' }}</b><span>Emas Antam 1 gram · {{ \App\Data\Harian::tanggalHargaTeks() }}</span></div>
+        <div class="hero-stat"><b>{{ \App\Data\Harian::tanggalHijriahTeks() ?? '—' }}</b><span>{{ \App\Data\Harian::tanggalMasehi() }}</span></div>
+        <div class="hero-stat"><b>{{ count(\App\Data\JejakLokal::all()) }} titik lokal</b><span>Jejak ekonomi syariah Ponorogo–Madiun</span></div>
+    </div>
+    <p class="hero-note">Profil lembaga ditinjau dari publikasi resmi, terakhir {{ $tanggalAkses }}. Harga emas dan penanggalan Hijriah diperbarui otomatis setiap hari pukul 07.30 WIB.</p>
 </section>
 
 <section class="section" aria-labelledby="judul-lembaga-ekosistem">

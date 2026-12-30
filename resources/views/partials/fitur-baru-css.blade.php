@@ -10,7 +10,7 @@
 .fb-pertanyaan{font-weight:600;color:var(--tinta-2);margin:0;overflow-wrap:break-word}
 .fb-opsi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .form label.fb-opsi{display:flex;align-items:flex-start;gap:10px;height:100%;
-  padding:14px 16px;border:1px solid #d8d2bd;border-radius:var(--radius-sm);
+  padding:14px 16px;border:1px solid #c9d8c6;border-radius:var(--radius-sm);
   background:#ffffff;font-weight:600;cursor:pointer;
   transition:border-color .15s ease,background .15s ease,box-shadow .15s ease}
 .form label.fb-opsi:hover{border-color:var(--emas-500)}
@@ -53,19 +53,19 @@
 .fb-chip-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .fb-chip{display:inline-flex;align-items:center;min-height:48px;max-width:100%;
   overflow-wrap:anywhere;text-align:left;line-height:1.35;
-  padding:10px 16px;border:1px solid #d8d2bd;border-radius:8px;
+  padding:10px 16px;border:1.5px solid #c9d8c6;border-radius:999px;
   background:#fff;color:var(--zamrud-900);font-weight:700;font-size:.95rem;
   transition:border-color .15s ease,background .15s ease,transform .15s ease}
 .fb-chip:hover{border-color:var(--emas-500);background:var(--emas-50);
   text-decoration:none;transform:translateY(-1px)}
 
 /* Skor & Simulasi: kotak teks siap salin (WhatsApp) */
-.fb-copy-box{margin-top:18px;padding:16px;border:1.5px dashed #d8d2bd;
+.fb-copy-box{margin-top:18px;padding:16px;border:1.5px dashed #c9d8c6;
   border-radius:var(--radius-sm);background:var(--zamrud-50)}
 .fb-copy-box h3{margin:0 0 8px;font-size:1rem}
 .fb-copy-text{width:100%;max-width:100%;min-height:120px;padding:12px 14px;font:inherit;
   font-size:.95rem;line-height:1.55;color:var(--tinta-2);background:#fff;
-  border:1.5px solid #d8d2bd;border-radius:var(--radius-sm);resize:vertical}
+  border:1.5px solid #c9d8c6;border-radius:var(--radius-sm);resize:vertical}
 .fb-copy-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
 .fb-copy-status{font-weight:700;color:var(--zamrud-700);font-size:.92rem}
 .fb-copy-text:focus{outline:none;border-color:var(--emas-500);
@@ -84,7 +84,7 @@
 
 /* Simulasi: tabel angsuran per bulan yang dapat digulir di HP */
 .fb-scroll-table{overflow:auto;-webkit-overflow-scrolling:touch;
-  max-height:420px;margin:14px 0;border:1.5px solid #e3ddca;
+  max-height:420px;margin:14px 0;border:1.5px solid #d9e4d7;
   border-radius:var(--radius-sm)}
 .fb-scroll-table .table{min-width:480px;margin:0}
 .fb-scroll-table thead th{position:sticky;top:0;background:#fff;z-index:1}
@@ -118,7 +118,7 @@
 .fb-stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
   gap:12px;margin-top:1rem}
 .fb-stat{background:#ffffff;border:1px solid var(--garis);border-top:3px solid var(--zamrud-800);
-  border-radius:10px;padding:16px 18px}
+  border-radius:16px;padding:16px 18px;box-shadow:var(--bayang)}
 .fb-stat b{display:block;font-size:1.3rem;line-height:1.25;
   color:var(--zamrud-900);overflow-wrap:anywhere}
 .fb-stat span{color:var(--tinta-2);font-size:.9rem}
@@ -140,7 +140,7 @@
 /* Tanya Syariah: riwayat pertanyaan sesi */
 .fb-riwayat{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
 .fb-riwayat a{display:flex;align-items:center;min-height:48px;overflow-wrap:anywhere;
-  padding:10px 16px;border:1.5px solid #d8d2bd;border-radius:var(--radius-sm);
+  padding:10px 16px;border:1.5px solid #c9d8c6;border-radius:var(--radius-sm);
   background:#fff;color:var(--zamrud-900);font-weight:600;
   transition:border-color .15s ease,background .15s ease}
 .fb-riwayat a:hover{border-color:var(--emas-500);background:var(--emas-50);
