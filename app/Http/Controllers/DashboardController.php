@@ -52,6 +52,26 @@ class DashboardController extends Controller
             }
         }
 
+        // Ringkasan akun simple (dulu halaman terpisah, kini di Dashboard).
+        $user = $request->user();
+        $ringkasan = [
+            'kelengkapan' => method_exists($user, 'profileCompleteness') ? $user->profileCompleteness() : null,
+            'anggota_sejak' => $user->created_at?->translatedFormat('j F Y'),
+            'zakat_jumlah' => 0,
+            'zakat_total' => 0.0,
+            'password_sisa' => 3,
+        ];
+        if ($dbReady) {
+            try {
+                $ringkasan['zakat_jumlah'] = $user->zakatCalculations()->count();
+                $ringkasan['zakat_total'] = (float) $user->zakatCalculations()->sum('zakat');
+                $terpakai = $user->passwordChanges()->where('created_at', '>', now()->subDays(30))->count();
+                $ringkasan['password_sisa'] = max(0, 3 - $terpakai);
+            } catch (\Throwable $e) {
+                // Ringkasan tetap tampil dengan data yang tersedia.
+            }
+        }
+
         $pengajuanKerjaSama = null;
         if ($dbReady && (int) ($request->user()->member_no ?? 0) === 1) {
             try {
@@ -65,6 +85,7 @@ class DashboardController extends Controller
 
         return view('dashboard.index', [
             'pengajuanKerjaSama' => $pengajuanKerjaSama,
+            'ringkasan' => $ringkasan,
             'user' => $request->user(),
             'riwayat' => $riwayat,
             'dbReady' => $dbReady,

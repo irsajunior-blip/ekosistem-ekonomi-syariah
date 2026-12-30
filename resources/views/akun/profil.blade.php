@@ -1,17 +1,12 @@
 @extends('layouts.app')
 @section('title', 'Profil — Ekosistem Ekonomi Syariah')
 @section('content')
-@include('partials.breadcrumb', [
-    'jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Akun', 'url' => route('dashboard')], ['label' => 'Profil', 'url' => null]],
-    'kembali' => ['label' => 'Kembali ke Dashboard', 'url' => route('dashboard')],
-])
 <div class="akun-shell">
 @include('partials.akun-side')
 <div class="akun-utama">
   <header class="akun-judul">
-    <p class="akun-eyebrow">Akun Saya</p>
     <h1 class="page-title">Profil</h1>
-    <p class="lead">Nama, bio, kota, dan foto yang tampil di dashboard Anda.</p>
+    <p class="lead">Ubah nama, foto, kota, dan bio singkat Anda di sini.</p>
   </header>
   <section class="panel akun-panel">
     @if($errors->any())

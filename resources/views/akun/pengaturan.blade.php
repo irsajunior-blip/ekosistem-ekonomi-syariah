@@ -1,22 +1,13 @@
 @extends('layouts.app')
 @section('title', 'Pengaturan Akun — Ekosistem Ekonomi Syariah')
 @section('content')
-@include('partials.breadcrumb', [
-    'jejak' => [
-        ['label' => 'Beranda', 'url' => route('home')],
-        ['label' => 'Akun', 'url' => route('dashboard')],
-        ['label' => 'Pengaturan', 'url' => null],
-    ],
-    'kembali' => ['label' => 'Kembali ke Dashboard', 'url' => route('dashboard')],
-])
 
 <div class="akun-shell">
 @include('partials.akun-side')
 <div class="akun-utama">
   <header class="akun-judul">
-    <p class="akun-eyebrow">Akun Saya</p>
     <h1 class="page-title">Pengaturan</h1>
-    <p class="lead">Keamanan kata sandi, alamat email, dan pengelolaan akun Anda.</p>
+    <p class="lead">Ubah kata sandi dan email, atau hapus akun Anda di sini.</p>
   </header>
 
 @if($errors->any())
@@ -31,13 +22,6 @@
     @if(!empty($passwordInfo['terakhir_teks'])) Terakhir diubah {{ $passwordInfo['terakhir_teks'] }}.@endif
     @if(!empty($passwordInfo['boleh_lagi_teks'])) Anda dapat mengubahnya lagi mulai {{ $passwordInfo['boleh_lagi_teks'] }}.@endif
   </p>
-  @if($passwordInfo['riwayat']->isNotEmpty())
-    <ul class="akun-rincian" style="margin-bottom:18px">
-      @foreach($passwordInfo['riwayat'] as $r)
-        <li><span>Kata sandi diubah</span><strong>{{ $r->created_at?->translatedFormat('j F Y, H:i') }} WIB</strong></li>
-      @endforeach
-    </ul>
-  @endif
   <form method="post" action="{{ route('akun.password.update') }}" class="form">
     @csrf
     <label>Kata Sandi Saat Ini
@@ -58,7 +42,7 @@
 </section>
 
 <section class="panel akun-panel">
-  <h2 style="margin-bottom:4px">Alamat Email</h2>
+  <h2 style="margin-bottom:4px">Email</h2>
   <p class="muted">
     Email saat ini: <strong>{{ $user->email }}</strong>
     ({{ $user->hasVerifiedEmail() ? 'terverifikasi' : 'belum terverifikasi' }}).
@@ -72,7 +56,7 @@
     <label>Kata Sandi Akun
       <input type="password" name="password" required autocomplete="current-password" placeholder="Kata sandi Anda">
     </label>
-    <button class="btn btn-primary" type="submit">Ganti Email dan Kirim Verifikasi</button>
+    <button class="btn btn-primary" type="submit">Ganti Email</button>
   </form>
 </section>
 

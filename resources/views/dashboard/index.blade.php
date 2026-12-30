@@ -8,21 +8,12 @@
     $riwayat = $riwayat ?? collect();
     $adaRiwayat = is_object($riwayat) && method_exists($riwayat, 'isNotEmpty') ? $riwayat->isNotEmpty() : ! empty($riwayat);
     $fitur = [
-        ['route' => 'zakat.index', 'ikon' => 'kalkulator', 'judul' => 'Kalkulator Zakat', 'teks' => 'Hitung zakat mal, penghasilan, dan perdagangan berdasarkan nisab terkini.'],
-        ['route' => 'skor.index', 'ikon' => 'akun', 'judul' => 'Skor Kesiapan', 'teks' => 'Ukur kesiapan keuangan syariah Anda dan terima peta jalan perbaikannya.'],
-        ['route' => 'radar.index', 'ikon' => 'bintang', 'judul' => 'Radar Harian', 'teks' => 'Pantau pergerakan dan kabar terbaru ekosistem ekonomi syariah.'],
-        ['route' => 'jejak.index', 'ikon' => 'beranda', 'judul' => 'Jejak Ponorogo–Madiun', 'teks' => 'Jelajahi jejak dan potensi ekonomi syariah di wilayah Anda.'],
-        ['route' => 'simulasi.index', 'ikon' => 'keuangan', 'judul' => 'Simulasi Akad', 'teks' => 'Bandingkan murabahah, mudharabah, musyarakah, dan ijarah secara interaktif.'],
-        ['route' => 'tanya.index', 'ikon' => 'edukasi', 'judul' => 'Tanya Syariah', 'teks' => 'Temukan jawaban atas pertanyaan seputar keuangan dan muamalah syariah.'],
-        ['route' => 'faraid.index', 'ikon' => 'kalkulator', 'judul' => 'Kalkulator Faraid', 'teks' => 'Hitung pembagian waris menurut ketentuan faraid dengan runtut.'],
-        ['route' => 'kalender.index', 'ikon' => 'bintang', 'judul' => 'Kalender Syariah', 'teks' => 'Penanggalan Hijriah, hari penting Islam, dan pengingat haul zakat.'],
-        ['route' => 'halal.panduan', 'ikon' => 'pasar', 'judul' => 'Panduan Sertifikasi Halal', 'teks' => 'Langkah dan syarat pengajuan sertifikasi halal bagi produk Anda.'],
-        ['route' => 'umkm-halal.index', 'ikon' => 'pasar', 'judul' => 'UMKM Halal Lokal', 'teks' => 'Direktori UMKM halal Ponorogo–Madiun dan peluang kemitraannya.'],
-        ['route' => 'lembaga.index', 'ikon' => 'lembaga', 'judul' => 'Direktori Lembaga', 'teks' => 'MUI, BSI, BAZNAS, BPJPH, KNEKS, dan seluruh lembaga ekosistem syariah.'],
-        ['route' => 'edukasi.index', 'ikon' => 'edukasi', 'judul' => 'Edukasi', 'teks' => 'Materi akad dan fatwa DSN-MUI untuk memperdalam literasi syariah.'],
-        ['route' => 'keuangan.index', 'ikon' => 'keuangan', 'judul' => 'Keuangan Syariah', 'teks' => 'Perbankan, pembiayaan, dan simulasi murabahah dalam satu halaman.'],
-        ['route' => 'ziswaf.index', 'ikon' => 'ziswaf', 'judul' => 'ZISWAF', 'teks' => 'Salurkan zakat, infak, sedekah, dan wakaf lewat BAZNAS, LAZNAS, dan BWI.'],
-        ['route' => 'pasar.index', 'ikon' => 'pasar', 'judul' => 'Pasar Halal & UMKM', 'teks' => 'Pasar modal syariah, produk halal, dan penguatan UMKM.'],
+        ['route' => 'zakat.index', 'ikon' => 'kalkulator', 'judul' => 'Kalkulator Zakat', 'teks' => 'Hitung zakat Anda berdasarkan nisab terkini.'],
+        ['route' => 'skor.index', 'ikon' => 'akun', 'judul' => 'Skor Kesiapan', 'teks' => 'Ukur kesiapan keuangan syariah Anda.'],
+        ['route' => 'radar.index', 'ikon' => 'bintang', 'judul' => 'Radar Harian', 'teks' => 'Kabar terbaru ekosistem ekonomi syariah.'],
+        ['route' => 'tanya.index', 'ikon' => 'edukasi', 'judul' => 'Tanya Syariah', 'teks' => 'Jawaban berdalil untuk pertanyaan Anda.'],
+        ['route' => 'edukasi.index', 'ikon' => 'edukasi', 'judul' => 'Edukasi', 'teks' => 'Materi ekonomi syariah yang singkat dan jelas.'],
+        ['route' => 'lembaga.index', 'ikon' => 'lembaga', 'judul' => 'Lembaga', 'teks' => 'MUI, BSI, BAZNAS, dan lembaga lainnya.'],
     ];
 @endphp
 <style>
@@ -64,16 +55,14 @@
 @include('partials.akun-side')
 <div class="akun-utama">
   <header class="akun-judul">
-    <p class="akun-eyebrow">Dashboard</p>
     <h1 class="page-title">Assalamu'alaikum, {{ $user->name ?? 'Pengguna' }}</h1>
-    <p class="lead">Skor kesiapan, pengingat haul, dan riwayat zakat Anda dalam satu pandangan.</p>
+    <p class="lead">Ini ringkasan akun Anda. Semua yang penting ada di halaman ini.</p>
   </header>
   @isset($pengajuanKerjaSama)
-  <section class="panel akun-panel akun-admin" aria-label="Pengajuan kerja sama masuk">
-    <span class="badge">Pengelola</span>
-    <h2>Pengajuan Kerja Sama Masuk</h2>
+  <section class="panel akun-panel akun-admin" aria-label="Pengajuan sponsor masuk">
+    <h2>Pengajuan sponsor masuk</h2>
     @if($pengajuanKerjaSama->isEmpty())
-      <p class="muted" style="margin:0">Belum ada pengajuan sponsor atau kerja sama. Slot sponsor di beranda dan radar mengarah ke halaman <a href="{{ route('kerja-sama.index') }}">Kerja Sama</a>.</p>
+      <p class="muted" style="margin:0">Belum ada yang mengajukan jadi sponsor. Kalau ada yang mengisi formulir di halaman <a href="{{ route('kerja-sama.index') }}">Kerja Sama</a>, namanya akan muncul di sini.</p>
     @else
       <ul class="akun-rincian">
         @foreach($pengajuanKerjaSama as $k)
@@ -84,7 +73,22 @@
   </section>
   @endisset
 
-<section class="dash-grid-2" aria-label="Ringkasan pribadi">
+
+<section class="panel akun-panel" aria-label="Ringkasan akun saya">
+  <h2>Ringkasan akun saya</h2>
+  <ul class="akun-rincian">
+    @if(!empty($ringkasan['kelengkapan']))
+    <li><span>Profil terisi</span><strong>{{ $ringkasan['kelengkapan']['persen'] }}%@if(!empty($ringkasan['kelengkapan']['kurang'])) · kurang {{ implode(', ', $ringkasan['kelengkapan']['kurang']) }}@endif</strong></li>
+    @endif
+    @if(!empty($ringkasan['anggota_sejak']))
+    <li><span>Anggota sejak</span><strong>{{ $ringkasan['anggota_sejak'] }}</strong></li>
+    @endif
+    <li><span>Hitungan zakat tersimpan</span><strong>{{ $ringkasan['zakat_jumlah'] ?? 0 }} kali · total Rp {{ number_format($ringkasan['zakat_total'] ?? 0, 0, ',', '.') }}</strong></li>
+    <li><span>Kesempatan ubah kata sandi</span><strong>{{ $ringkasan['password_sisa'] ?? 3 }} kali lagi bulan ini</strong></li>
+  </ul>
+</section>
+
+<section class="dash-grid-2" aria-label="Skor dan pengingat haul">
   <article class="panel dash-kartu">
     <span class="badge">Skor Kesiapan</span>
     <h2>Kesiapan Keuangan Syariah</h2>
@@ -186,7 +190,7 @@
   @endif
 </section>
 
-<h2 class="section-title">Akses Cepat Semua Fitur</h2>
+<h2 class="section-title">Menu utama</h2>
 <section class="quick-grid dash-quick">
   @foreach($fitur as $f)
     @if(\Illuminate\Support\Facades\Route::has($f['route']))

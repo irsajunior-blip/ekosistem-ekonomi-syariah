@@ -60,13 +60,13 @@ Route::middleware('auth')->group(function () {
 Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard');
 Route::post('/dashboard/hapus-akun', [AuthController::class, 'destroy'])->middleware('auth')->name('account.destroy');
 
-// Akun modern simple: profil, insight, pengaturan. Dapat dibuka akun
-// terdaftar; dashboard dan data personal tetap khusus terverifikasi.
+// Akun simple: Dashboard, Profil, Pengaturan, Keluar. Ringkasan akun
+// ada di Dashboard. Alamat lama /akun/insight dialihkan ke Dashboard.
 Route::middleware('auth')->group(function () {
     Route::get('/akun/profil', [AccountController::class, 'profile'])->name('akun.profil');
     Route::post('/akun/profil', [AccountController::class, 'updateProfile'])->name('akun.profil.update');
     Route::post('/akun/profil/foto-hapus', [AccountController::class, 'removePhoto'])->name('akun.foto.hapus');
-    Route::get('/akun/insight', [AccountController::class, 'insight'])->name('akun.insight');
+    Route::redirect('/akun/insight', '/dashboard')->name('akun.insight');
     Route::get('/akun/pengaturan', [AccountController::class, 'settings'])->name('akun.pengaturan');
     Route::post('/akun/pengaturan/password', [AccountController::class, 'updatePassword'])->name('akun.password.update');
     Route::post('/akun/pengaturan/email', [AccountController::class, 'updateEmail'])->name('akun.email.update');

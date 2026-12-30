@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\Password;
 
 /**
- * Akun modern tapi simple: profil, insight, dan pengaturan.
+ * Akun simple: Profil dan Pengaturan. Ringkasan akun ada di Dashboard.
  *
  * Halaman akun dapat dibuka akun terdaftar agar pemiliknya dapat
  * melengkapi profil dan mengelola keamanan akunnya; dashboard dan
@@ -90,59 +90,6 @@ class AccountController extends Controller
         $user->save();
         return redirect()->route('akun.profil')
             ->with('status', 'Foto profil sudah dihapus.');
-    }
-
-    public function insight(Request $request)
-    {
-        $user = $this->user($request);
-        $skorTerakhir = null;
-        $skorRiwayat = collect();
-        $zakatJumlah = 0;
-        $zakatTotal = 0.0;
-        $zakatTerakhir = null;
-        $haul = null;
-        try {
-            $skorRiwayat = $user->readinessScores()->latest()->take(5)->get();
-            $skorTerakhir = $skorRiwayat->first();
-            $zakatJumlah = $user->zakatCalculations()->count();
-            $zakatTotal = (float) $user->zakatCalculations()->sum('zakat');
-            $zakatTerakhir = $user->zakatCalculations()->latest()->first();
-            $haulDb = $user->haulReminder()->first();
-            if ($haulDb) {
-                $jatuhTempo = new DateTimeImmutable($haulDb->jatuh_tempo->format('Y-m-d'));
-                $haul = [
-                    'jatuh_tempo_teks' => $haulDb->jatuh_tempo->translatedFormat('j F Y'),
-                    'jatuh_tempo_hijriah' => $haulDb->jatuh_tempo_hijriah,
-                    'sisa_hari' => (int) (new DateTimeImmutable('today'))->diff($jatuhTempo)->format('%r%a'),
-                    'zakat' => (float) $haulDb->zakat,
-                    'wajib' => (bool) $haulDb->wajib,
-                ];
-            }
-        } catch (\Throwable $e) {
-            // Insight tetap tampil dengan data yang tersedia.
-        }
-
-        $selisih = null;
-        if ($skorRiwayat->count() > 1) {
-            $selisih = (int) $skorRiwayat->first()->skor - (int) $skorRiwayat->get(1)->skor;
-        }
-        $hariAnggota = $user->created_at
-            ? max(1, (int) $user->created_at->copy()->startOfDay()->diffInDays(now()->startOfDay()) + 1)
-            : null;
-
-        return view('akun.insight', [
-            'user' => $user,
-            'kelengkapan' => $user->profileCompleteness(),
-            'skorTerakhir' => $skorTerakhir,
-            'skorRiwayat' => $skorRiwayat->reverse()->values(),
-            'selisih' => $selisih,
-            'zakatJumlah' => $zakatJumlah,
-            'zakatTotal' => $zakatTotal,
-            'zakatTerakhir' => $zakatTerakhir,
-            'haul' => $haul,
-            'hariAnggota' => $hariAnggota,
-            'passwordInfo' => $this->passwordInfo($user),
-        ]);
     }
 
     public function settings(Request $request)
