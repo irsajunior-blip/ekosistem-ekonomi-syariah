@@ -26,6 +26,13 @@ class DatabaseSetup
             return false;
         }
         try {
+            // Jalur cepat: satu query memastikan seluruh tabel/kolom
+            // sudah ada dan semua akun sudah bernomor, tanpa belasan
+            // query skema ke Neon pada setiap permintaan akun.
+            if (self::sudahLengkap()) {
+                self::$sudah = true;
+                return true;
+            }
             if (!Schema::hasTable('users')) {
                 Schema::create('users', function (Blueprint $table) {
                     $table->id();
@@ -142,6 +149,26 @@ class DatabaseSetup
             self::cleanup();
             self::$sudah = true;
             return true;
+        } catch (\Throwable $e) {
+            error_log('DatabaseSetup gagal: ' . get_class($e) . ': ' . $e->getMessage());
+            return false;
+        }
+    }
+
+    /** Seluruh tabel/kolom akun ada dan tidak ada akun tanpa nomor. */
+    private static function sudahLengkap(): bool
+    {
+        try {
+            $row = DB::selectOne(
+                "SELECT "
+                . "(SELECT count(*) FROM information_schema.tables WHERE table_schema = 'public' "
+                . "AND table_name IN ('users','password_reset_tokens','sessions','zakat_calculations',"
+                . "'readiness_scores','haul_reminders','auth_attempts','email_verification_sends','password_changes')) AS tabel, "
+                . "(SELECT count(*) FROM information_schema.columns WHERE table_schema = 'public' "
+                . "AND table_name = 'users' AND column_name IN ('member_no','bio','city','avatar_data')) AS kolom, "
+                . "(SELECT count(*) FROM users WHERE member_no IS NULL) AS tanpa_nomor"
+            );
+            return $row && (int) $row->tabel >= 9 && (int) $row->kolom >= 4 && (int) $row->tanpa_nomor === 0;
         } catch (\Throwable $e) {
             return false;
         }

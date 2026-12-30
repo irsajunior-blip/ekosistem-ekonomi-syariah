@@ -39,6 +39,7 @@ class MemberId
                 $user->member_no = $next;
             });
         } catch (\Throwable $e) {
+            error_log('MemberId assign gagal: ' . get_class($e) . ': ' . $e->getMessage());
             // Kegagalan penomoran tidak boleh menggagalkan pendaftaran;
             // backfill berikutnya akan mengisinya.
         }
@@ -71,6 +72,7 @@ class MemberId
                 }
             });
         } catch (\Throwable $e) {
+            error_log('MemberId backfill gagal: ' . get_class($e) . ': ' . $e->getMessage());
             // Sama seperti assign(): jangan gagalkan layanan akun.
         }
     }
