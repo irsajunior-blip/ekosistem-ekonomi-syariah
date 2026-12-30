@@ -104,8 +104,9 @@ main{padding:34px 20px 72px}
 .form{display:grid;gap:18px;max-width:760px}
 .form label{display:grid;gap:7px;font-weight:700;color:var(--ink)}
 .form small{font-weight:400;color:var(--muted);line-height:1.55}
-.form input,.form select{padding:14px 16px;border:1.5px solid var(--border);border-radius:var(--radius-sm);
-  font-size:1.02rem;width:100%;background:#fff;color:var(--ink);min-height:54px}
+.form input,.form select,.form textarea{padding:0 16px;border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  font-size:1rem;line-height:1.4;width:100%;background:#fff;color:var(--ink);height:52px;font-family:inherit}
+.form textarea{height:auto;min-height:110px;padding:13px 16px;resize:vertical}
 .form input:focus,.form select:focus{outline:3px solid rgba(201,162,39,.45);border-color:var(--gold)}
 .form fieldset{border:1.5px solid var(--border);border-radius:var(--radius-sm);display:grid;gap:16px;
   padding:20px;margin:0;background:var(--emerald-mist)}
@@ -132,10 +133,12 @@ main{padding:34px 20px 72px}
   background:linear-gradient(135deg,var(--emerald-900),var(--emerald));color:var(--gold-bright);
   border:2px solid var(--gold);border-radius:16px;font-weight:800;font-size:.84rem;text-align:center;line-height:1.15}
 .monogram-lg{min-width:92px;height:92px;font-size:1.05rem;border-radius:20px}
-.filter-bar{display:flex;gap:16px;flex-wrap:wrap;align-items:end}
-.filter-bar label{display:grid;gap:7px;font-weight:700;flex:1 1 230px}
-.filter-bar input,.filter-bar select{padding:14px 16px;border:1.5px solid var(--border);
-  border-radius:var(--radius-sm);font-size:1.02rem;width:100%;min-height:54px;background:#fff}
+.filter-bar{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin:20px 0 16px;padding:20px 22px}
+.filter-bar label{display:grid;gap:6px;font-weight:700;flex:1 1 230px;min-width:0}
+.filter-bar input,.filter-bar select{padding:0 16px;border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);font-size:1rem;line-height:1.4;width:100%;height:52px;background:#fff;
+  color:var(--ink);font-family:inherit}
+.filter-bar .btn{min-height:52px}
 .filter-bar input:focus,.filter-bar select:focus{outline:3px solid rgba(201,162,39,.45);border-color:var(--gold)}
 .lembaga-detail .page-title{margin:8px 0}
 .auth-wrap{max-width:480px;margin:10px auto 0}
@@ -176,9 +179,13 @@ main{padding:34px 20px 72px}
   .brand img{width:40px;height:40px}
   .brand-text small{display:none}
   .btn-register{display:none}
-  .grid{grid-template-columns:1fr}
-  .lembaga-head{flex-direction:column}
-  .filter-bar{flex-direction:column;align-items:stretch}
+  .grid{grid-template-columns:1fr;gap:14px}
+  .card{padding:20px;gap:8px}
+  .panel{padding:20px 18px;margin:20px 0}
+  .filter-bar{flex-direction:column;align-items:stretch;gap:12px;padding:18px}
+  /* flex-basis 230px hanya untuk baris horizontal; di kolom ia jadi tinggi label */
+  .filter-bar label{flex:0 0 auto;width:100%}
+  .filter-bar .btn{width:100%}
   .hero-actions .btn{flex:1 1 100%}
   .table th{width:auto}
   .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.97);
