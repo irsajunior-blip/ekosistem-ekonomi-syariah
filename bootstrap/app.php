@@ -2,6 +2,7 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use App\Http\Middleware\SetBahasa;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -14,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->trustProxies(at: '*');
         $middleware->redirectGuestsTo('/masuk');
         $middleware->redirectUsersTo('/dashboard');
+        $middleware->web(append: [SetBahasa::class]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

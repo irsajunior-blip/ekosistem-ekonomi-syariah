@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Daftar — Ekosistem Ekonomi Syariah')
+@section('title', '{{ \App\Support\Bahasa::t('reg.title') }}')
 @section('content')
 <style>
 .auth-shell{display:grid;grid-template-columns:1fr;gap:22px;max-width:980px;margin:8px auto 0;align-items:stretch}
@@ -35,14 +35,14 @@
 <div class="auth-shell">
   <section class="auth-card" aria-labelledby="auth-judul">
     <div class="auth-top">
-      <img class="auth-logo" src="{{ asset('logo.svg') }}" alt="Logo Ekosistem Ekonomi Syariah" width="64" height="64">
-      <a class="auth-back" href="{{ route('home') }}"><span>Beranda</span></a>
+      <img class="auth-logo" src="{{ asset('logo.svg') }}" alt="{{ \App\Support\Bahasa::t('logo.alt') }}" width="64" height="64">
+      <a class="auth-back" href="{{ route('home') }}"><span>{{ \App\Support\Bahasa::t('nav.home') }}</span></a>
     </div>
-    <h1 id="auth-judul">Buat Akun</h1>
-    <p class="auth-sub">Daftarkan diri Anda untuk dashboard pribadi yang merangkum hitungan zakat, skor kesiapan, dan pengingat haul dalam satu tempat. Dashboard aktif setelah alamat email Anda terverifikasi.</p>
+    <h1 id="auth-judul">{{ \App\Support\Bahasa::t('reg.h1') }}</h1>
+    <p class="auth-sub">{{ \App\Support\Bahasa::t('reg.sub') }}</p>
     @unless($mailReady ?? false)
         <div class="alert" role="status" style="background:#fdf6e0;border:1px solid #e3cf8a;border-radius:14px;padding:14px 16px;margin:0 0 16px;line-height:1.6">
-            Verifikasi email sedang disiapkan, sehingga tautan verifikasi belum dapat dikirim saat ini. Anda tetap dapat mendaftar dengan email aktif; akun tersimpan sebagai belum terverifikasi dan dashboard pribadi aktif setelah verifikasi selesai.
+            {{ \App\Support\Bahasa::t('reg.mail_wait') }}
         </div>
     @endunless
 
@@ -52,58 +52,58 @@
 
     <form method="post" action="{{ route('register') }}" class="form">
         @csrf
-        <label>Nama Lengkap
-            <input type="text" name="name" value="{{ old('name') }}" required autocomplete="name" placeholder="Nama Anda">
+        <label>{{ \App\Support\Bahasa::t('reg.name') }}
+            <input type="text" name="name" value="{{ old('name') }}" required autocomplete="name" placeholder="{{ \App\Support\Bahasa::t('reg.name_ph') }}">
         </label>
-        <label>Email
+        <label>{{ \App\Support\Bahasa::t('auth.email') }}
             <input type="email" name="email" value="{{ old('email') }}" required autocomplete="email" placeholder="nama@email.com">
-            <small>Gunakan email aktif yang benar-benar Anda miliki. Tautan verifikasi dikirim ke alamat ini; email sekali pakai tidak diterima.</small>
+            <small>{{ \App\Support\Bahasa::t('reg.email_help') }}</small>
         </label>
-        <label>Kata Sandi
-            <input type="password" name="password" required autocomplete="new-password" placeholder="Minimal 10 karakter">
-            <small>Minimal 10 karakter, memadukan huruf besar, huruf kecil, dan angka.</small>
+        <label>{{ \App\Support\Bahasa::t('auth.password') }}
+            <input type="password" name="password" required autocomplete="new-password" placeholder="{{ \App\Support\Bahasa::t('reg.pass_ph') }}">
+            <small>{{ \App\Support\Bahasa::t('reg.pass_help') }}</small>
         </label>
-        <label>Ulangi Kata Sandi
-            <input type="password" name="password_confirmation" required autocomplete="new-password" placeholder="Ulangi kata sandi">
+        <label>{{ \App\Support\Bahasa::t('reg.pass2') }}
+            <input type="password" name="password_confirmation" required autocomplete="new-password" placeholder="{{ \App\Support\Bahasa::t('reg.pass2_ph') }}">
         </label>
-        <label>Hitungan Pengaman: berapa {{ $captchaQuestion ?? '' }}?
-            <input type="number" name="captcha" required inputmode="numeric" autocomplete="off" placeholder="Jawaban Anda">
-            <small>Hitungan sederhana ini memastikan pendaftaran dilakukan manusia, bukan program otomatis.</small>
+        <label>{{ \App\Support\Bahasa::t('reg.captcha', ['q' => $captchaQuestion ?? '']) }}
+            <input type="number" name="captcha" required inputmode="numeric" autocomplete="off" placeholder="{{ \App\Support\Bahasa::t('reg.answer_ph') }}">
+            <small>{{ \App\Support\Bahasa::t('reg.captcha_help') }}</small>
         </label>
         <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">
-            <label>Jangan diisi<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            <label>{{ \App\Support\Bahasa::t('reg.dont_fill') }}<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
         </div>
-        <button class="btn btn-gold btn-block auth-submit" type="submit">Daftar dan Verifikasi Email</button>
+        <button class="btn btn-gold btn-block auth-submit" type="submit">{{ \App\Support\Bahasa::t('reg.submit') }}</button>
     </form>
 
-    <p class="auth-switch">Sudah punya akun? <a href="{{ route('login') }}"><strong>Masuk</strong></a></p>
-    <p class="auth-note">Tanpa akun pun seluruh layanan informasi dan kalkulator portal tetap terbuka untuk Anda.</p>
+    <p class="auth-switch">{{ \App\Support\Bahasa::t('reg.have') }} <a href="{{ route('login') }}"><strong>{{ \App\Support\Bahasa::t('auth.login') }}</strong></a></p>
+    <p class="auth-note">{{ \App\Support\Bahasa::t('reg.note') }}</p>
   </section>
 
-  <aside class="auth-benefits" aria-label="Manfaat memiliki akun">
-    <p class="hero-eyebrow">Akun Ekosistem Syariah</p>
-    <h2>Satu akun untuk seluruh perjalanan ekonomi syariah Anda</h2>
-    <p>Akun Anda menghubungkan hitungan, skor, dan pengingat di seluruh layanan portal.</p>
+  <aside class="auth-benefits" aria-label="{{ \App\Support\Bahasa::t('auth.benefits_aria') }}">
+    <p class="hero-eyebrow">{{ \App\Support\Bahasa::t('auth.eyebrow') }}</p>
+    <h2>{{ \App\Support\Bahasa::t('reg.benefit_h') }}</h2>
+    <p>{{ \App\Support\Bahasa::t('reg.benefit_p') }}</p>
     <ul class="auth-benefit-list">
       <li>
         <span class="auth-benefit-ikon">@include('partials.ikon', ['nama' => 'kalkulator'])</span>
-        <span><strong>Riwayat kalkulator zakat tersimpan</strong>
-        <span>Setiap hitungan zakat mal, penghasilan, dan perdagangan tercatat rapi dan dapat ditinjau kembali kapan pun.</span></span>
+        <span><strong>{{ \App\Support\Bahasa::t('ben1t') }}</strong>
+        <span>{{ \App\Support\Bahasa::t('ben1') }}</span></span>
       </li>
       <li>
         <span class="auth-benefit-ikon">@include('partials.ikon', ['nama' => 'akun'])</span>
-        <span><strong>Skor kesiapan dan peta jalan terpantau</strong>
-        <span>Pantau perkembangan skor kesiapan keuangan syariah dan langkah perbaikan berikutnya dari dashboard Anda.</span></span>
+        <span><strong>{{ \App\Support\Bahasa::t('ben2t') }}</strong>
+        <span>{{ \App\Support\Bahasa::t('ben2r') }}</span></span>
       </li>
       <li>
         <span class="auth-benefit-ikon">@include('partials.ikon', ['nama' => 'ziswaf'])</span>
-        <span><strong>Pengingat haul zakat</strong>
-        <span>Jatuh tempo haul dan perkiraan zakat yang wajib dikeluarkan selalu terlihat, sehingga kewajiban tidak terlewat.</span></span>
+        <span><strong>{{ \App\Support\Bahasa::t('ben3t') }}</strong>
+        <span>{{ \App\Support\Bahasa::t('ben3') }}</span></span>
       </li>
       <li>
         <span class="auth-benefit-ikon">@include('partials.ikon', ['nama' => 'beranda'])</span>
-        <span><strong>Akses cepat yang personal</strong>
-        <span>Seluruh fitur — faraid, simulasi akad, radar harian, panduan halal, hingga direktori lembaga — terjangkau dari satu halaman.</span></span>
+        <span><strong>{{ \App\Support\Bahasa::t('ben4t') }}</strong>
+        <span>{{ \App\Support\Bahasa::t('ben4') }}</span></span>
       </li>
     </ul>
   </aside>

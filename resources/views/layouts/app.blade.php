@@ -1,90 +1,95 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="{{ \App\Support\Bahasa::current() }}" dir="{{ \App\Support\Bahasa::dir() }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Ekosistem Ekonomi Syariah')</title>
-    <meta name="description" content="Portal informasi ekosistem ekonomi syariah Indonesia: keuangan syariah, ZISWAF, jaminan produk halal, pasar modal syariah, direktori lembaga, dan edukasi.">
+    <meta name="description" content="{{ \App\Support\Bahasa::t(''meta.desc'') }}">
     <meta name="theme-color" content="#06281d">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="apple-touch-icon" href="{{ asset('logo.svg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=25' }}">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=26' }}">
     @include('partials.fitur-baru-css')
 </head>
 <body>
-<a class="skip-link" href="#konten">Lewati ke konten</a>
+<a class="skip-link" href="#konten">{{ \App\Support\Bahasa::t('skip') }}</a>
 <div class="data-strip">
     <div class="container">
         <span class="dot" aria-hidden="true"></span>
         @if(\App\Data\Harian::tanggalMasehi())
-            <span class="strip-tanggal">{{ \App\Data\Harian::tanggalMasehi() }}@if(\App\Data\Harian::tanggalHijriahTeks()) · <b>{{ \App\Data\Harian::tanggalHijriahTeks() }}</b>@endif</span>
+            <span class="strip-tanggal">{{ \App\Support\Bahasa::tanggalMasehi() }}@if(\App\Data\Harian::tanggalHijriahTeks()) · <b>{{ \App\Support\Bahasa::tanggalHijriah() }}</b>@endif</span>
         @endif
         @if(\App\Data\Harian::hargaEmasTeks())
-            <span class="strip-emas">Emas Antam 1 gram <b>{{ \App\Data\Harian::hargaEmasTeks() }}</b>@if(\App\Data\Harian::tanggalHargaTeks()) <span class="strip-emas-tanggal">(harga per {{ \App\Data\Harian::tanggalHargaTeks() }})</span>@endif</span>
+            <span class="strip-emas">{{ \App\Support\Bahasa::t('strip.gold') }} <b>{{ \App\Data\Harian::hargaEmasTeks() }}</b>@if(\App\Data\Harian::tanggalHargaTeks()) <span class="strip-emas-tanggal">({{ \App\Support\Bahasa::t('strip.price_date', ['date' => \App\Data\Harian::tanggalHargaTeks()]) }})</span>@endif</span>
         @endif
         @if(\App\Data\Harian::diperbaruiTeks())
-            <span class="strip-update">Harga emas diperbarui otomatis setiap pagi · terakhir {{ \App\Data\Harian::diperbaruiTeks() }}</span>
+            <span class="strip-update">{{ \App\Support\Bahasa::t('strip.update', ['date' => \App\Data\Harian::diperbaruiTeks()]) }}</span>
         @endif
     </div>
 </div>
 <header class="site-header">
     <div class="container nav-wrap">
-        <a class="brand" href="{{ route('home') }}" aria-label="Ekosistem Ekonomi Syariah — Beranda">
-            <img src="{{ asset('logo.svg') }}" alt="Logo Ekosistem Ekonomi Syariah" width="44" height="44">
+        <a class="brand" href="{{ route('home') }}" aria-label="{{ \App\Support\Bahasa::t('brand.aria') }}">
+            <img src="{{ asset('logo.svg') }}" alt="{{ \App\Support\Bahasa::t('logo.alt') }}" width="44" height="44">
             <span class="brand-text">
                 <strong>Ekosistem <span>Syariah</span></strong>
-                <small>Ekonomi Syariah Indonesia</small>
+                <small>{{ \App\Support\Bahasa::t('brand.small') }}</small>
             </span>
         </a>
-        <nav class="main-nav" aria-label="Navigasi utama">
-            <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}" {!! request()->routeIs('home') ? 'aria-current="page"' : '' !!}>Beranda</a>
-            <a href="{{ route('lembaga.index') }}" class="{{ request()->routeIs('lembaga.*') ? 'active' : '' }}" {!! request()->routeIs('lembaga.*') ? 'aria-current="page"' : '' !!}>Lembaga</a>
-            <a href="{{ route('keuangan.index') }}" class="{{ request()->routeIs('keuangan.*') ? 'active' : '' }}" {!! request()->routeIs('keuangan.*') ? 'aria-current="page"' : '' !!}>Keuangan</a>
-            <a href="{{ route('ziswaf.index') }}" class="{{ request()->routeIs('ziswaf.*') ? 'active' : '' }}" {!! request()->routeIs('ziswaf.*') ? 'aria-current="page"' : '' !!}>ZISWAF</a>
-            <a href="{{ route('pasar.index') }}" class="{{ request()->routeIs('pasar.*') ? 'active' : '' }}" {!! request()->routeIs('pasar.*') ? 'aria-current="page"' : '' !!}>Pasar Halal</a>
-            <a href="{{ route('zakat.index') }}" class="{{ request()->routeIs('zakat.*') ? 'active' : '' }}" {!! request()->routeIs('zakat.*') ? 'aria-current="page"' : '' !!}>Kalkulator Zakat</a>
-            <a href="{{ route('edukasi.index') }}" class="{{ request()->routeIs('edukasi.*') ? 'active' : '' }}" {!! request()->routeIs('edukasi.*') ? 'aria-current="page"' : '' !!}>Edukasi</a>
-            <a href="{{ route('skor.index') }}" class="{{ request()->routeIs('skor.*') ? 'active' : '' }}" {!! request()->routeIs('skor.*') ? 'aria-current="page"' : '' !!}>Skor Kesiapan</a>
-            <a href="{{ route('radar.index') }}" class="{{ request()->routeIs('radar.*') ? 'active' : '' }}" {!! request()->routeIs('radar.*') ? 'aria-current="page"' : '' !!}>Radar Harian</a>
-            <a href="{{ route('jejak.index') }}" class="{{ request()->routeIs('jejak.*') ? 'active' : '' }}" {!! request()->routeIs('jejak.*') ? 'aria-current="page"' : '' !!}>Jejak Lokal</a>
-            <a href="{{ route('simulasi.index') }}" class="{{ request()->routeIs('simulasi.*') ? 'active' : '' }}" {!! request()->routeIs('simulasi.*') ? 'aria-current="page"' : '' !!}>Simulasi Akad</a>
-            <a href="{{ route('tanya.index') }}" class="{{ request()->routeIs('tanya.*') ? 'active' : '' }}" {!! request()->routeIs('tanya.*') ? 'aria-current="page"' : '' !!}>Tanya Syariah</a>
-            <a href="{{ route('faraid.index') }}" class="{{ request()->routeIs('faraid.*') ? 'active' : '' }}" {!! request()->routeIs('faraid.*') ? 'aria-current="page"' : '' !!}>Faraid</a>
-            <a href="{{ route('kalender.index') }}" class="{{ request()->routeIs('kalender.*') ? 'active' : '' }}" {!! request()->routeIs('kalender.*') ? 'aria-current="page"' : '' !!}>Kalender Syariah</a>
-            <a href="{{ route('halal.panduan') }}" class="{{ request()->routeIs('halal.*') ? 'active' : '' }}" {!! request()->routeIs('halal.*') ? 'aria-current="page"' : '' !!}>Sertifikasi Halal</a>
-            <a href="{{ route('umkm-halal.index') }}" class="{{ request()->routeIs('umkm-halal.*') ? 'active' : '' }}" {!! request()->routeIs('umkm-halal.*') ? 'aria-current="page"' : '' !!}>UMKM Halal Lokal</a>
+        <nav class="main-nav" aria-label="{{ \App\Support\Bahasa::t('nav.main') }}">
+            <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}" {!! request()->routeIs('home') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.home') }}</a>
+            <a href="{{ route('lembaga.index') }}" class="{{ request()->routeIs('lembaga.*') ? 'active' : '' }}" {!! request()->routeIs('lembaga.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.institutions') }}</a>
+            <a href="{{ route('keuangan.index') }}" class="{{ request()->routeIs('keuangan.*') ? 'active' : '' }}" {!! request()->routeIs('keuangan.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.finance') }}</a>
+            <a href="{{ route('ziswaf.index') }}" class="{{ request()->routeIs('ziswaf.*') ? 'active' : '' }}" {!! request()->routeIs('ziswaf.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.ziswaf') }}</a>
+            <a href="{{ route('pasar.index') }}" class="{{ request()->routeIs('pasar.*') ? 'active' : '' }}" {!! request()->routeIs('pasar.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.halal_market') }}</a>
+            <a href="{{ route('zakat.index') }}" class="{{ request()->routeIs('zakat.*') ? 'active' : '' }}" {!! request()->routeIs('zakat.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.zakat') }}</a>
+            <a href="{{ route('edukasi.index') }}" class="{{ request()->routeIs('edukasi.*') ? 'active' : '' }}" {!! request()->routeIs('edukasi.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.education') }}</a>
+            <a href="{{ route('skor.index') }}" class="{{ request()->routeIs('skor.*') ? 'active' : '' }}" {!! request()->routeIs('skor.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.readiness') }}</a>
+            <a href="{{ route('radar.index') }}" class="{{ request()->routeIs('radar.*') ? 'active' : '' }}" {!! request()->routeIs('radar.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.radar') }}</a>
+            <a href="{{ route('jejak.index') }}" class="{{ request()->routeIs('jejak.*') ? 'active' : '' }}" {!! request()->routeIs('jejak.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.local') }}</a>
+            <a href="{{ route('simulasi.index') }}" class="{{ request()->routeIs('simulasi.*') ? 'active' : '' }}" {!! request()->routeIs('simulasi.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.simulation') }}</a>
+            <a href="{{ route('tanya.index') }}" class="{{ request()->routeIs('tanya.*') ? 'active' : '' }}" {!! request()->routeIs('tanya.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.ask') }}</a>
+            <a href="{{ route('faraid.index') }}" class="{{ request()->routeIs('faraid.*') ? 'active' : '' }}" {!! request()->routeIs('faraid.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.faraid') }}</a>
+            <a href="{{ route('kalender.index') }}" class="{{ request()->routeIs('kalender.*') ? 'active' : '' }}" {!! request()->routeIs('kalender.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.calendar') }}</a>
+            <a href="{{ route('halal.panduan') }}" class="{{ request()->routeIs('halal.*') ? 'active' : '' }}" {!! request()->routeIs('halal.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.halal_cert') }}</a>
+            <a href="{{ route('umkm-halal.index') }}" class="{{ request()->routeIs('umkm-halal.*') ? 'active' : '' }}" {!! request()->routeIs('umkm-halal.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.local_msme') }}</a>
+        </nav>
+        <nav class="lang-switch" aria-label="{{ \App\Support\Bahasa::t('lang.label') }}">
+            @foreach(['id' => 'ID', 'en' => 'EN', 'ar' => 'عربي'] as $kode => $label)
+                <a href="{{ route('bahasa', $kode) }}" lang="{{ $kode }}" class="{{ \App\Support\Bahasa::current() === $kode ? 'active' : '' }}" {!! \App\Support\Bahasa::current() === $kode ? 'aria-current="true"' : '' !!}>{{ $label }}</a>
+            @endforeach
         </nav>
         <div class="header-actions">
             @auth
                 {{-- Header akun ringkas: avatar kecil saja, ditekan membuka menu akun. --}}
                 <div class="akun-menu-wrap">
-                    <button class="akun-menu-tombol" type="button" id="akun-menu-tombol" aria-haspopup="true" aria-expanded="false" aria-controls="akun-menu" aria-label="Menu akun {{ auth()->user()->name }}">
+                    <button class="akun-menu-tombol" type="button" id="akun-menu-tombol" aria-haspopup="true" aria-expanded="false" aria-controls="akun-menu" aria-label="{{ \App\Support\Bahasa::t('auth.account_menu') }} {{ auth()->user()->name }}">
                         @include('partials.avatar', ['pengguna' => auth()->user(), 'kelas' => 'avatar avatar-kecil'])
                     </button>
                     <div class="akun-menu" id="akun-menu" role="menu" hidden>
                         <p class="akun-menu-kepala">
                             <strong>{{ auth()->user()->name }}</strong>
-                            @if(auth()->user()->memberIdLabel())<span>{{ auth()->user()->memberIdLabel() }}</span>@endif
+                            @if(auth()->user()->member_no)<span>{{ \App\Support\Bahasa::t('auth.member_id', ['id' => (int) auth()->user()->member_no]) }}</span>@endif
                         </p>
                         @if(auth()->user()->hasVerifiedEmail())
-                            <a role="menuitem" href="{{ route('dashboard') }}">Dashboard</a>
+                            <a role="menuitem" href="{{ route('dashboard') }}">{{ \App\Support\Bahasa::t('auth.dashboard') }}</a>
                         @else
-                            <a role="menuitem" href="{{ route('verification.notice') }}">Verifikasi Email</a>
+                            <a role="menuitem" href="{{ route('verification.notice') }}">{{ \App\Support\Bahasa::t('auth.verify_email') }}</a>
                         @endif
-                        <a role="menuitem" href="{{ route('akun.profil') }}">Profil</a>
-                        <a role="menuitem" href="{{ route('akun.pengaturan') }}">Pengaturan</a>
+                        <a role="menuitem" href="{{ route('akun.profil') }}">{{ \App\Support\Bahasa::t('auth.profile') }}</a>
+                        <a role="menuitem" href="{{ route('akun.pengaturan') }}">{{ \App\Support\Bahasa::t('auth.settings') }}</a>
                         <form method="post" action="{{ route('logout') }}">
                             @csrf
-                            <button type="submit" role="menuitem">Keluar</button>
+                            <button type="submit" role="menuitem">{{ \App\Support\Bahasa::t('auth.logout') }}</button>
                         </form>
                     </div>
                 </div>
             @else
-                <a class="btn-login" href="{{ route('login') }}">Masuk</a>
-                <a class="btn-register" href="{{ route('register') }}">Daftar</a>
+                <a class="btn-login" href="{{ route('login') }}">{{ \App\Support\Bahasa::t('auth.login') }}</a>
+                <a class="btn-register" href="{{ route('register') }}">{{ \App\Support\Bahasa::t('auth.register') }}</a>
             @endauth
         </div>
     </div>
@@ -93,67 +98,70 @@
     @if(session('status'))
         <div class="alert alert-success">{{ session('status') }}</div>
     @endif
+    @if(\App\Support\Bahasa::current() !== 'id' && request()->routeIs('edukasi.*','lembaga.*','jejak.*','umkm-halal.*','halal.*','tanya.*','radar.*'))
+        <div class="alert bahasa-notice" role="note">{{ \App\Support\Bahasa::t('notice.long') }}</div>
+    @endif
     @yield('content')
 </main>
 <footer class="site-footer">
     <div class="container footer-grid">
         <div>
             <div class="footer-brand">
-                <img src="{{ asset('logo.svg') }}" alt="Logo Ekosistem Ekonomi Syariah" width="48" height="48">
+                <img src="{{ asset('logo.svg') }}" alt="{{ \App\Support\Bahasa::t('logo.alt') }}" width="48" height="48">
                 <strong>Ekosistem Ekonomi Syariah</strong>
             </div>
-            <p class="muted">Portal informasi dan literasi ekonomi syariah Indonesia: regulator, perbankan, ZISWAF, jaminan produk halal, pasar modal, dan edukasi dalam satu ekosistem.</p>
+            <p class="muted">{{ \App\Support\Bahasa::t('footer.desc') }}</p>
         </div>
-        <nav class="footer-nav" aria-label="Jelajahi portal">
-            <p class="footer-judul"><strong>Jelajahi</strong></p>
+        <nav class="footer-nav" aria-label="{{ \App\Support\Bahasa::t('footer.explore') }}">
+            <p class="footer-judul"><strong>{{ \App\Support\Bahasa::t('footer.explore') }}</strong></p>
             <ul class="footer-links">
-                <li><a href="{{ route('home') }}">Beranda</a></li>
-                <li><a href="{{ route('lembaga.index') }}">Direktori Lembaga</a></li>
-                <li><a href="{{ route('keuangan.index') }}">Keuangan Syariah</a></li>
-                <li><a href="{{ route('ziswaf.index') }}">ZISWAF</a></li>
-                <li><a href="{{ route('pasar.index') }}">Pasar Halal &amp; UMKM</a></li>
-                <li><a href="{{ route('edukasi.index') }}">Edukasi &amp; Literasi</a></li>
-                <li><a href="{{ route('kerja-sama.index') }}">Kerja Sama &amp; Sponsor</a></li>
+                <li><a href="{{ route('home') }}">{{ \App\Support\Bahasa::t('nav.home') }}</a></li>
+                <li><a href="{{ route('lembaga.index') }}">{{ \App\Support\Bahasa::t('footer.directory') }}</a></li>
+                <li><a href="{{ route('keuangan.index') }}">{{ \App\Support\Bahasa::t('footer.finance') }}</a></li>
+                <li><a href="{{ route('ziswaf.index') }}">{{ \App\Support\Bahasa::t('nav.ziswaf') }}</a></li>
+                <li><a href="{{ route('pasar.index') }}">{{ \App\Support\Bahasa::t('footer.market') }}</a></li>
+                <li><a href="{{ route('edukasi.index') }}">{{ \App\Support\Bahasa::t('footer.education') }}</a></li>
+                <li><a href="{{ route('kerja-sama.index') }}">{{ \App\Support\Bahasa::t('footer.partnership') }}</a></li>
             </ul>
         </nav>
-        <nav class="footer-nav" aria-label="Fitur utama">
-            <p class="footer-judul"><strong>Fitur Utama</strong></p>
+        <nav class="footer-nav" aria-label="{{ \App\Support\Bahasa::t('footer.features') }}">
+            <p class="footer-judul"><strong>{{ \App\Support\Bahasa::t('footer.features') }}</strong></p>
             <ul class="footer-links">
-                <li><a href="{{ route('zakat.index') }}">Kalkulator Zakat</a></li>
-                <li><a href="{{ route('skor.index') }}">Skor Kesiapan Syariah</a></li>
-                <li><a href="{{ route('radar.index') }}">Radar Syariah Harian</a></li>
-                <li><a href="{{ route('simulasi.index') }}">Simulasi Akad</a></li>
-                <li><a href="{{ route('tanya.index') }}">Tanya Syariah Berdalil</a></li>
-                <li><a href="{{ route('faraid.index') }}">Kalkulator Faraid</a></li>
-                <li><a href="{{ route('kalender.index') }}">Kalender Syariah</a></li>
-                <li><a href="{{ route('halal.panduan') }}">Panduan Sertifikasi Halal</a></li>
-                <li><a href="{{ route('umkm-halal.index') }}">UMKM Halal Lokal</a></li>
-                <li><a href="{{ route('jejak.index') }}">Jejak Ponorogo–Madiun</a></li>
+                <li><a href="{{ route('zakat.index') }}">{{ \App\Support\Bahasa::t('nav.zakat') }}</a></li>
+                <li><a href="{{ route('skor.index') }}">{{ \App\Support\Bahasa::t('footer.readiness') }}</a></li>
+                <li><a href="{{ route('radar.index') }}">{{ \App\Support\Bahasa::t('footer.radar') }}</a></li>
+                <li><a href="{{ route('simulasi.index') }}">{{ \App\Support\Bahasa::t('nav.simulation') }}</a></li>
+                <li><a href="{{ route('tanya.index') }}">{{ \App\Support\Bahasa::t('footer.ask') }}</a></li>
+                <li><a href="{{ route('faraid.index') }}">{{ \App\Support\Bahasa::t('footer.faraid') }}</a></li>
+                <li><a href="{{ route('kalender.index') }}">{{ \App\Support\Bahasa::t('nav.calendar') }}</a></li>
+                <li><a href="{{ route('halal.panduan') }}">{{ \App\Support\Bahasa::t('footer.halal_guide') }}</a></li>
+                <li><a href="{{ route('umkm-halal.index') }}">{{ \App\Support\Bahasa::t('nav.local_msme') }}</a></li>
+                <li><a href="{{ route('jejak.index') }}">{{ \App\Support\Bahasa::t('footer.local') }}</a></li>
             </ul>
         </nav>
         <div>
-            <p class="footer-judul"><strong>Sumber data</strong></p>
-            <p class="muted">Tanggal mengikuti waktu Asia/Jakarta. Harga emas Antam diperbarui otomatis setiap pagi dari <a href="{{ \App\Data\Harian::sumberEmas()['url'] }}" target="_blank" rel="noopener">Logam Mulia</a>@if(\App\Data\Harian::diperbaruiTeks()), terakhir {{ \App\Data\Harian::diperbaruiTeks() }}@endif. Profil lembaga disusun dari publikasi resmi masing-masing lembaga dan ditinjau berkala.</p>
+            <p class="footer-judul"><strong>{{ \App\Support\Bahasa::t('footer.sources') }}</strong></p>
+            <p class="muted">{{ \App\Support\Bahasa::t('footer.source_text') }} <a href="{{ \App\Data\Harian::sumberEmas()['url'] }}" target="_blank" rel="noopener">Logam Mulia</a>@if(\App\Data\Harian::diperbaruiTeks()){{ \App\Support\Bahasa::t('footer.source_last', ['date' => \App\Data\Harian::diperbaruiTeks()]) }}@endif{{ \App\Support\Bahasa::t('footer.source_profiles') }}</p>
         </div>
         <div>
-            <p class="footer-judul"><strong>Ketentuan</strong></p>
-            <p class="muted footer-legal">Nama dan logo lembaga merupakan milik masing-masing lembaga dan ditampilkan untuk keperluan identifikasi. Seluruh transaksi, donasi, dan layanan dilakukan melalui kanal resmi lembaga terkait. Konten portal bersifat informatif dan bukan merupakan fatwa maupun nasihat keuangan.</p>
+            <p class="footer-judul"><strong>{{ \App\Support\Bahasa::t('footer.terms') }}</strong></p>
+            <p class="muted footer-legal">{{ \App\Support\Bahasa::t('footer.legal') }}</p>
         </div>
     </div>
     <div class="container footer-bottom">
         <span>© {{ \App\Data\Harian::hariIni()->format('Y') }} Ekosistem Ekonomi Syariah Indonesia.</span>
-        <span>Harga emas Logam Mulia diperbarui setiap pagi · tanggal Hijriah hisab tabular, penetapan resmi mengikuti pemerintah.</span>
+        <span>{{ \App\Support\Bahasa::t('footer.bottom') }}</span>
     </div>
 </footer>
-<nav class="bottom-nav" aria-label="Navigasi bawah">
-    <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}" {!! request()->routeIs('home') ? 'aria-current="page"' : '' !!}><span class="bn-icon">@include('partials.ikon', ['nama' => 'beranda'])</span><span class="bn-label">Beranda</span></a>
-    <a href="{{ route('lembaga.index') }}" class="{{ request()->routeIs('lembaga.*') ? 'active' : '' }}" {!! request()->routeIs('lembaga.*') ? 'aria-current="page"' : '' !!}><span class="bn-icon">@include('partials.ikon', ['nama' => 'lembaga'])</span><span class="bn-label">Lembaga</span></a>
-    <a href="{{ route('zakat.index') }}" class="{{ request()->routeIs('zakat.*') ? 'active' : '' }}" {!! request()->routeIs('zakat.*') ? 'aria-current="page"' : '' !!}><span class="bn-icon">@include('partials.ikon', ['nama' => 'kalkulator'])</span><span class="bn-label">Zakat</span></a>
-    <a href="{{ route('edukasi.index') }}" class="{{ request()->routeIs('edukasi.*') ? 'active' : '' }}" {!! request()->routeIs('edukasi.*') ? 'aria-current="page"' : '' !!}><span class="bn-icon">@include('partials.ikon', ['nama' => 'edukasi'])</span><span class="bn-label">Edukasi</span></a>
+<nav class="bottom-nav" aria-label="{{ \App\Support\Bahasa::t('nav.bottom') }}">
+    <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}" {!! request()->routeIs('home') ? 'aria-current="page"' : '' !!}><span class="bn-icon">@include('partials.ikon', ['nama' => 'beranda'])</span><span class="bn-label">{{ \App\Support\Bahasa::t('nav.home') }}</span></a>
+    <a href="{{ route('lembaga.index') }}" class="{{ request()->routeIs('lembaga.*') ? 'active' : '' }}" {!! request()->routeIs('lembaga.*') ? 'aria-current="page"' : '' !!}><span class="bn-icon">@include('partials.ikon', ['nama' => 'lembaga'])</span><span class="bn-label">{{ \App\Support\Bahasa::t('nav.institutions') }}</span></a>
+    <a href="{{ route('zakat.index') }}" class="{{ request()->routeIs('zakat.*') ? 'active' : '' }}" {!! request()->routeIs('zakat.*') ? 'aria-current="page"' : '' !!}><span class="bn-icon">@include('partials.ikon', ['nama' => 'kalkulator'])</span><span class="bn-label">{{ \App\Support\Bahasa::current() === 'ar' ? 'الزكاة' : 'Zakat' }}</span></a>
+    <a href="{{ route('edukasi.index') }}" class="{{ request()->routeIs('edukasi.*') ? 'active' : '' }}" {!! request()->routeIs('edukasi.*') ? 'aria-current="page"' : '' !!}><span class="bn-icon">@include('partials.ikon', ['nama' => 'edukasi'])</span><span class="bn-label">{{ \App\Support\Bahasa::t('nav.education') }}</span></a>
     @auth
-        <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard','akun.*') ? 'active' : '' }}" {!! request()->routeIs('dashboard','akun.*') ? 'aria-current="page"' : '' !!}><span class="bn-icon">@include('partials.ikon', ['nama' => 'akun'])</span><span class="bn-label">Akun</span></a>
+        <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard','akun.*') ? 'active' : '' }}" {!! request()->routeIs('dashboard','akun.*') ? 'aria-current="page"' : '' !!}><span class="bn-icon">@include('partials.ikon', ['nama' => 'akun'])</span><span class="bn-label">{{ \App\Support\Bahasa::t('nav.account') }}</span></a>
     @else
-        <a href="{{ route('login') }}" class="{{ request()->routeIs('login','register') ? 'active' : '' }}" {!! request()->routeIs('login','register') ? 'aria-current="page"' : '' !!}><span class="bn-icon">@include('partials.ikon', ['nama' => 'akun'])</span><span class="bn-label">Masuk</span></a>
+        <a href="{{ route('login') }}" class="{{ request()->routeIs('login','register') ? 'active' : '' }}" {!! request()->routeIs('login','register') ? 'aria-current="page"' : '' !!}><span class="bn-icon">@include('partials.ikon', ['nama' => 'akun'])</span><span class="bn-label">{{ \App\Support\Bahasa::t('auth.login') }}</span></a>
     @endauth
 </nav>
 <script>
@@ -184,7 +192,7 @@ document.querySelectorAll('[data-copy-target]').forEach(function (btn) {
         var el = document.getElementById(btn.getAttribute('data-copy-target'));
         var status = btn.parentElement.querySelector('[data-copy-status]');
         function selesai(ok) {
-            if (status) { status.textContent = ok ? 'Tersalin. Siap ditempel ke WhatsApp.' : 'Gagal menyalin otomatis; blok teks lalu salin manual.'; }
+            if (status) { status.textContent = ok ? @json(\App\Support\Bahasa::t('copy.done')) : @json(\App\Support\Bahasa::t('copy.fail')); }
         }
         function fallback() {
             el.focus(); el.select(); el.setSelectionRange(0, el.value.length);

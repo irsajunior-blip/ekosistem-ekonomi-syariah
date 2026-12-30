@@ -3,7 +3,7 @@
   <span class="akun-side-avatar">@include('partials.avatar', ['pengguna' => $user, 'kelas' => 'dash-avatar akun-avatar-besar'])</span>
   <div class="akun-kepala-teks">
     <p class="akun-side-nama">{{ $user->name }}</p>
-    @if($user->memberIdLabel())<p class="akun-id">{{ $user->memberIdLabel() }}</p>@endif
+    @if($user->member_no)<p class="akun-id">{{ \App\Support\Bahasa::t('auth.member_id', ['id' => (int) $user->member_no]) }}</p>@endif
     <p class="akun-kepala-email">{{ $user->email }}</p>
   </div>
 </div>

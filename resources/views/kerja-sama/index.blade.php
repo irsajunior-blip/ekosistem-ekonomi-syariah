@@ -1,79 +1,79 @@
 @extends('layouts.app')
-@section('title', 'Kerja Sama & Sponsor — Ekosistem Ekonomi Syariah')
+@section('title', '{{ \App\Support\Bahasa::t('ks.title') }}')
 @section('content')
-@include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Kerja Sama & Sponsor', 'url' => null]], 'kembali' => null])
+@include('partials.breadcrumb', ['jejak' => [['label' => \App\Support\Bahasa::t('nav.home'), 'url' => route('home')], ['label' => '{{ \App\Support\Bahasa::t('ks.crumb') }}', 'url' => null]], 'kembali' => null])
 
 <section class="hero" aria-labelledby="judul-kerja-sama">
-  <p class="hero-eyebrow">Kerja Sama &amp; Sponsor</p>
-  <h1 id="judul-kerja-sama">Tumbuh Bersama Ekosistem Ekonomi Syariah</h1>
-  <p>Portal literasi dan infrastruktur ekonomi syariah daerah Ponorogo–Madiun: direktori 25 lembaga, radar harian, skor kesiapan personal, jejak lokal, direktori UMKM halal, dan edukasi berdalil. Ruang sponsor kami terbatas, berlabel jelas, dan hanya untuk produk serta layanan halal.</p>
+  <p class="hero-eyebrow">{{ \App\Support\Bahasa::t('ks.eyebrow') }}</p>
+  <h1 id="judul-kerja-sama">{{ \App\Support\Bahasa::t('ks.h1') }}</h1>
+  <p>{{ \App\Support\Bahasa::t('ks.lead') }}</p>
   <div class="hero-actions">
-    <a class="btn btn-gold" href="#ajukan">Ajukan Kerja Sama</a>
-    <a class="btn btn-outline" href="#kontak">Hubungi Kami</a>
+    <a class="btn btn-gold" href="#ajukan">{{ \App\Support\Bahasa::t('ks.apply') }}</a>
+    <a class="btn btn-outline" href="#kontak">{{ \App\Support\Bahasa::t('ks.contact') }}</a>
   </div>
 </section>
 
-<h2 class="section-title">Mengapa Bermitra dengan Kami</h2>
+<h2 class="section-title">{{ \App\Support\Bahasa::t('ks.why') }}</h2>
 <div class="grid grid-3">
-  <article class="card"><h3>Audiens Tepat</h3><p>Pembaca yang memang mencari keuangan syariah, zakat, sertifikasi halal, dan UMKM halal — bukan lalu lintas acak.</p></article>
-  <article class="card"><h3>Akar Lokal, Jangkauan Nasional</h3><p>Berbasis Ponorogo–Madiun dengan data lembaga nasional: MUI, BSI, BAZNAS, BPJPH, KNEKS, dan lainnya.</p></article>
-  <article class="card"><h3>Kepercayaan Terjaga</h3><p>Setiap sponsor berlabel jelas dan melewati kebijakan iklan halal. Kepercayaan pembaca adalah aset utama kami dan Anda.</p></article>
+  <article class="card"><h3>{{ \App\Support\Bahasa::t('ks.w1t') }}</h3><p>{{ \App\Support\Bahasa::t('ks.w1') }}</p></article>
+  <article class="card"><h3>{{ \App\Support\Bahasa::t('ks.w2t') }}</h3><p>{{ \App\Support\Bahasa::t('ks.w2') }}</p></article>
+  <article class="card"><h3>{{ \App\Support\Bahasa::t('ks.w3t') }}</h3><p>{{ \App\Support\Bahasa::t('ks.w3') }}</p></article>
 </div>
 
-<h2 class="section-title">Bentuk Kerja Sama yang Terbuka</h2>
+<h2 class="section-title">{{ \App\Support\Bahasa::t('ks.forms') }}</h2>
 <div class="grid grid-3">
   <article class="card">
-    <span class="badge">Sponsor</span>
-    <h3>Ruang Sponsor Berlabel</h3>
-    <p>Penempatan sponsor yang rapi dan berlabel jelas untuk produk serta layanan halal, disesuaikan dengan kebutuhan dan audiens yang ingin Anda jangkau.</p>
+    <span class="badge">{{ \App\Support\Bahasa::t('ks.f1b') }}</span>
+    <h3>{{ \App\Support\Bahasa::t('ks.f1t') }}</h3>
+    <p>{{ \App\Support\Bahasa::t('ks.f1') }}</p>
   </article>
   <article class="card">
-    <span class="badge">UMKM &amp; Lembaga</span>
-    <h3>Profil dan Program Bersama</h3>
-    <p>Profil UMKM halal atau lembaga, konten edukasi bersama yang berdalil, serta program literasi dan pendampingan yang bermanfaat bagi masyarakat.</p>
+    <span class="badge">{{ \App\Support\Bahasa::t('ks.f2b') }}</span>
+    <h3>{{ \App\Support\Bahasa::t('ks.f2t') }}</h3>
+    <p>{{ \App\Support\Bahasa::t('ks.f2') }}</p>
   </article>
   <article class="card">
-    <span class="badge">Pendampingan</span>
-    <h3>Pendampingan dan Pelatihan</h3>
-    <p>Pendampingan awal sertifikasi halal dan pelatihan ekonomi syariah untuk UMKM, sekolah, pesantren, komunitas, dan lembaga.</p>
+    <span class="badge">{{ \App\Support\Bahasa::t('ks.f3b') }}</span>
+    <h3>{{ \App\Support\Bahasa::t('ks.f3t') }}</h3>
+    <p>{{ \App\Support\Bahasa::t('ks.f3') }}</p>
   </article>
 </div>
 
 <section class="panel" aria-labelledby="judul-kemitraan-berbayar">
-  <h2 id="judul-kemitraan-berbayar">Kemitraan Berbayar</h2>
-  <p>Dengan hormat, kami membuka kemitraan berbayar bagi UMKM, lembaga, dan brand halal yang ingin tumbuh bersama Ekosistem Ekonomi Syariah. Kami tidak menetapkan paket dan harga yang seragam karena setiap pengajuan memiliki kebutuhan, cakupan, dan durasi yang berbeda.</p>
-  <p>Bentuk kerja sama, penempatan, jadwal tayang, serta nilai kemitraan akan dibahas langsung berdasarkan pengajuan Anda dan disepakati bersama sebelum kerja sama dimulai. Silakan sampaikan kebutuhan Anda melalui email, WhatsApp, atau formulir pengajuan resmi di halaman ini. Kami tidak menjanjikan angka penjualan; yang kami jaga adalah penempatan yang rapi, label yang jujur, dan audiens yang tepat.</p>
+  <h2 id="judul-kemitraan-berbayar">{{ \App\Support\Bahasa::t('ks.paid') }}</h2>
+  <p>{{ \App\Support\Bahasa::t('ks.paid1') }}</p>
+  <p>{{ \App\Support\Bahasa::t('ks.paid2') }}</p>
 </section>
 
 <section class="panel" aria-labelledby="judul-kebijakan">
-  <h2 id="judul-kebijakan">Kebijakan Iklan Halal</h2>
+  <h2 id="judul-kebijakan">{{ \App\Support\Bahasa::t('ks.policy') }}</h2>
   <div class="grid grid-3">
-    <div class="prinsip-item"><h3>Yang Kami Terima</h3><p>Produk dan layanan halal: UMKM halal, lembaga keuangan syariah berizin, pendidikan, buku, dan layanan yang bermanfaat.</p></div>
-    <div class="prinsip-item"><h3>Yang Kami Tolak</h3><p>Judi dan taruhan, pinjaman ribawi dan pinjol ilegal, produk tidak halal, investasi bodong, dan klaim keuntungan pasti.</p></div>
-    <div class="prinsip-item"><h3>Label yang Jujur</h3><p>Setiap iklan berlabel “Sponsor”. Konten edukasi tidak dijual dan tidak diubah oleh sponsor.</p></div>
+    <div class="prinsip-item"><h3>{{ \App\Support\Bahasa::t('ks.accept_t') }}</h3><p>{{ \App\Support\Bahasa::t('ks.accept') }}</p></div>
+    <div class="prinsip-item"><h3>{{ \App\Support\Bahasa::t('ks.reject_t') }}</h3><p>{{ \App\Support\Bahasa::t('ks.reject') }}</p></div>
+    <div class="prinsip-item"><h3>{{ \App\Support\Bahasa::t('ks.label_t') }}</h3><p>{{ \App\Support\Bahasa::t('ks.label') }}</p></div>
   </div>
 </section>
 
 <section class="panel" id="kontak" aria-labelledby="judul-kontak">
-  <h2 id="judul-kontak">Hubungi Kami</h2>
+  <h2 id="judul-kontak">{{ \App\Support\Bahasa::t('ks.contact') }}</h2>
   @if($kontakEmail || $kontakWhatsappUrl)
-    <p class="muted">Untuk kemitraan berbayar, silakan hubungi kami melalui kontak berikut. Ceritakan kebutuhan Anda, lalu bentuk dan nilai kerja sama akan kita bahas serta sepakati bersama.</p>
+    <p class="muted">{{ \App\Support\Bahasa::t('ks.contact_p') }}</p>
     <div class="hero-actions">
       @if($kontakEmail)
-        <a class="btn btn-primary" href="mailto:{{ $kontakEmail }}?subject={{ rawurlencode('Pengajuan kemitraan berbayar — Ekosistem Ekonomi Syariah') }}">Email: {{ $kontakEmail }}</a>
+        <a class="btn btn-primary" href="mailto:{{ $kontakEmail }}?subject={{ rawurlencode('{{ \App\Support\Bahasa::t('ks.email_subject') }}') }}">Email: {{ $kontakEmail }}</a>
       @endif
       @if($kontakWhatsappUrl)
         <a class="btn btn-gold" href="{{ $kontakWhatsappUrl }}" target="_blank" rel="noopener">WhatsApp: {{ $kontakWhatsapp }}</a>
       @endif
     </div>
   @else
-    <p class="muted">Untuk kemitraan berbayar, silakan sampaikan pengajuan Anda melalui formulir resmi di bawah ini. Kontak langsung melalui email dan WhatsApp akan ditampilkan di halaman ini setelah diatur oleh pemilik portal.</p>
+    <p class="muted">{{ \App\Support\Bahasa::t('ks.contact_none') }}</p>
   @endif
 </section>
 
 <section class="panel" id="ajukan" aria-labelledby="judul-ajukan">
-  <h2 id="judul-ajukan">Ajukan Kerja Sama</h2>
-  <p class="muted">Isi formulir singkat ini sebagai jalur pengajuan resmi. Pengajuan Anda diterima pemilik portal, lalu kami hubungi melalui kontak yang Anda cantumkan untuk membahas bentuk dan kesepakatan kerja samanya.</p>
+  <h2 id="judul-ajukan">{{ \App\Support\Bahasa::t('ks.apply') }}</h2>
+  <p class="muted">{{ \App\Support\Bahasa::t('ks.form_p') }}</p>
   @if($errors->any())
     <div class="alert alert-error" role="alert"><ul>@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>
   @endif
@@ -81,33 +81,33 @@
     @csrf
     <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <div class="akun-form-grid">
-      <label>Nama Anda
-        <input type="text" name="nama" value="{{ old('nama') }}" required maxlength="100" autocomplete="name" placeholder="Nama penanggung jawab">
+      <label>{{ \App\Support\Bahasa::t('ks.name') }}
+        <input type="text" name="nama" value="{{ old('nama') }}" required maxlength="100" autocomplete="name" placeholder="{{ \App\Support\Bahasa::t('ks.name_ph') }}">
       </label>
-      <label>Nama Usaha / Lembaga
-        <input type="text" name="usaha" value="{{ old('usaha') }}" required maxlength="150" placeholder="Mis. Keripik Bu Sari, Ponorogo">
+      <label>{{ \App\Support\Bahasa::t('ks.business') }}
+        <input type="text" name="usaha" value="{{ old('usaha') }}" required maxlength="150" placeholder="{{ \App\Support\Bahasa::t('ks.business_ph') }}">
       </label>
     </div>
     <div class="akun-form-grid">
-      <label>Kontak (WhatsApp / Email)
-        <input type="text" name="kontak" value="{{ old('kontak') }}" required maxlength="150" placeholder="Nomor WhatsApp atau email aktif">
+      <label>{{ \App\Support\Bahasa::t('ks.contact_field') }}
+        <input type="text" name="kontak" value="{{ old('kontak') }}" required maxlength="150" placeholder="{{ \App\Support\Bahasa::t('ks.contact_ph') }}">
       </label>
-      <label>Bentuk Kerja Sama yang Diajukan
+      <label>{{ \App\Support\Bahasa::t('ks.type') }}
         <select name="jenis" required>
-          @foreach($jenisKerjaSama as $jenis)
-            <option value="{{ $jenis }}" @selected(old('jenis') === $jenis)>{{ $jenis }}</option>
+          @foreach($jenisKerjaSama as $i => $jenis)
+            <option value="{{ $jenis }}" @selected(old('jenis') === $jenis)>{{ \App\Support\Bahasa::t('ks.type.'.$i) }}</option>
           @endforeach
         </select>
       </label>
     </div>
-    <label>Ceritakan Kebutuhan Anda
-      <textarea name="pesan" maxlength="1000" placeholder="Produk/layanan Anda, kebutuhan kerja sama, target pembaca, dan durasi yang diinginkan">{{ old('pesan') }}</textarea>
+    <label>{{ \App\Support\Bahasa::t('ks.message') }}
+      <textarea name="pesan" maxlength="1000" placeholder="{{ \App\Support\Bahasa::t('ks.message_ph') }}">{{ old('pesan') }}</textarea>
     </label>
     <label class="check">
       <input type="checkbox" name="setuju" value="1" required>
-      <span>Produk/layanan kami halal dan kami menyetujui kebijakan iklan halal portal ini.</span>
+      <span>{{ \App\Support\Bahasa::t('ks.agree') }}</span>
     </label>
-    <button class="btn btn-primary" type="submit">Kirim Pengajuan</button>
+    <button class="btn btn-primary" type="submit">{{ \App\Support\Bahasa::t('ks.submit') }}</button>
   </form>
 </section>
 @endsection

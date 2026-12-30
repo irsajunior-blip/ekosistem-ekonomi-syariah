@@ -22,6 +22,12 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
+// Pengalih bahasa antarmuka: pilihan tersimpan satu tahun di cookie.
+Route::get('/bahasa/{locale}', function (string $locale) {
+    abort_unless(in_array($locale, \App\Support\Bahasa::DIDUKUNG, true), 404);
+    return redirect()->back()->withCookie(cookie('bahasa', $locale, 60 * 24 * 365));
+})->name('bahasa');
+
 Route::get('/kalkulator-zakat', [ZakatController::class, 'index'])->name('zakat.index');
 Route::post('/kalkulator-zakat', [ZakatController::class, 'hitung'])->name('zakat.hitung');
 

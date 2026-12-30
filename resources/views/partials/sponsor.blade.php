@@ -1,11 +1,11 @@
 {{-- Slot sponsor berlabel jelas. Kosong = ajakan sponsor pertama yang profesional. --}}
-<aside class="sponsor" aria-label="Ruang sponsor">
-  <span class="sponsor-label">Sponsor</span>
+<aside class="sponsor" aria-label="{{ \App\Support\Bahasa::t('sponsor.aria') }}">
+  <span class="sponsor-label">{{ \App\Support\Bahasa::t('sponsor.label') }}</span>
   <div class="sponsor-isi">
     <div>
-      <p class="sponsor-judul">Ruang ini untuk brand halal Anda</p>
-      <p class="sponsor-teks">Tampil di hadapan pembaca ekonomi syariah Ponorogo–Madiun dan Indonesia. Hanya produk dan layanan halal, tanpa judi dan pinjaman ribawi.</p>
+      <p class="sponsor-judul">{{ \App\Support\Bahasa::t('sponsor.title') }}</p>
+      <p class="sponsor-teks">{{ \App\Support\Bahasa::t('sponsor.text') }}</p>
     </div>
-    <a class="btn btn-gold" href="{{ route('kerja-sama.index') }}">Jadi Sponsor Pertama</a>
+    <a class="btn btn-gold" href="{{ route('kerja-sama.index') }}">{{ \App\Support\Bahasa::t('sponsor.cta') }}</a>
   </div>
 </aside>

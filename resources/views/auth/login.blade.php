@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Masuk — Ekosistem Ekonomi Syariah')
+@section('title', '{{ \App\Support\Bahasa::t('login.title') }}')
 @section('content')
 <style>
 .auth-shell{display:grid;grid-template-columns:1fr;gap:22px;max-width:980px;margin:8px auto 0;align-items:stretch}
@@ -35,11 +35,11 @@
 <div class="auth-shell">
   <section class="auth-card" aria-labelledby="auth-judul">
     <div class="auth-top">
-      <img class="auth-logo" src="{{ asset('logo.svg') }}" alt="Logo Ekosistem Ekonomi Syariah" width="64" height="64">
-      <a class="auth-back" href="{{ route('home') }}"><span>Beranda</span></a>
+      <img class="auth-logo" src="{{ asset('logo.svg') }}" alt="{{ \App\Support\Bahasa::t('logo.alt') }}" width="64" height="64">
+      <a class="auth-back" href="{{ route('home') }}"><span>{{ \App\Support\Bahasa::t('nav.home') }}</span></a>
     </div>
-    <h1 id="auth-judul">Masuk ke Akun</h1>
-    <p class="auth-sub">Selamat datang kembali. Masuk untuk membuka dashboard pribadi dan melanjutkan perjalanan ekonomi syariah Anda.</p>
+    <h1 id="auth-judul">{{ \App\Support\Bahasa::t('login.h1') }}</h1>
+    <p class="auth-sub">{{ \App\Support\Bahasa::t('login.sub') }}</p>
 
     @if($errors->any())
         <div class="alert alert-error" role="alert"><ul>@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>
@@ -47,44 +47,44 @@
 
     <form method="post" action="{{ route('login') }}" class="form">
         @csrf
-        <label>Email
+        <label>{{ \App\Support\Bahasa::t('auth.email') }}
             <input type="email" name="email" value="{{ old('email') }}" required autocomplete="email" placeholder="nama@email.com">
         </label>
-        <label>Kata Sandi
-            <input type="password" name="password" required autocomplete="current-password" placeholder="Kata sandi Anda">
+        <label>{{ \App\Support\Bahasa::t('auth.password') }}
+            <input type="password" name="password" required autocomplete="current-password" placeholder="{{ \App\Support\Bahasa::t('login.pass_ph') }}">
         </label>
-        <label class="check"><input type="checkbox" name="remember" value="1" @checked(old('remember'))> Ingat saya di perangkat ini</label>
-        <button class="btn btn-primary btn-block auth-submit" type="submit">Masuk ke Dashboard</button>
+        <label class="check"><input type="checkbox" name="remember" value="1" @checked(old('remember'))> {{ \App\Support\Bahasa::t('login.remember') }}</label>
+        <button class="btn btn-primary btn-block auth-submit" type="submit">{{ \App\Support\Bahasa::t('login.submit') }}</button>
     </form>
 
-    <p class="auth-switch">Belum punya akun? <a href="{{ route('register') }}"><strong>Daftar sekarang</strong></a></p>
-    <p class="auth-note">Akun yang emailnya belum terverifikasi akan diarahkan ke halaman verifikasi setelah masuk. Tanpa akun pun seluruh layanan informasi dan kalkulator portal tetap terbuka untuk Anda.</p>
+    <p class="auth-switch">{{ \App\Support\Bahasa::t('login.no_account') }} <a href="{{ route('register') }}"><strong>{{ \App\Support\Bahasa::t('login.register_now') }}</strong></a></p>
+    <p class="auth-note">{{ \App\Support\Bahasa::t('login.note') }}</p>
   </section>
 
-  <aside class="auth-benefits" aria-label="Manfaat memiliki akun">
-    <p class="hero-eyebrow">Akun Ekosistem Syariah</p>
-    <h2>Perjalanan syariah Anda, terpantau dalam satu dashboard</h2>
-    <p>Satu akun menghubungkan hitungan, skor, dan pengingat Anda di seluruh layanan portal.</p>
+  <aside class="auth-benefits" aria-label="{{ \App\Support\Bahasa::t('auth.benefits_aria') }}">
+    <p class="hero-eyebrow">{{ \App\Support\Bahasa::t('auth.eyebrow') }}</p>
+    <h2>{{ \App\Support\Bahasa::t('login.benefit_h') }}</h2>
+    <p>{{ \App\Support\Bahasa::t('login.benefit_p') }}</p>
     <ul class="auth-benefit-list">
       <li>
         <span class="auth-benefit-ikon">@include('partials.ikon', ['nama' => 'kalkulator'])</span>
-        <span><strong>Riwayat kalkulator zakat tersimpan</strong>
-        <span>Setiap hitungan zakat mal, penghasilan, dan perdagangan tercatat rapi dan dapat ditinjau kembali kapan pun.</span></span>
+        <span><strong>{{ \App\Support\Bahasa::t('ben1t') }}</strong>
+        <span>{{ \App\Support\Bahasa::t('ben1') }}</span></span>
       </li>
       <li>
         <span class="auth-benefit-ikon">@include('partials.ikon', ['nama' => 'akun'])</span>
-        <span><strong>Skor kesiapan dan peta jalan terpantau</strong>
-        <span>Lihat skor kesiapan keuangan syariah terakhir beserta langkah perbaikan berikutnya dari dashboard Anda.</span></span>
+        <span><strong>{{ \App\Support\Bahasa::t('ben2t') }}</strong>
+        <span>{{ \App\Support\Bahasa::t('ben2') }}</span></span>
       </li>
       <li>
         <span class="auth-benefit-ikon">@include('partials.ikon', ['nama' => 'ziswaf'])</span>
-        <span><strong>Pengingat haul zakat</strong>
-        <span>Jatuh tempo haul dan perkiraan zakat yang wajib dikeluarkan selalu terlihat, sehingga kewajiban tidak terlewat.</span></span>
+        <span><strong>{{ \App\Support\Bahasa::t('ben3t') }}</strong>
+        <span>{{ \App\Support\Bahasa::t('ben3') }}</span></span>
       </li>
       <li>
         <span class="auth-benefit-ikon">@include('partials.ikon', ['nama' => 'beranda'])</span>
-        <span><strong>Akses cepat yang personal</strong>
-        <span>Seluruh fitur — faraid, simulasi akad, radar harian, panduan halal, hingga direktori lembaga — terjangkau dari satu halaman.</span></span>
+        <span><strong>{{ \App\Support\Bahasa::t('ben4t') }}</strong>
+        <span>{{ \App\Support\Bahasa::t('ben4') }}</span></span>
       </li>
     </ul>
   </aside>
