@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Ekosistem Ekonomi Syariah')</title>
     <meta name="description" content="Portal informasi ekosistem ekonomi syariah Indonesia: keuangan syariah, ZISWAF, jaminan produk halal, pasar modal syariah, direktori lembaga, dan edukasi.">
-    <meta name="theme-color" content="#0a2540">
+    <meta name="theme-color" content="#06281d">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="apple-touch-icon" href="{{ asset('logo.svg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=13' }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=14' }}">
     @include('partials.fitur-baru-css')
 </head>
 <body>

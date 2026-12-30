@@ -7,22 +7,22 @@
 .auth-shell .auth-card h1{font-size:clamp(1.55rem,4vw,1.9rem);margin-bottom:6px}
 .auth-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
 .auth-top .auth-logo{margin-bottom:0}
-.auth-back{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--biru-700);white-space:nowrap}
-.auth-back:hover{text-decoration:none;color:var(--biru-800)}
+.auth-back{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--zamrud-700);white-space:nowrap}
+.auth-back:hover{text-decoration:none;color:var(--zamrud-800)}
 .auth-benefits{position:relative;overflow:hidden;border-radius:12px;color:#fff;padding:clamp(26px,4.5vw,40px);
-  background:var(--biru-950);
+  background:var(--zamrud-950);
   box-shadow:var(--bayang-hover)}
 .auth-benefits h2{color:#fff;font-size:clamp(1.3rem,3.4vw,1.65rem);font-weight:800;max-width:15em;position:relative;z-index:1}
-.auth-benefits>p{color:#d3e5f5;position:relative;z-index:1}
+.auth-benefits>p{color:#cfe3d5;position:relative;z-index:1}
 .auth-benefit-list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:16px;position:relative;z-index:1}
 .auth-benefit-list li{display:flex;gap:13px;align-items:flex-start}
 .auth-benefit-ikon{flex:none;width:40px;height:40px;border-radius:7px;display:grid;place-items:center;
-  background:transparent;border:1px solid rgba(143,198,242,.45);color:var(--aksen-300)}
+  background:transparent;border:1px solid rgba(242,201,76,.5);color:var(--emas-300)}
 .auth-benefit-ikon .ikon{width:22px;height:22px}
 .auth-benefit-list strong{display:block;color:#fff;line-height:1.35}
-.auth-benefit-list span{color:#a9c8e4;font-size:.93rem;line-height:1.55}
+.auth-benefit-list span{color:#b9d8c5;font-size:.93rem;line-height:1.55}
 .auth-status{display:flex;gap:12px;align-items:flex-start;text-align:left}
-.auth-status .auth-status-dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--aksen-500);margin-top:8px}
+.auth-status .auth-status-dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--emas-500);margin-top:8px}
 .auth-submit{min-height:56px;font-size:1.05rem}
 .auth-shell .auth-switch{text-align:center}
 .auth-note{margin:14px 0 0;text-align:center;color:var(--muted);font-size:.9rem}
