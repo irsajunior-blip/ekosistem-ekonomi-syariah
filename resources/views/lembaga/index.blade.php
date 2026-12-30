@@ -2,7 +2,7 @@
 @section('title', 'Direktori Lembaga — Ekosistem Ekonomi Syariah')
 @section('content')
 <h1 class="page-title">Direktori Lembaga Ekosistem Syariah</h1>
-<p class="lead">Lembaga nyata yang menggerakkan ekonomi syariah Indonesia, dari MUI dan DSN-MUI sampai BSI dan BMT Hasanah Ponorogo. Profil dirangkum dari sumber resmi, diperiksa {{ $tanggalAkses }}.</p>
+<p class="lead">Direktori lembaga yang menggerakkan ekonomi syariah Indonesia — dari otoritas fatwa dan regulator hingga perbankan, zakat-wakaf, dan jaminan produk halal. Profil disusun dari sumber resmi dan ditinjau berkala, terakhir {{ $tanggalAkses }}.</p>
 
 <form method="get" action="{{ route('lembaga.index') }}" class="panel filter-bar">
     <label>Cari lembaga

@@ -4,13 +4,13 @@
 <div class="auth-wrap">
   <div class="auth-card">
     <img class="auth-logo" src="{{ asset('logo.svg') }}" alt="Logo Ekosistem Ekonomi Syariah" width="76" height="76">
-    <h1>Buat Akun Gratis</h1>
+    <h1>Buat Akun</h1>
     <p class="auth-sub">Satu akun untuk dashboard pribadi, riwayat hitungan zakat, dan akses cepat ke lembaga syariah.</p>
 
     @unless($dbReady)
-        <div class="alert alert-info"><strong>Login sedang disiapkan.</strong>
-        Akun pengguna membutuhkan database, dan database gratisnya (Neon/Supabase) belum terhubung ke situs ini.
-        Halaman ini sudah siap dipakai begitu database terhubung — tidak ada akun contoh dan tidak ada data yang disimpan diam-diam.</div>
+        <div class="alert alert-info"><strong>Layanan akun segera hadir.</strong>
+        Fitur masuk dan pendaftaran sedang dalam tahap penyiapan infrastruktur.
+        Seluruh layanan informasi dan kalkulator tetap dapat digunakan tanpa akun.</div>
     @endunless
 
     @if($errors->any())

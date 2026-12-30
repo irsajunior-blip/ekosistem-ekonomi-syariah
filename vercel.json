@@ -15,6 +15,10 @@
             "dest": "/public/$1.svg"
         },
         {
+            "src": "/logos/(.*)",
+            "dest": "/public/logos/$1"
+        },
+        {
             "src": "/(.*)",
             "dest": "/api/index.php"
         }

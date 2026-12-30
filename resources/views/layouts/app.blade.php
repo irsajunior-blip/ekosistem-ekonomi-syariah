@@ -4,11 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Ekosistem Ekonomi Syariah')</title>
-    <meta name="description" content="Portal informasi ekosistem ekonomi syariah Indonesia: MUI, DSN-MUI, BSI, BAZNAS, BPJPH, KNEKS, OJK, keuangan syariah, ZISWAF, pasar halal, dan edukasi.">
+    <meta name="description" content="Portal informasi ekosistem ekonomi syariah Indonesia: keuangan syariah, ZISWAF, jaminan produk halal, pasar modal syariah, direktori lembaga, dan edukasi.">
     <meta name="theme-color" content="#04382a">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="apple-touch-icon" href="{{ asset('logo.svg') }}">
-    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=4' }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=5' }}">
 </head>
 <body>
 <div class="data-strip">
@@ -77,27 +77,27 @@
         </div>
         <div>
             <p><strong>Sumber data</strong></p>
-            <p class="muted">Harga emas Antam dan tanggal diperbarui otomatis setiap hari pukul 07.30 WIB dari <a href="{{ \App\Data\Harian::sumberEmas()['url'] }}" target="_blank" rel="noopener">Logam Mulia</a>@if(\App\Data\Harian::diperbaruiTeks()), terakhir {{ \App\Data\Harian::diperbaruiTeks() }}@endif. Profil lembaga dirangkum dari situs resmi masing-masing dan ditinjau berkala; tanggal pemeriksaan terakhir tercantum per lembaga. Angka penggalangan dan statistik yang berubah-ubah sengaja tidak ditampilkan; cek langsung di situs resmi lembaga.</p>
+            <p class="muted">Harga emas Antam dan penanggalan diperbarui otomatis setiap hari pukul 07.30 WIB dari <a href="{{ \App\Data\Harian::sumberEmas()['url'] }}" target="_blank" rel="noopener">Logam Mulia</a>@if(\App\Data\Harian::diperbaruiTeks()), terakhir {{ \App\Data\Harian::diperbaruiTeks() }}@endif. Profil lembaga disusun dari publikasi resmi masing-masing lembaga dan ditinjau berkala.</p>
         </div>
         <div>
-            <p><strong>Disclaimer</strong></p>
-            <p class="muted">Situs ini portal informasi independen, <strong>bukan situs resmi</strong> MUI, BSI, BAZNAS, BPJPH, OJK, atau lembaga lain yang ditampilkan, dan bukan nasihat keuangan atau fatwa. Logo dan nama lembaga yang tampil adalah milik lembaga masing-masing, ditampilkan semata untuk identifikasi. Transaksi dan donasi dilakukan langsung melalui kanal resmi lembaga.</p>
+            <p><strong>Ketentuan</strong></p>
+            <p class="muted footer-legal">Nama dan logo lembaga merupakan milik masing-masing lembaga dan ditampilkan untuk keperluan identifikasi. Seluruh transaksi, donasi, dan layanan dilakukan melalui kanal resmi lembaga terkait. Konten portal bersifat informatif dan bukan merupakan fatwa maupun nasihat keuangan.</p>
         </div>
     </div>
     <div class="container footer-bottom">
-        <span>© {{ date('Y') }} Ekosistem Ekonomi Syariah — portal informasi independen.</span>
+        <span>© {{ date('Y') }} Ekosistem Ekonomi Syariah Indonesia.</span>
         <span>Data harian: harga emas Logam Mulia · tanggal Hijriah hisab tabular, penetapan resmi mengikuti pemerintah.</span>
     </div>
 </footer>
 <nav class="bottom-nav" aria-label="Navigasi bawah">
-    <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}"><span class="bn-icon">🏠</span>Beranda</a>
-    <a href="{{ route('lembaga.index') }}" class="{{ request()->routeIs('lembaga.*') ? 'active' : '' }}"><span class="bn-icon">🗂️</span>Lembaga</a>
-    <a href="{{ route('zakat.index') }}" class="{{ request()->routeIs('zakat.*') ? 'active' : '' }}"><span class="bn-icon">🧮</span>Zakat</a>
-    <a href="{{ route('edukasi.index') }}" class="{{ request()->routeIs('edukasi.*') ? 'active' : '' }}"><span class="bn-icon">📚</span>Edukasi</a>
+    <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}"><span class="bn-icon">@include('partials.ikon', ['nama' => 'beranda'])</span>Beranda</a>
+    <a href="{{ route('lembaga.index') }}" class="{{ request()->routeIs('lembaga.*') ? 'active' : '' }}"><span class="bn-icon">@include('partials.ikon', ['nama' => 'lembaga'])</span>Lembaga</a>
+    <a href="{{ route('zakat.index') }}" class="{{ request()->routeIs('zakat.*') ? 'active' : '' }}"><span class="bn-icon">@include('partials.ikon', ['nama' => 'kalkulator'])</span>Zakat</a>
+    <a href="{{ route('edukasi.index') }}" class="{{ request()->routeIs('edukasi.*') ? 'active' : '' }}"><span class="bn-icon">@include('partials.ikon', ['nama' => 'edukasi'])</span>Edukasi</a>
     @auth
-        <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}"><span class="bn-icon">👤</span>Akun</a>
+        <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}"><span class="bn-icon">@include('partials.ikon', ['nama' => 'akun'])</span>Akun</a>
     @else
-        <a href="{{ route('login') }}" class="{{ request()->routeIs('login','register') ? 'active' : '' }}"><span class="bn-icon">👤</span>Masuk</a>
+        <a href="{{ route('login') }}" class="{{ request()->routeIs('login','register') ? 'active' : '' }}"><span class="bn-icon">@include('partials.ikon', ['nama' => 'akun'])</span>Masuk</a>
     @endauth
 </nav>
 </body>

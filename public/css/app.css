@@ -1,5 +1,5 @@
 /* ============================================================
-   Ekosistem Ekonomi Syariah — sistem desain v4 (rombak total)
+   Ekosistem Ekonomi Syariah — sistem desain v5
    Hijau zamrud + emas, premium, mobile-first, tanpa build step.
    Aturan keras: input/select selalu tinggi 52px di semua layar.
    ============================================================ */
@@ -121,10 +121,15 @@ main.container{padding:28px 0 56px}
 .card h3{font-size:1.16rem;font-weight:800}
 .card p{color:var(--tinta-2)}
 .card-icon{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;
-  font-size:1.7rem;margin-bottom:16px;
+  margin-bottom:16px;color:var(--zamrud-700);
   background:linear-gradient(140deg,var(--zamrud-50),var(--emas-50));
   border:1px solid var(--garis)}
-.badge{display:inline-block;background:var(--emas-100);color:var(--emas-600);
+.ikon{width:30px;height:30px;flex:none}
+.ikon .aksen{stroke:var(--emas-500)}
+.ikon .isi-aksen{fill:var(--emas-500);stroke:none}
+.ikon .titik{stroke-width:2.6}
+.badge{display:inline-block;max-width:100%;overflow-wrap:break-word;
+  background:var(--emas-100);color:var(--emas-600);
   font-size:.76rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
   padding:4px 11px;border-radius:999px;margin-bottom:10px}
 .card-link{font-weight:800;color:var(--zamrud-700)}
@@ -132,19 +137,32 @@ main.container{padding:28px 0 56px}
 .card-actions{display:flex;gap:18px;flex-wrap:wrap;margin-top:auto;padding-top:14px;
   border-top:1px dashed var(--garis)}
 .lembaga-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:14px}
-.logo-lembaga{width:72px;height:72px;flex:none;border-radius:16px;background:#fff;
+.lembaga-head>div{min-width:0}
+.logo-lembaga{width:96px;height:72px;flex:none;border-radius:16px;background:#fff;
   border:1px solid var(--garis);display:grid;place-items:center;overflow:hidden;
-  padding:9px;box-shadow:0 4px 14px -6px rgba(4,56,42,.25)}
-.logo-lembaga img{max-width:100%;max-height:100%;object-fit:contain}
+  padding:10px 12px;box-shadow:0 4px 14px -6px rgba(4,56,42,.25)}
+.logo-lembaga img{display:block;width:100%;height:100%;object-fit:contain}
 .logo-lembaga .monogram{display:none;width:100%;height:100%;border-radius:10px;
   background:linear-gradient(140deg,var(--zamrud-800),var(--zamrud-600));
-  color:var(--emas-300);font-weight:800;font-size:.92rem;text-align:center;
-  align-items:center;justify-content:center;padding:4px;line-height:1.2}
+  color:var(--emas-300);font-weight:800;font-size:1rem;letter-spacing:.03em;
+  text-align:center;align-items:center;justify-content:center;
+  padding:6px 8px;line-height:1.15;white-space:normal;
+  overflow-wrap:break-word;word-break:break-word;text-wrap:balance}
+/* ukuran huruf monogram adaptif mengikuti panjang singkatan */
+.logo-lembaga .monogram-pendek{font-size:1.45rem}
+.logo-lembaga .monogram-sedang{font-size:1.08rem}
+.logo-lembaga .monogram-panjang{font-size:.88rem}
+.logo-lembaga .monogram-sangat-panjang{font-size:.74rem;letter-spacing:.01em}
 .logo-lembaga.tanpa-logo{padding:0;border:none}
 .logo-lembaga.tanpa-logo .monogram{display:flex}
-.logo-lembaga-lg{width:104px;height:104px;border-radius:22px;padding:14px}
-.logo-lembaga-lg .monogram{font-size:1.2rem}
-.lembaga-head h3{margin:2px 0 0}
+.logo-lembaga-lg{width:128px;height:96px;border-radius:22px;padding:14px 16px}
+.logo-lembaga-lg .monogram{font-size:1.3rem}
+.logo-lembaga-lg .monogram-pendek{font-size:1.9rem}
+.logo-lembaga-lg .monogram-sedang{font-size:1.4rem}
+.logo-lembaga-lg .monogram-panjang{font-size:1.12rem}
+.logo-lembaga-lg .monogram-sangat-panjang{font-size:.95rem}
+.lembaga-head h3{margin:2px 0 0;overflow-wrap:break-word}
+.lembaga-detail .page-title{overflow-wrap:break-word}
 .layanan{margin:0 0 6px;padding:0;list-style:none}
 .layanan li{padding:5px 0 5px 26px;position:relative;color:var(--tinta-2)}
 .layanan li::before{content:"✓";position:absolute;left:2px;color:var(--zamrud-600);font-weight:800}
@@ -217,7 +235,12 @@ main.container{padding:28px 0 56px}
   font-size:.84rem;font-weight:700;text-align:center;box-shadow:var(--bayang);
   transition:transform .18s ease,box-shadow .18s ease}
 .logo-strip a:hover{transform:translateY(-3px);box-shadow:var(--bayang-hover);text-decoration:none}
-.logo-strip .logo-lembaga{width:64px;height:64px;border:none;box-shadow:none;padding:4px}
+.logo-strip .logo-lembaga{width:80px;height:60px;border:none;box-shadow:none;padding:5px 6px}
+.logo-strip .logo-lembaga .monogram-pendek{font-size:1.2rem}
+.logo-strip .logo-lembaga .monogram-sedang{font-size:.92rem}
+.logo-strip .logo-lembaga .monogram-panjang{font-size:.76rem}
+.logo-strip .logo-lembaga .monogram-sangat-panjang{font-size:.66rem}
+.logo-strip a span:last-child{max-width:100%;line-height:1.3;overflow-wrap:break-word}
 .site-footer{margin-top:70px;color:#cfe9da;
   background:linear-gradient(160deg,var(--zamrud-950),var(--zamrud-900))}
 .footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
@@ -225,6 +248,7 @@ main.container{padding:28px 0 56px}
 .site-footer strong{color:#fff}
 .site-footer .muted{color:#a9cfbc}
 .site-footer a{color:var(--emas-300)}
+.footer-legal{font-size:.82rem;line-height:1.55}
 .footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .footer-brand img{border-radius:12px}
 .footer-brand strong{font-size:1.08rem}
@@ -244,7 +268,8 @@ main.container{padding:28px 0 56px}
     font-size:.72rem;font-weight:700;padding:7px 2px;border-radius:14px}
   .bottom-nav a:hover{text-decoration:none}
   .bottom-nav a.active{background:rgba(245,158,11,.18);color:var(--emas-300)}
-  .bn-icon{font-size:1.25rem;line-height:1}
+  .bn-icon{display:grid;place-items:center;line-height:1}
+  .bn-icon .ikon{width:23px;height:23px}
   .grid{grid-template-columns:1fr}
   .filter-bar{flex-direction:column;align-items:stretch}
   .filter-bar label{flex:0 0 auto;width:100%}
@@ -254,8 +279,9 @@ main.container{padding:28px 0 56px}
   .logo-strip{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
 }
 @media (max-width:420px){
-  .logo-lembaga{width:60px;height:60px}
-  .logo-lembaga-lg{width:84px;height:84px}
+  .logo-lembaga{width:84px;height:64px;padding:8px 10px}
+  .logo-lembaga-lg{width:112px;height:84px}
+  .logo-strip .logo-lembaga{width:72px;height:54px}
   .card{padding:20px}
 }
 @media (prefers-reduced-motion:reduce){

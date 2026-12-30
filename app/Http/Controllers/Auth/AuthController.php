@@ -25,7 +25,7 @@ class AuthController extends Controller
 
         if (!DatabaseStatus::configured()) {
             return back()->withInput($request->only('email'))
-                ->withErrors(['email' => 'Login belum aktif: database belum terhubung. Hubungkan database gratis (Neon/Supabase) lewat Environment Variables Vercel, lalu coba lagi.']);
+                ->withErrors(['email' => 'Layanan akun sedang dalam tahap penyiapan. Silakan coba lagi beberapa saat lagi.']);
         }
 
         $key = 'login:' . strtolower($credentials['email']) . '|' . $request->ip();
@@ -61,7 +61,7 @@ class AuthController extends Controller
 
         if (!DatabaseStatus::configured()) {
             return back()->withInput($request->only('name', 'email'))
-                ->withErrors(['email' => 'Pendaftaran belum aktif: database belum terhubung. Hubungkan database gratis (Neon/Supabase) lewat Environment Variables Vercel, lalu coba lagi.']);
+                ->withErrors(['email' => 'Layanan akun sedang dalam tahap penyiapan. Silakan coba lagi beberapa saat lagi.']);
         }
 
         $request->validate(['email' => ['unique:users,email']]);

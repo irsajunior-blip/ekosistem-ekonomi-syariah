@@ -3,63 +3,123 @@
 namespace App\Data;
 
 /**
- * URL logo resmi lembaga, semuanya dari domain resmi lembaga itu sendiri
- * dan terverifikasi hidup pada riset 30 Desember 2026 (file muncul di
- * halaman resmi lembaga dan/atau berhasil di-fetch langsung).
+ * URL logo resmi ke-25 lembaga, semuanya hotlink dari domain resmi
+ * lembaga itu sendiri (termasuk subdomain resminya), digali dari
+ * header/footer/favicon/og:image situs resmi dan diperiksa ulang
+ * 30 Desember 2026. URL tidak pernah dikarang dan tidak memakai
+ * situs pihak ketiga/Wikipedia.
  *
- * Lembaga yang logo/favicon resminya belum ditemukan terverifikasi tidak
- * dicantumkan di sini dan ditampilkan dengan monogram rapi sebagai
- * fallback (lihat partials/logo-lembaga). URL tidak pernah dikarang dan
- * tidak memakai situs pihak ketiga.
+ * Semua logo di-hotlink, tidak disimpan lokal, karena jalur
+ * snapshot-push GitHub hanya menerima file UTF-8: file biner
+ * (png/jpg/ico/webp) akan menolak seluruh snapshot, dan dua SVG
+ * resmi yang ditemukan (Mega Syariah, BPJPH) ternyata membungkus
+ * raster base64 sehingga tidak layak disimpan lokal juga. Bila
+ * hotlink gagal dimuat di browser pengunjung, fallback monogram
+ * tampil otomatis (lihat partials/logo-lembaga).
  *
- * 'gelap' => true berarti logo varian putih/terang sehingga ditampilkan
- * di atas latar hijau zamrud agar terlihat.
+ * 'gelap' => true berarti logo varian putih/terang sehingga
+ * ditampilkan di atas latar hijau zamrud agar terlihat; varian
+ * berwarna/gelap dipilih untuk kartu putih bila tersedia. Ini
+ * memperbaiki ALAMI dan ETHIS yang sebelumnya kosong putih
+ * (favicon ALAMI dan ethis-*-dark.png sama-sama putih di atas
+ * transparan), serta OJK dan Pegadaian yang sebelumnya kekecilan
+ * (logo footer OJK lebar-tipis dan favicon Pegadaian berpadding
+ * besar).
  *
- * Logo dan nama lembaga adalah milik lembaga masing-masing, ditampilkan
- * semata untuk identifikasi pada portal informasi independen ini.
+ * Sebagian besar URL terverifikasi hidup dengan fetch langsung
+ * (HTTP 200) pada 30 Desember 2026. Pengecualian dicatat per
+ * entri: situs BCA Syariah, BTPN Syariah, dan IDX Islamic
+ * memblokir fetch dari jaringan pemeriksaan (timeout/403
+ * anti-bot), tetapi URL-nya berasal dari domain resmi dan
+ * tercatat HTTP 200 pada arsip web Desember/November 2026;
+ * ALAMI terverifikasi lewat fetch crawler dan isi SVG-nya
+ * (fill gelap #013C50). Logo BTPN Syariah masih berupa favicon
+ * resmi kecil karena tidak ditemukan file logo yang lebih besar
+ * di domain resminya.
+ *
+ * Logo dan nama lembaga adalah milik lembaga masing-masing,
+ * ditampilkan semata untuk identifikasi pada portal informasi
+ * independen ini.
  */
 class LogoLembaga
 {
     public static function all(): array
     {
         return [
-            // Favicon resmi mui.or.id (ter-fetch hidup 30 Des 2026).
-            'mui' => ['url' => 'https://mui.or.id/favicon.ico'],
-            // Logo header resmi dsnmui.or.id. URL asli di situsnya http;
-            // dipakai https agar tidak diblokir mixed-content, dan bila
-            // gagal dimuat fallback monogram tampil otomatis.
-            'dsn-mui' => ['url' => 'https://dsnmui.or.id/wp-content/uploads/2017/03/logo_2.png'],
-            // Logo resmi kneks.go.id (muncul di halaman resmi KNEKS).
+            // Wordmark putih header mui.or.id (231x56), varian terang.
+            'mui' => ['url' => 'https://mui.or.id/frontend/assets/img/logo/logo.png', 'gelap' => true],
+            // Lambang resmi header dsnmui.or.id (150x150).
+            'dsn-mui' => ['url' => 'https://dsnmui.or.id/wp-content/uploads/2020/07/Logo-DSN-MUI_br.png'],
+            // Logo resmi kneks.go.id (867x292).
             'kneks' => ['url' => 'https://kneks.go.id/assets/image/logo1.png'],
-            // Logo footer resmi ojk.go.id (muncul di homepage resmi OJK).
-            'ojk' => ['url' => 'https://www.ojk.go.id/Style%20Library/ojk/img/footer-logo.png'],
-            // Favicon resmi megasyariah.co.id (ter-fetch hidup).
-            'bank-mega-syariah' => ['url' => 'https://www.megasyariah.co.id/favicon.ico'],
-            // Favicon resmi pegadaian.co.id (ter-fetch hidup).
-            'pegadaian-syariah' => ['url' => 'https://pegadaian.co.id/favicon.ico'],
-            // Logo resmi baznas.go.id, varian putih untuk latar gelap.
-            'baznas' => ['url' => 'https://baznas.go.id/assets/images/logo_baznas_mobile_white.png', 'gelap' => true],
-            // Logo header resmi lazismu.org (ter-fetch hidup).
+            // Logo header berwarna ojk.go.id (211x80), menggantikan
+            // footer-logo.png lebar-tipis yang tampil kekecilan.
+            'ojk' => ['url' => 'https://www.ojk.go.id/SiteAssets/logo2.png'],
+            // Logo putih resmi dari subdomain BI Bicara (bicara131.bi.go.id,
+            // 2513x709); situs utama bi.go.id memblokir fetch pemeriksaan.
+            'bank-indonesia' => ['url' => 'https://bicara131.bi.go.id/LogoBIPutih.png', 'gelap' => true],
+            // Varian putih logo BSI (293x84); varian berwarna img/logo.png
+            // lebih kecil (168x48) dan kadang ditolak anti-bot.
+            'bsi' => ['url' => 'https://www.bankbsi.co.id/img/logo-dark.png', 'gelap' => true],
+            // Logo bertumpuk resmi bankmuamalat.co.id (1663x752).
+            'bank-muamalat' => ['url' => 'https://www.bankmuamalat.co.id/assets/images/pages/BMI_Logo.png'],
+            // Logo full-color resmi bcasyariah.co.id (1941x331); fetch dari
+            // jaringan pemeriksaan timeout, arsip web 16 Des 2026 HTTP 200.
+            'bca-syariah' => ['url' => 'https://www.bcasyariah.co.id/cfind/source/images/logo-bcas-full-color.png'],
+            // SVG logo berwarna resmi megasyariah.co.id (header situs baru).
+            'bank-mega-syariah' => ['url' => 'https://www.megasyariah.co.id/bms-new/asset/images/LogoColor.svg'],
+            // Favicon resmi btpnsyariah.com; file logo lebih besar tidak
+            // ditemukan di domain resmi dan situsnya memblokir fetch
+            // pemeriksaan (403), arsip web Nov 2026 HTTP 200.
+            'btpn-syariah' => ['url' => 'https://www.btpnsyariah.com/favicon.ico'],
+            // Logo biru resmi aladinbank.id (2358x1241).
+            'bank-aladin-syariah' => ['url' => 'https://aladinbank.id/uploads/2022/01/Logo-Aladin-2025-blue-1.png'],
+            // Logo resmi bmthasanah.com (1280x554).
+            'bmt-hasanah-ponorogo' => ['url' => 'https://bmthasanah.com/wp-content/uploads/2024/10/logo-BMT-Hasanah-th-2013.png'],
+            // Logo putih header pegadaian.co.id (606x96), menggantikan
+            // favicon berpadding besar yang tampil kekecilan.
+            'pegadaian-syariah' => ['url' => 'https://pegadaian.co.id/images/white-logo.png', 'gelap' => true],
+            // Logo berwarna baznas.go.id (278x210), menggantikan varian
+            // putih kecil agar tampil di kartu putih tanpa latar gelap.
+            'baznas' => ['url' => 'https://baznas.go.id/assets/images/logo_baznas_mobile.png'],
+            // Logo hijau resmi (og:image) dompetdhuafa.org (151x60).
+            'dompet-dhuafa' => ['url' => 'https://www.dompetdhuafa.org/wp-content/uploads/2022/09/logo-dompet-dhuafa.png'],
+            // Logo header resmi lazismu.org (1600x845).
             'lazismu' => ['url' => 'https://lazismu.org/wp-content/uploads/2025/04/logo-lazismu.png'],
-            // Logo resmi bwi.go.id dari halaman resmi "Logo Badan Wakaf Indonesia".
+            // Logo resmi bwi.go.id dari halaman "Logo Badan Wakaf Indonesia"
+            // (500x500).
             'bwi' => ['url' => 'https://www.bwi.go.id/wp-content/uploads/2026/04/LOGO-BADAN-WAKAF-INDONESIA.png'],
-            // Favicon resmi bpjph.halal.go.id (ter-fetch hidup).
-            'bpjph' => ['url' => 'https://bpjph.halal.go.id/favicon.ico'],
-            // Favicon resmi alamisharia.co.id (ter-fetch hidup).
-            'alami' => ['url' => 'https://alamisharia.co.id/favicon.ico'],
-            // Logo resmi ethis.co.id (muncul di footer homepage resmi ETHIS).
-            'ethis' => ['url' => 'https://ethis.co.id/_next/image?url=%2Fimages%2Flogo%2Fethis-2-dark.png&w=256&q=75'],
+            // SVG logo header resmi bpjph.halal.go.id.
+            'bpjph' => ['url' => 'https://bpjph.halal.go.id/images/logo-bpjph-with-text.svg'],
+            // Logo primer resmi halalmui.org (112x50).
+            'lppom-mui' => ['url' => 'https://halalmui.org/wp-content/uploads/2026/06/01.-Logo-LPPOM-Primary-A.png'],
+            // Logo resmi idxislamic.idx.co.id; fetch dari jaringan
+            // pemeriksaan ditolak 403 anti-bot, arsip web 22 Des 2026
+            // HTTP 200.
+            'idx-islamic' => ['url' => 'https://idxislamic.idx.co.id/assets/islamic/img/logo.png'],
+            // Logo berwarna header ammana.id (806x145).
+            'ammana' => ['url' => 'https://ammana.id/assets/ammana-logo.png'],
+            // SVG logo resmi alamisharia.co.id, fill gelap #013C50 untuk
+            // kartu putih; menggantikan favicon putih yang kosong.
+            'alami' => ['url' => 'https://alamisharia.co.id/wp-content/themes/alami/images/logo/alami.svg'],
+            // Lambang berwarna resmi ethis.co.id (394x394); menggantikan
+            // ethis-2-dark.png yang putih di atas transparan (kosong).
+            'ethis' => ['url' => 'https://ethis.co.id/images/logo/ethis.png'],
+            // Logo berwarna resmi takaful.co.id (varian dark_logo header).
+            'takaful-keluarga' => ['url' => 'https://takaful.co.id/wp-content/uploads/2024/04/logo-tagline-baru-02.png'],
+            // Logo biru resmi (og:image) bpkh.go.id.
+            'bpkh' => ['url' => 'https://bpkh.go.id/storage/images/Logo-BPKH-biru-new-min.png'],
         ];
     }
 
-    /** Slug lembaga yang memakai monogram karena logo resmi belum terverifikasi. */
+    /**
+     * Slug lembaga yang memakai monogram karena logo resmi belum
+     * terverifikasi. Saat ini kosong: ke-25 lembaga sudah punya
+     * logo resmi di all(); monogram hanya tampil sebagai fallback
+     * otomatis bila hotlink gagal dimuat.
+     */
     public static function monogram(): array
     {
-        return [
-            'bank-indonesia', 'bsi', 'bank-muamalat', 'bca-syariah',
-            'btpn-syariah', 'bank-aladin-syariah', 'bmt-hasanah-ponorogo',
-            'dompet-dhuafa', 'lppom-mui', 'idx-islamic', 'ammana',
-            'takaful-keluarga', 'bpkh',
-        ];
+        return [];
     }
 }

@@ -14,19 +14,19 @@
 <h2 class="section-title">Akses Cepat</h2>
 <section class="quick-grid">
   <a class="quick-card" href="{{ route('zakat.index') }}">
-    <div class="card-icon">🧮</div><h3>Kalkulator Zakat</h3>
+    <div class="card-icon">@include('partials.ikon', ['nama' => 'kalkulator'])</div><h3>Kalkulator Zakat</h3>
     <p>Hitung zakat mal, penghasilan, dan perdagangan. Hasilnya tersimpan di riwayat Anda.</p>
   </a>
   <a class="quick-card" href="{{ route('ziswaf.index') }}">
-    <div class="card-icon">🤲</div><h3>ZISWAF</h3>
+    <div class="card-icon">@include('partials.ikon', ['nama' => 'ziswaf'])</div><h3>ZISWAF</h3>
     <p>Salurkan zakat, infak, sedekah, dan wakaf lewat BAZNAS, LAZNAS, dan BWI.</p>
   </a>
   <a class="quick-card" href="{{ route('lembaga.index') }}">
-    <div class="card-icon">🗂️</div><h3>Direktori Lembaga</h3>
-    <p>MUI, BSI, BAZNAS, BPJPH, KNEKS, dan lembaga nyata ekosistem syariah.</p>
+    <div class="card-icon">@include('partials.ikon', ['nama' => 'lembaga'])</div><h3>Direktori Lembaga</h3>
+    <p>MUI, BSI, BAZNAS, BPJPH, KNEKS, dan seluruh lembaga ekosistem syariah.</p>
   </a>
   <a class="quick-card" href="{{ route('edukasi.index') }}">
-    <div class="card-icon">📚</div><h3>Edukasi</h3>
+    <div class="card-icon">@include('partials.ikon', ['nama' => 'edukasi'])</div><h3>Edukasi</h3>
     <p>Materi akad dan fatwa DSN-MUI untuk memperdalam literasi syariah.</p>
   </a>
 </section>

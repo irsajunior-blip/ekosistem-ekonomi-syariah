@@ -51,7 +51,7 @@
             <tr><th>Status</th><td>{{ $hasil['wajib'] ? 'Mencapai nisab — wajib zakat' : 'Belum mencapai nisab — belum wajib zakat' }}</td></tr>
             <tr><th>Zakat yang dikeluarkan (2,5%)</th><td><strong>Rp {{ number_format($hasil['zakat'], 0, ',', '.') }}</strong></td></tr>
         </table>
-        <p class="muted">Hasil ini alat bantu hitung, bukan fatwa. Untuk kepastian, konsultasikan ke amil zakat atau ustaz setempat.</p>
+        <p class="muted">Hasil perhitungan ini bersifat estimasi. Untuk kepastian kewajiban zakat, konsultasikan dengan amil zakat atau ulama setempat.</p>
     </section>
 @endif
 @endsection

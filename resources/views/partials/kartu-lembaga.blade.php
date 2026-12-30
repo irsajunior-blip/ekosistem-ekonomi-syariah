@@ -10,7 +10,7 @@
     <ul class="layanan">
         @foreach(array_slice($l['layanan'], 0, 3) as $layanan)<li>{{ $layanan }}</li>@endforeach
     </ul>
-    <p class="diiksa">Profil diperiksa dari sumber resmi: {{ $l['diperiksa'] ?? \App\Data\Lembaga::TANGGAL_AKSES }}</p>
+    <p class="diiksa">Ditinjau dari sumber resmi · {{ $l['diperiksa'] ?? \App\Data\Lembaga::TANGGAL_AKSES }}</p>
     <div class="card-actions">
         <a class="card-link" href="{{ route('lembaga.show', $l['slug']) }}">Profil lembaga →</a>
         <a class="card-link eksternal" href="{{ $l['url'] }}" target="_blank" rel="noopener">Situs resmi ↗</a>

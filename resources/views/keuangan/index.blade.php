@@ -2,7 +2,7 @@
 @section('title', 'Keuangan Syariah — Ekosistem Ekonomi Syariah')
 @section('content')
 <h1 class="page-title">Keuangan Syariah</h1>
-<p class="lead">Bank syariah, BMT dan koperasi syariah, gadai syariah, fintech syariah, asuransi syariah, dan pasar modal syariah yang nyata dan berizin. Produk dan syarat terbaru cek langsung di situs resmi masing-masing lembaga.</p>
+<p class="lead">Perbankan, BMT dan koperasi, gadai, fintech, asuransi, serta pasar modal syariah berizin di Indonesia. Ketentuan produk terbaru tersedia di kanal resmi masing-masing lembaga.</p>
 <section class="grid">
     @foreach($lembaga as $l)
         @include('partials.kartu-lembaga', ['l' => $l, 'kategoriList' => $kategoriList])
@@ -33,7 +33,7 @@
             <tr><th>Sisa yang diangsur</th><td>Rp {{ number_format($simulasi['sisa'], 0, ',', '.') }}</td></tr>
             <tr><th>Angsuran per bulan ({{ $simulasi['tenor'] }} bulan, tetap)</th><td><strong>Rp {{ number_format($simulasi['angsuran'], 0, ',', '.') }}</strong></td></tr>
         </table>
-        <p class="muted">Dalam murabahah harga jual dan angsuran tetap sejak akad, tidak berubah mengikuti suku bunga. Simulasi ini alat bantu, bukan penawaran lembaga.</p>
+        <p class="muted">Dalam murabahah, harga jual dan angsuran ditetapkan tetap sejak akad dan tidak mengikuti perubahan suku bunga. Hasil perhitungan bersifat estimasi; ketentuan akhir mengikuti penawaran lembaga pembiayaan.</p>
     </section>
 @endif
 @endsection

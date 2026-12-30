@@ -8,9 +8,9 @@
     <p class="auth-sub">Lanjutkan perjalanan ekonomi syariah Anda: simpan hitungan zakat dan akses dashboard pribadi.</p>
 
     @unless($dbReady)
-        <div class="alert alert-info"><strong>Login sedang disiapkan.</strong>
-        Akun pengguna membutuhkan database, dan database gratisnya (Neon/Supabase) belum terhubung ke situs ini.
-        Halaman ini sudah siap dipakai begitu database terhubung — tidak ada akun contoh dan tidak ada data yang disimpan diam-diam.</div>
+        <div class="alert alert-info"><strong>Layanan akun segera hadir.</strong>
+        Fitur masuk dan pendaftaran sedang dalam tahap penyiapan infrastruktur.
+        Seluruh layanan informasi dan kalkulator tetap dapat digunakan tanpa akun.</div>
     @endunless
 
     @if($errors->any())
@@ -27,7 +27,7 @@
         <label class="check"><input type="checkbox" name="remember" value="1"> Ingat saya di perangkat ini</label>
         <button class="btn btn-primary btn-block" type="submit">Masuk</button>
     </form>
-    <p class="auth-switch">Belum punya akun? <a href="{{ route('register') }}"><strong>Daftar gratis</strong></a></p>
+    <p class="auth-switch">Belum punya akun? <a href="{{ route('register') }}"><strong>Daftar</strong></a></p>
   </div>
 </div>
 @endsection

@@ -9,36 +9,36 @@ Live di **https://ekosistem-ekonomi-syariah.vercel.app**, di-deploy ke
 [`vercel-php`](https://github.com/vercel-community/php) dari repo GitHub
 `irsajunior-blip/ekosistem-ekonomi-syariah` (push ke `main` auto-deploy).
 
-> **Catatan data:** direktori berisi **lembaga nyata** ekosistem ekonomi
+> **Sumber data:** direktori memuat profil lembaga ekosistem ekonomi
 > syariah Indonesia (MUI, DSN-MUI, KNEKS, OJK, Bank Indonesia, BSI, Bank
 > Muamalat, BMT Hasanah Ponorogo, Pegadaian Syariah, BAZNAS, Dompet Dhuafa,
 > Lazismu, BWI, BPJPH, LPPOM MUI, IDX Islamic, fintech syariah berizin OJK,
-> Takaful Keluarga, BPKH) yang dirangkum dari situs resmi masing-masing
-> lembaga dan regulasi terkait, diperiksa 30 Desember 2026, di
-> `app/Data/Lembaga.php`. Statistik, angka penggalangan, dan harga produk
-> yang berubah-ubah sengaja tidak ditampilkan. Situs ini portal informasi
-> independen, bukan situs resmi lembaga mana pun.
+> Takaful Keluarga, BPKH), disusun dari situs resmi masing-masing lembaga
+> dan regulasi terkait, ditinjau 30 Desember 2026, di
+> `app/Data/Lembaga.php`. Nama dan logo lembaga merupakan milik
+> masing-masing lembaga dan ditampilkan untuk keperluan identifikasi;
+> transaksi dan layanan dilakukan melalui kanal resmi lembaga terkait.
 
 ## Fitur / Modul
 
-1. **Beranda** (`/`) — pilar ekosistem + lembaga unggulan nyata.
+1. **Beranda** (`/`) — pilar ekosistem + lembaga unggulan.
 2. **Kalkulator Zakat** (`/kalkulator-zakat`) — zakat mal, zakat
    penghasilan/profesi, dan zakat perdagangan. Nisab setara **85 gram emas**,
    kadar **2,5%**, harga emas per gram bisa diubah pengguna. Perhitungan
    dilakukan di sisi server (POST).
 3. **Direktori Lembaga** (`/lembaga`, `/lembaga/{slug}`) — pencarian dan
-   filter kategori lembaga nyata + halaman profil tiap lembaga.
+   filter kategori lembaga + halaman profil tiap lembaga.
 4. **ZISWAF** (`/ziswaf`) — BAZNAS, Dompet Dhuafa, Lazismu, dan BWI dengan
    tautan kanal resmi (tanpa angka penggalangan).
 5. **Keuangan Syariah** (`/keuangan-syariah`) — bank syariah, BMT/koperasi,
-   gadai, fintech, asuransi, dan pasar modal syariah nyata +
+   gadai, fintech, asuransi, dan pasar modal syariah +
    **simulasi angsuran murabahah** di sisi server.
 6. **Pasar Halal & UMKM** (`/pasar-halal-umkm`) — BPJPH, LPPOM MUI, cara cek
    produk halal, dan sertifikasi halal untuk UMKM.
 7. **Akun Pengguna** (`/masuk`, `/daftar`, `/dashboard`) — login, daftar,
    keluar, dashboard pribadi, dan riwayat hitungan zakat tersimpan.
    Berfungsi penuh setelah database eksternal terhubung (lihat di bawah);
-   sebelum itu halaman masuk/daftar tampil dengan pemberitahuan jujur.
+   sebelum itu halaman masuk/daftar menampilkan pemberitahuan status layanan.
 8. **Edukasi & Literasi** (`/edukasi`, `/edukasi/{slug}`) — materi dasar,
    daftar fatwa DSN-MUI rujukan akad, dan glosarium istilah.
 
@@ -46,10 +46,11 @@ Logo orisinal `public/logo.svg` (kubah/arch emas + bintang delapan sudut di
 atas fondasi, hijau zamrud + emas) dipakai di header, hero, halaman
 masuk/daftar, footer, dan favicon `public/favicon.svg`.
 
-Desain v4 (rombak total): hijau zamrud + emas premium, hero bergradasi
+Desain v5: hijau zamrud + emas premium, hero bergradasi
 dengan statistik data harian, strip data harian di bawah header, strip logo
 lembaga di beranda, kartu lembaga berlogo resmi, navigasi bawah melayang di
-HP, CSS ditulis sendiri di `public/css/app.css` (tanpa build step).
+HP, ikon garis SVG orisinal (`resources/views/partials/ikon.blade.php`),
+CSS ditulis sendiri di `public/css/app.css` (tanpa build step).
 
 ## Data terupdate setiap hari
 
@@ -69,7 +70,7 @@ manual.
   dibaca lewat `app/Data/Harian.php`.
 - **Gagal aman:** bila laman Logam Mulia tidak terjangkau, harga terakhir
   yang terverifikasi dipertahankan beserta tanggalnya dan kegagalan dicatat
-  di `status_pembaruan_terakhir` — angka tidak pernah dikarang.
+  di `status_pembaruan_terakhir` — nilai terakhir yang terverifikasi tetap ditampilkan beserta tanggalnya.
 - **Tanggal Hijriah** adalah perhitungan kalender tabular (hisab);
   penetapan resmi awal bulan mengikuti keputusan pemerintah/Kemenag.
 - **Profil lembaga** tidak berubah harian; ditinjau manual berkala dari
@@ -81,24 +82,23 @@ manual.
 Kartu dan profil lembaga menampilkan logo resmi masing-masing dari domain
 resmi lembaga (`app/Data/LogoLembaga.php`, URL terverifikasi hidup saat
 riset 30 Desember 2026), dengan fallback monogram otomatis bila logo belum
-terverifikasi atau gambar gagal dimuat. Logo dan nama lembaga adalah milik
-lembaga masing-masing, ditampilkan semata untuk identifikasi; portal ini
-independen dan bukan situs resmi lembaga mana pun.
+terverifikasi atau gambar gagal dimuat. Nama dan logo lembaga merupakan
+milik masing-masing lembaga dan ditampilkan untuk keperluan identifikasi.
 
 ## Struktur
 
 ```
-app/Data/Lembaga.php    Direktori lembaga nyata + fatwa DSN-MUI
+app/Data/Lembaga.php    Direktori lembaga + fatwa DSN-MUI
 app/Data/LogoLembaga.php URL logo resmi lembaga (domain resmi, terverifikasi)
 app/Data/Harian.php     Pembaca data harian (harga emas, tanggal, stempel)
 app/Data/harian.json    Data harian hasil pembaruan otomatis
 scripts/update-harian.py Skrip pembaruan data harian
 .github/workflows/update-harian.yml  Jadwal harian 07.30 WIB
 app/Http/Controllers/   Home, Lembaga, Zakat, Ziswaf, Keuangan, Pasar, Edukasi
-app/Models/User.php     Model user bawaan (untuk auth nanti)
+app/Models/User.php     Model akun pengguna
 bootstrap/app.php       Konfigurasi aplikasi Laravel 11
 config/                 Konfigurasi standar (app, database, session, cache, ...)
-database/               Migrasi users + seeder (placeholder)
+database/               Migrasi users + seeder
 public/                 index.php, css/app.css
 resources/views/        Blade: layouts/app, home, zakat/, ziswaf/, keuangan/, pasar/, edukasi/
 routes/web.php          Semua route web
@@ -121,7 +121,7 @@ php artisan serve
 Buka http://localhost:8000
 
 Aplikasi saat ini tidak membutuhkan database untuk halaman-halamannya
-(data lembaga statis terverifikasi, session cookie, cache array). Migrasi users tersedia
+(data lembaga terverifikasi, session cookie, cache array). Migrasi users tersedia
 bila nanti auth diaktifkan:
 
 ```bash
@@ -200,7 +200,7 @@ database eksternal gratis. Langkah persisnya (sekali saja, oleh pemilik akun):
 ## Langkah Berikutnya
 
 1. **Database eksternal** (Neon/Supabase/MySQL cloud) + model & migrasi untuk
-   program ZISWAF, produk, UMKM, artikel (melengkapi data lembaga statis).
+   program ZISWAF, produk, UMKM, artikel (melengkapi data lembaga).
 2. **Autentikasi** (Laravel Breeze/Fortify) untuk muzakki, UMKM, dan admin.
 3. **Pembayaran** zakat/infaq/wakaf via payment gateway syariah/umum
    (mis. Midtrans/Xendit) + pencatatan transaksi dan laporan penyaluran.
