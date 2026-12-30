@@ -1,6 +1,8 @@
 <?php
 namespace App\Http\Controllers;
 
+use App\Data\Lembaga;
+
 class EdukasiController extends Controller
 {
     public function index()
@@ -8,6 +10,7 @@ class EdukasiController extends Controller
         return view('edukasi.index', [
             'artikel' => $this->artikel(),
             'glosarium' => $this->glosarium(),
+            'fatwa' => Lembaga::fatwa(),
         ]);
     }
 
@@ -33,10 +36,10 @@ class EdukasiController extends Controller
                 'Keduanya dilarang karena menimbulkan perselisihan dan memakan harta orang lain secara batil. Akad syariah menuntut objek jelas, harga jelas, dan risiko yang wajar.',
             ]],
             ['slug' => 'akad-akad-syariah', 'judul' => 'Mengenal Akad-Akad Syariah', 'ringkasan' => 'Murabahah, mudharabah, musyarakah, ijarah, wadiah, dan wakalah.', 'isi' => [
-                'Murabahah: jual beli dengan harga pokok dan margin keuntungan yang dinyatakan terbuka dan disepakati di awal.',
-                'Mudharabah: kerja sama pemilik modal (shahibul mal) dan pengelola (mudharib), keuntungan dibagi sesuai nisbah, kerugian finansial ditanggung pemilik modal selama bukan karena kelalaian pengelola.',
-                'Musyarakah: kemitraan di mana semua pihak menyertakan modal, keuntungan dan kerugian dibagi sesuai kesepakatan/proporsi modal.',
-                'Ijarah: sewa atas manfaat barang atau jasa dengan ujrah (upah/sewa) yang jelas. Wadiah: titipan. Wakalah: perwakilan untuk melakukan suatu urusan.',
+                'Murabahah (Fatwa DSN-MUI No. 04/DSN-MUI/IV/2000): jual beli dengan harga pokok dan margin keuntungan yang dinyatakan terbuka dan disepakati di awal.',
+                'Mudharabah (Fatwa DSN-MUI No. 07/DSN-MUI/IV/2000): kerja sama pemilik modal (shahibul mal) dan pengelola (mudharib), keuntungan dibagi sesuai nisbah, kerugian finansial ditanggung pemilik modal selama bukan karena kelalaian pengelola.',
+                'Musyarakah (Fatwa DSN-MUI No. 08/DSN-MUI/IV/2000): kemitraan di mana semua pihak menyertakan modal, keuntungan dan kerugian dibagi sesuai kesepakatan/proporsi modal.',
+                'Ijarah (Fatwa DSN-MUI No. 09/DSN-MUI/IV/2000): sewa atas manfaat barang atau jasa dengan ujrah (upah/sewa) yang jelas. Wadiah: titipan. Wakalah: perwakilan untuk melakukan suatu urusan.',
             ]],
             ['slug' => 'zakat-infaq-sedekah-wakaf', 'judul' => 'Zakat, Infaq, Sedekah, dan Wakaf', 'ringkasan' => 'Instrumen distribusi kekayaan dalam ekonomi Islam.', 'isi' => [
                 'Zakat adalah kewajiban mengeluarkan sebagian harta tertentu (2,5% untuk zakat mal) bila mencapai nisab dan haul, disalurkan kepada delapan golongan mustahik.',

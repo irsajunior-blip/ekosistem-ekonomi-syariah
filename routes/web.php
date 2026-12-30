@@ -1,6 +1,7 @@
 <?php
 use App\Http\Controllers\EdukasiController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LembagaController;
 use App\Http\Controllers\KeuanganController;
 use App\Http\Controllers\PasarController;
 use App\Http\Controllers\ZakatController;
@@ -21,3 +22,6 @@ Route::get('/pasar-halal-umkm', [PasarController::class, 'index'])->name('pasar.
 
 Route::get('/edukasi', [EdukasiController::class, 'index'])->name('edukasi.index');
 Route::get('/edukasi/{slug}', [EdukasiController::class, 'show'])->name('edukasi.show');
+
+Route::get('/lembaga', [LembagaController::class, 'index'])->name('lembaga.index');
+Route::get('/lembaga/{slug}', [LembagaController::class, 'show'])->name('lembaga.show');

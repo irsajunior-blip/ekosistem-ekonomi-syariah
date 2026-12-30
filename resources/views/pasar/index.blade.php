@@ -2,29 +2,36 @@
 @section('title', 'Pasar Halal & UMKM — Ekosistem Ekonomi Syariah')
 @section('content')
 <h1 class="page-title">🛍️ Pasar Halal &amp; UMKM Syariah</h1>
-<p class="lead">Katalog produk halal dan direktori UMKM <strong>contoh (dummy)</strong>.</p>
+<p class="lead">Jaminan produk halal di Indonesia diselenggarakan BPJPH dengan fatwa halal MUI. Cek status halal produk dan daftarkan sertifikasi UMKM Anda melalui kanal resmi berikut.</p>
 
-<h2 class="section-title">Produk Halal Pilihan</h2>
 <section class="grid">
-    @foreach($produk as $p)
-        <article class="card">
-            <span class="badge">{{ $p['kategori'] }}</span>
-            <h3>{{ $p['nama'] }}</h3>
-            <p class="muted">oleh {{ $p['umkm'] }}</p>
-            <p class="price">Rp {{ number_format($p['harga'], 0, ',', '.') }}</p>
-        </article>
+    @foreach($lembaga as $l)
+        @include('partials.kartu-lembaga', ['l' => $l, 'kategoriList' => \App\Data\Lembaga::KATEGORI])
     @endforeach
 </section>
 
-<h2 class="section-title">Direktori UMKM Syariah</h2>
+<section class="panel">
+    <h2>Cara Cek Produk Halal</h2>
+    <ol class="steps">
+        <li>Buka situs resmi BPJPH dan cari menu <strong>Cek Produk Halal</strong>.</li>
+        <li>Isi nama produk, nama pelaku usaha, atau nomor sertifikat yang tertera di label Halal Indonesia.</li>
+        <li>Cocokkan hasil pencarian: nama produk, produsen, dan nomor sertifikat harus sama dengan kemasan.</li>
+    </ol>
+    <p><a class="btn btn-primary" href="https://bpjph.halal.go.id" target="_blank" rel="noopener">Cek di BPJPH ↗</a></p>
+    <p class="muted">Sertifikat halal berlaku sejak diterbitkan dan tetap berlaku sepanjang tidak ada perubahan komposisi bahan dan/atau proses produk halal (PP No. 42 Tahun 2024).</p>
+</section>
+
+<section class="panel">
+    <h2>Sertifikasi Halal untuk UMKM</h2>
+    <p>Pelaku usaha mendaftar sertifikasi halal melalui PTSP Halal BPJPH, termasuk jalur pernyataan mandiri (self declare) dan program Sertifikasi Halal Gratis (SEHATI) untuk usaha mikro dan kecil. Pemeriksaan produk dilakukan Lembaga Pemeriksa Halal seperti LPPOM MUI, dan status kehalalannya ditetapkan melalui fatwa halal MUI.</p>
+    <p><a class="btn btn-outline-dark" href="{{ route('lembaga.show', 'bpjph') }}">Profil BPJPH</a>
+    <a class="btn btn-outline-dark" href="{{ route('lembaga.show', 'lppom-mui') }}">Profil LPPOM MUI</a></p>
+</section>
+
+<h2 class="section-title">Lembaga Pendukung UMKM &amp; Industri Halal</h2>
 <section class="grid">
-    @foreach($umkm as $u)
-        <article class="card">
-            <span class="badge">{{ $u['bidang'] }}</span>
-            <h3>{{ $u['nama'] }}</h3>
-            <p class="muted">📍 {{ $u['lokasi'] }}</p>
-            <p>{{ $u['keterangan'] }}</p>
-        </article>
+    @foreach($pendukung as $l)
+        @include('partials.kartu-lembaga', ['l' => $l, 'kategoriList' => \App\Data\Lembaga::KATEGORI])
     @endforeach
 </section>
 @endsection

@@ -4,31 +4,39 @@ Aplikasi web **Laravel 11** untuk ekosistem ekonomi syariah yang holistik:
 keuangan syariah, zakat-infaq-sedekah-wakaf (ZISWAF), pasar halal, UMKM
 syariah, dan edukasi literasi — dalam Bahasa Indonesia.
 
-Disiapkan untuk di-deploy ke **Vercel** memakai runtime PHP komunitas
-[`vercel-php`](https://github.com/vercel-community/php). Belum terhubung ke
-GitHub/Vercel mana pun; kode ini siap di-push dan di-import.
+Live di **https://ekosistem-ekonomi-syariah.vercel.app**, di-deploy ke
+**Vercel** memakai runtime PHP komunitas
+[`vercel-php`](https://github.com/vercel-community/php) dari repo GitHub
+`irsajunior-blip/ekosistem-ekonomi-syariah` (push ke `main` auto-deploy).
 
-> **Catatan data:** seluruh angka, program, produk, dan direktori di aplikasi
-> ini adalah **data contoh (dummy)** yang ditulis statis di controller untuk
-> pengembangan tampilan dan logika. Bukan data lembaga nyata.
+> **Catatan data:** direktori berisi **lembaga nyata** ekosistem ekonomi
+> syariah Indonesia (MUI, DSN-MUI, KNEKS, OJK, Bank Indonesia, BSI, Bank
+> Muamalat, BMT Hasanah Ponorogo, Pegadaian Syariah, BAZNAS, Dompet Dhuafa,
+> Lazismu, BWI, BPJPH, LPPOM MUI, IDX Islamic, fintech syariah berizin OJK,
+> Takaful Keluarga, BPKH) yang dirangkum dari situs resmi masing-masing
+> lembaga dan regulasi terkait, diperiksa 30 Desember 2026, di
+> `app/Data/Lembaga.php`. Statistik, angka penggalangan, dan harga produk
+> yang berubah-ubah sengaja tidak ditampilkan. Situs ini portal informasi
+> independen, bukan situs resmi lembaga mana pun.
 
 ## Fitur / Modul
 
-1. **Beranda** (`/`) — ringkasan 5 pilar ekosistem + statistik contoh.
+1. **Beranda** (`/`) — pilar ekosistem + lembaga unggulan nyata.
 2. **Kalkulator Zakat** (`/kalkulator-zakat`) — zakat mal, zakat
    penghasilan/profesi, dan zakat perdagangan. Nisab setara **85 gram emas**,
    kadar **2,5%**, harga emas per gram bisa diubah pengguna. Perhitungan
    dilakukan di sisi server (POST).
-3. **ZISWAF** (`/ziswaf`) — program zakat, infaq, sedekah, dan wakaf
-   (termasuk wakaf uang) dengan progres penggalangan contoh.
-4. **Keuangan Syariah** (`/keuangan-syariah`) — katalog produk contoh
-   BMT/koperasi syariah dan bank syariah (murabahah, mudharabah, musyarakah,
-   ijarah, wadiah) + **simulasi angsuran murabahah** (harga pokok + margin,
-   uang muka, tenor) di sisi server.
-5. **Pasar Halal & UMKM** (`/pasar-halal-umkm`) — katalog produk halal contoh
-   dan direktori UMKM syariah contoh.
-6. **Edukasi & Literasi** (`/edukasi`, `/edukasi/{slug}`) — materi dasar
-   (riba, gharar & maysir, akad-akad, ZISWAF) dan glosarium istilah.
+3. **Direktori Lembaga** (`/lembaga`, `/lembaga/{slug}`) — pencarian dan
+   filter kategori lembaga nyata + halaman profil tiap lembaga.
+4. **ZISWAF** (`/ziswaf`) — BAZNAS, Dompet Dhuafa, Lazismu, dan BWI dengan
+   tautan kanal resmi (tanpa angka penggalangan).
+5. **Keuangan Syariah** (`/keuangan-syariah`) — bank syariah, BMT/koperasi,
+   gadai, fintech, asuransi, dan pasar modal syariah nyata +
+   **simulasi angsuran murabahah** di sisi server.
+6. **Pasar Halal & UMKM** (`/pasar-halal-umkm`) — BPJPH, LPPOM MUI, cara cek
+   produk halal, dan sertifikasi halal untuk UMKM.
+7. **Edukasi & Literasi** (`/edukasi`, `/edukasi/{slug}`) — materi dasar,
+   daftar fatwa DSN-MUI rujukan akad, dan glosarium istilah.
 
 Desain: hijau zamrud + aksen emas, responsif, CSS ditulis sendiri di
 `public/css/app.css` (tanpa build step, supaya deploy Vercel sederhana).
@@ -36,7 +44,8 @@ Desain: hijau zamrud + aksen emas, responsif, CSS ditulis sendiri di
 ## Struktur
 
 ```
-app/Http/Controllers/   Home, Zakat, Ziswaf, Keuangan, Pasar, Edukasi
+app/Data/Lembaga.php    Direktori lembaga nyata + fatwa DSN-MUI
+app/Http/Controllers/   Home, Lembaga, Zakat, Ziswaf, Keuangan, Pasar, Edukasi
 app/Models/User.php     Model user bawaan (untuk auth nanti)
 bootstrap/app.php       Konfigurasi aplikasi Laravel 11
 config/                 Konfigurasi standar (app, database, session, cache, ...)
@@ -63,7 +72,7 @@ php artisan serve
 Buka http://localhost:8000
 
 Aplikasi saat ini tidak membutuhkan database untuk halaman-halamannya
-(data contoh statis, session cookie, cache array). Migrasi users tersedia
+(data lembaga statis terverifikasi, session cookie, cache array). Migrasi users tersedia
 bila nanti auth diaktifkan:
 
 ```bash
@@ -119,7 +128,7 @@ Laravel-nya sama, tinggal pindah.
 ## Langkah Berikutnya
 
 1. **Database eksternal** (Neon/Supabase/MySQL cloud) + model & migrasi untuk
-   program ZISWAF, produk, UMKM, artikel (menggantikan data contoh statis).
+   program ZISWAF, produk, UMKM, artikel (melengkapi data lembaga statis).
 2. **Autentikasi** (Laravel Breeze/Fortify) untuk muzakki, UMKM, dan admin.
 3. **Pembayaran** zakat/infaq/wakaf via payment gateway syariah/umum
    (mis. Midtrans/Xendit) + pencatatan transaksi dan laporan penyaluran.

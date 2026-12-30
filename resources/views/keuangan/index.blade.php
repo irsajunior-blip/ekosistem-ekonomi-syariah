@@ -2,19 +2,15 @@
 @section('title', 'Keuangan Syariah — Ekosistem Ekonomi Syariah')
 @section('content')
 <h1 class="page-title">🏦 Keuangan Syariah</h1>
-<p class="lead">Katalog produk <strong>contoh (dummy)</strong> dari BMT/koperasi syariah dan bank syariah, bukan penawaran lembaga nyata.</p>
+<p class="lead">Bank syariah, BMT dan koperasi syariah, gadai syariah, fintech syariah, asuransi syariah, dan pasar modal syariah yang nyata dan berizin. Produk dan syarat terbaru cek langsung di situs resmi masing-masing lembaga.</p>
 <section class="grid">
-    @foreach($produk as $p)
-        <article class="card">
-            <span class="badge">{{ $p['akad'] }}</span>
-            <h3>{{ $p['produk'] }}</h3>
-            <p class="muted">{{ $p['lembaga'] }} · {{ $p['jenis'] }}</p>
-            <p>{{ $p['keterangan'] }}</p>
-        </article>
+    @foreach($lembaga as $l)
+        @include('partials.kartu-lembaga', ['l' => $l, 'kategoriList' => $kategoriList])
     @endforeach
 </section>
 
 <h2 class="section-title">Simulasi Angsuran Murabahah</h2>
+<p class="lead">Murabahah adalah jual beli dengan harga pokok dan margin dinyatakan terbuka, sesuai Fatwa DSN-MUI No. 04/DSN-MUI/IV/2000.</p>
 @if($errors->any())
     <div class="alert alert-error"><ul>@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>
 @endif
@@ -26,7 +22,6 @@
     <label>Tenor (bulan)<input type="number" name="tenor_bulan" min="1" max="360" required value="{{ $input['tenor_bulan'] ?? 12 }}"></label>
     <button class="btn btn-primary" type="submit">Simulasikan</button>
 </form>
-
 @if($simulasi)
     <section class="panel result">
         <h2>Hasil Simulasi Murabahah</h2>
@@ -38,7 +33,7 @@
             <tr><th>Sisa yang diangsur</th><td>Rp {{ number_format($simulasi['sisa'], 0, ',', '.') }}</td></tr>
             <tr><th>Angsuran per bulan ({{ $simulasi['tenor'] }} bulan, tetap)</th><td><strong>Rp {{ number_format($simulasi['angsuran'], 0, ',', '.') }}</strong></td></tr>
         </table>
-        <p class="muted">Dalam murabahah harga jual dan angsuran tetap sejak akad, tidak berubah mengikuti suku bunga.</p>
+        <p class="muted">Dalam murabahah harga jual dan angsuran tetap sejak akad, tidak berubah mengikuti suku bunga. Simulasi ini alat bantu, bukan penawaran lembaga.</p>
     </section>
 @endif
 @endsection

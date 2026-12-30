@@ -18,8 +18,8 @@
         </select>
     </label>
     <label>Harga emas per gram (Rp)
-        <input type="number" name="harga_emas" step="any" min="1" required value="{{ $input['harga_emas'] ?? 1400000 }}">
-        <small>Asumsi awal Rp1.400.000/gram — silakan ubah mengikuti harga emas terkini.</small>
+        <input type="number" name="harga_emas" step="any" min="1" required value="{{ $input['harga_emas'] ?? 2414000 }}">
+        <small>Nilai awal Rp2.414.000/gram: harga dasar emas batangan Antam 1 gram pada 30 Desember 2026 menurut laman Logam Mulia. Harga emas berubah setiap hari, silakan ubah mengikuti harga terkini.</small>
     </label>
 
     <fieldset><legend>Zakat Mal</legend>
