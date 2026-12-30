@@ -35,16 +35,16 @@
 .dash-kartu{margin:0;display:flex;flex-direction:column}
 .dash-kartu h2{margin-bottom:4px}
 .dash-kartu .dash-aksi{margin-top:auto;padding-top:18px;display:flex;gap:12px;flex-wrap:wrap}
-.dash-angka-besar{font-size:3rem;font-weight:800;line-height:1;color:var(--zamrud-900)}
+.dash-angka-besar{font-size:3rem;font-weight:800;line-height:1;color:var(--biru-900)}
 .dash-angka-besar small{font-size:1.05rem;font-weight:700;color:var(--muted)}
 .dash-skor-baris{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:14px 0 6px}
-.dash-progress{height:10px;border-radius:5px;background:var(--zamrud-100);overflow:hidden;margin:14px 0 8px}
-.dash-progress>span{display:block;height:100%;border-radius:5px;background:var(--zamrud-700)}
+.dash-progress{height:10px;border-radius:5px;background:var(--biru-100);overflow:hidden;margin:14px 0 8px}
+.dash-progress>span{display:block;height:100%;border-radius:5px;background:var(--biru-700)}
 .dash-rincian{margin:14px 0 0;padding:0;list-style:none}
 .dash-rincian li{display:flex;justify-content:space-between;gap:18px;padding:9px 0;border-bottom:1px dashed var(--garis)}
 .dash-rincian li:last-child{border-bottom:none}
 .dash-rincian span{color:var(--muted)}
-.dash-rincian strong{text-align:right;color:var(--zamrud-950);overflow-wrap:break-word}
+.dash-rincian strong{text-align:right;color:var(--biru-950);overflow-wrap:break-word}
 .dash-kosong{color:var(--tinta-2);margin:10px 0 0}
 .dash-quick{grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}
 .dash-quick .quick-card{padding:22px}
@@ -52,7 +52,7 @@
 .dash-quick h3{font-size:1.05rem;margin-bottom:5px}
 .dash-quick p{font-size:.94rem}
 .dash-status{display:flex;gap:12px;align-items:flex-start;margin:0}
-.dash-status-dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--emas-500);margin-top:8px}
+.dash-status-dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--aksen-500);margin-top:8px}
 .dash-bawah{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 @media (min-width:860px){.dash-grid-2{grid-template-columns:1fr 1fr}}
 </style>

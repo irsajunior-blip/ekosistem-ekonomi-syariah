@@ -10,17 +10,17 @@
 .fb-pertanyaan{font-weight:600;color:var(--tinta-2);margin:0;overflow-wrap:break-word}
 .fb-opsi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .form label.fb-opsi{display:flex;align-items:flex-start;gap:10px;height:100%;
-  padding:14px 16px;border:1px solid #bfb49c;border-radius:var(--radius-sm);
-  background:#fffefb;font-weight:600;cursor:pointer;
+  padding:14px 16px;border:1px solid #b9cbdd;border-radius:var(--radius-sm);
+  background:#ffffff;font-weight:600;cursor:pointer;
   transition:border-color .15s ease,background .15s ease,box-shadow .15s ease}
-.form label.fb-opsi:hover{border-color:var(--emas-500)}
-.form label.fb-opsi:focus-within{border-color:var(--emas-500);
-  box-shadow:0 0 0 3px rgba(176,138,60,.22)}
+.form label.fb-opsi:hover{border-color:var(--aksen-500)}
+.form label.fb-opsi:focus-within{border-color:var(--aksen-500);
+  box-shadow:0 0 0 3px rgba(20,107,168,.22)}
 .form label.fb-opsi span{min-width:0;overflow-wrap:break-word}
-.form label.fb-opsi:has(input:checked){border-color:var(--zamrud-700);
-  background:var(--zamrud-50);box-shadow:0 0 0 3px rgba(5,150,105,.18)}
+.form label.fb-opsi:has(input:checked){border-color:var(--biru-700);
+  background:var(--biru-50);box-shadow:0 0 0 3px rgba(29,116,194,.16)}
 .form label.fb-opsi input[type=radio]{width:20px;height:20px;flex:none;margin-top:2px;
-  accent-color:var(--zamrud-700)}
+  accent-color:var(--biru-700)}
 @media (max-width:640px){
   .fb-opsi-grid{grid-template-columns:1fr}
 }
@@ -29,16 +29,16 @@
 .fb-skor-head{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
 .fb-skor-angka{display:flex;align-items:baseline;gap:4px;flex:none;
   padding:18px 24px;border-radius:var(--radius);color:#fff;
-  background:var(--zamrud-950);
+  background:var(--biru-950);
   box-shadow:var(--bayang)}
-.fb-skor-angka strong{font-size:3rem;line-height:1;font-weight:800;color:var(--emas-300)}
-.fb-skor-angka span{font-weight:700;color:#cfe9da}
+.fb-skor-angka strong{font-size:3rem;line-height:1;font-weight:800;color:var(--aksen-300)}
+.fb-skor-angka span{font-weight:700;color:#d3e5f5}
 .fb-skor-head>div:last-child{flex:1 1 260px;min-width:min(260px,100%)}
 .fb-skor-head p{margin:0;color:var(--tinta-2)}
-.fb-bar{height:10px;border-radius:5px;background:var(--zamrud-100);
+.fb-bar{height:10px;border-radius:5px;background:var(--biru-100);
   overflow:hidden;margin:6px 0 12px}
 .fb-bar span{display:block;height:100%;border-radius:5px;
-  background:var(--zamrud-700)}
+  background:var(--biru-700)}
 
 /* Tabel perbandingan simulasi dan rincian skor: aman di layar HP */
 .fb-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0;
@@ -53,30 +53,30 @@
 .fb-chip-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .fb-chip{display:inline-flex;align-items:center;min-height:48px;max-width:100%;
   overflow-wrap:anywhere;text-align:left;line-height:1.35;
-  padding:10px 16px;border:1px solid #bfb49c;border-radius:8px;
-  background:#fff;color:var(--zamrud-900);font-weight:700;font-size:.95rem;
+  padding:10px 16px;border:1px solid #b9cbdd;border-radius:8px;
+  background:#fff;color:var(--biru-900);font-weight:700;font-size:.95rem;
   transition:border-color .15s ease,background .15s ease,transform .15s ease}
-.fb-chip:hover{border-color:var(--emas-500);background:var(--emas-50);
+.fb-chip:hover{border-color:var(--aksen-500);background:var(--aksen-50);
   text-decoration:none;transform:translateY(-1px)}
 
 /* Skor & Simulasi: kotak teks siap salin (WhatsApp) */
-.fb-copy-box{margin-top:18px;padding:16px;border:1.5px dashed #c9d8ce;
-  border-radius:var(--radius-sm);background:var(--zamrud-50)}
+.fb-copy-box{margin-top:18px;padding:16px;border:1.5px dashed #c9d9e8;
+  border-radius:var(--radius-sm);background:var(--biru-50)}
 .fb-copy-box h3{margin:0 0 8px;font-size:1rem}
 .fb-copy-text{width:100%;max-width:100%;min-height:120px;padding:12px 14px;font:inherit;
   font-size:.95rem;line-height:1.55;color:var(--tinta-2);background:#fff;
-  border:1.5px solid #c9d8ce;border-radius:var(--radius-sm);resize:vertical}
+  border:1.5px solid #c9d9e8;border-radius:var(--radius-sm);resize:vertical}
 .fb-copy-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
-.fb-copy-status{font-weight:700;color:var(--zamrud-700);font-size:.92rem}
-.fb-copy-text:focus{outline:none;border-color:var(--emas-500);
-  box-shadow:0 0 0 3px rgba(176,138,60,.22)}
+.fb-copy-status{font-weight:700;color:var(--biru-700);font-size:.92rem}
+.fb-copy-text:focus{outline:none;border-color:var(--aksen-500);
+  box-shadow:0 0 0 3px rgba(20,107,168,.22)}
 
 /* Skor: target 30/90 hari, langkah konkret, riwayat & perkembangan */
-.fb-target-skor{font-size:1.6rem;font-weight:800;color:var(--zamrud-900);margin:4px 0}
+.fb-target-skor{font-size:1.6rem;font-weight:800;color:var(--biru-900);margin:4px 0}
 .fb-langkah-list{margin:10px 0;padding-left:20px;color:var(--tinta-2)}
 .fb-langkah-list li{margin-bottom:6px;overflow-wrap:break-word}
 .fb-trend{font-weight:800}
-.fb-trend-naik{color:var(--zamrud-700)}
+.fb-trend-naik{color:var(--biru-700)}
 .fb-trend-turun{color:#b91c1c}
 .fb-trend-tetap{color:var(--muted)}
 .fb-riwayat-list{margin:8px 0;padding-left:20px;color:var(--tinta-2)}
@@ -99,16 +99,16 @@
 .fb-jejak-hasil{display:flex;gap:10px;flex-wrap:wrap;align-items:center;
   justify-content:space-between;margin:14px 0 4px}
 .fb-jejak-hasil p{margin:0}
-.fb-jejak-reset{font-weight:800;color:var(--zamrud-700)}
+.fb-jejak-reset{font-weight:800;color:var(--biru-700)}
 .fb-jejak-kartu h3 a{color:inherit}
-.fb-jejak-kartu h3 a:hover{color:var(--zamrud-700);text-decoration:none}
+.fb-jejak-kartu h3 a:hover{color:var(--biru-700);text-decoration:none}
 .fb-jejak-meta{display:grid;gap:12px;margin:18px 0}
-.fb-jejak-meta dt{font-weight:800;color:var(--zamrud-950);font-size:.92rem;
+.fb-jejak-meta dt{font-weight:800;color:var(--biru-950);font-size:.92rem;
   letter-spacing:.02em;text-transform:uppercase}
 .fb-jejak-meta dd{margin:2px 0 0;color:var(--tinta-2);overflow-wrap:break-word}
 .fb-jejak-badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
 .fb-jejak-kembali{display:inline-flex;align-items:center;gap:6px;min-height:48px;
-  padding:8px 0;font-weight:800;color:var(--zamrud-700);margin-bottom:8px}
+  padding:8px 0;font-weight:800;color:var(--biru-700);margin-bottom:8px}
 @media (max-width:640px){
   .fb-jejak-filter-aksi .btn{flex:1 1 auto}
   .fb-jejak-hasil{flex-direction:column;align-items:flex-start}
@@ -117,10 +117,10 @@
 /* Radar: kartu angka ringkasan hari ini di panel terang */
 .fb-stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
   gap:12px;margin-top:1rem}
-.fb-stat{background:#fffdf8;border:1px solid var(--garis);border-top:3px solid var(--zamrud-800);
+.fb-stat{background:#ffffff;border:1px solid var(--garis);border-top:3px solid var(--biru-800);
   border-radius:10px;padding:16px 18px}
 .fb-stat b{display:block;font-size:1.3rem;line-height:1.25;
-  color:var(--zamrud-900);overflow-wrap:anywhere}
+  color:var(--biru-900);overflow-wrap:anywhere}
 .fb-stat span{color:var(--tinta-2);font-size:.9rem}
 @media (max-width:640px){
   .fb-stat-grid{grid-template-columns:1fr 1fr}
@@ -135,14 +135,14 @@
 
 /* Radar: tautan materi edukasi terkait pada kartu arsip */
 .fb-materi-terkait{font-size:.94rem;color:var(--tinta-2)}
-.fb-materi-terkait a{font-weight:700;color:var(--zamrud-700)}
+.fb-materi-terkait a{font-weight:700;color:var(--biru-700)}
 
 /* Tanya Syariah: riwayat pertanyaan sesi */
 .fb-riwayat{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
 .fb-riwayat a{display:flex;align-items:center;min-height:48px;overflow-wrap:anywhere;
-  padding:10px 16px;border:1.5px solid #c9d8ce;border-radius:var(--radius-sm);
-  background:#fff;color:var(--zamrud-900);font-weight:600;
+  padding:10px 16px;border:1.5px solid #c9d9e8;border-radius:var(--radius-sm);
+  background:#fff;color:var(--biru-900);font-weight:600;
   transition:border-color .15s ease,background .15s ease}
-.fb-riwayat a:hover{border-color:var(--emas-500);background:var(--emas-50);
+.fb-riwayat a:hover{border-color:var(--aksen-500);background:var(--aksen-50);
   text-decoration:none}
 </style>

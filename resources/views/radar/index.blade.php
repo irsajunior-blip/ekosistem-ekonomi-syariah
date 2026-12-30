@@ -54,7 +54,7 @@
     </div>
     <p class="muted">Sumber harga emas: <a href="{{ \App\Data\Harian::sumberEmas()['url'] }}" target="_blank" rel="noopener">{{ \App\Data\Harian::sumberEmas()['nama'] }}</a>. Pendapat ulama tentang zakat penghasilan (zakat profesi) beragam; untuk kepastian personal, konsultasikan dengan amil zakat atau ustaz setempat.</p>
     <div class="fb-aksi">
-        <a class="btn btn-gold" href="{{ route('zakat.index') }}">Hitung Zakat dengan Nisab Hari Ini</a>
+        <a class="btn btn-aksen" href="{{ route('zakat.index') }}">Hitung Zakat dengan Nisab Hari Ini</a>
         <a class="btn btn-outline-dark" href="{{ route('edukasi.show', 'zakat') }}">Pelajari Materi Zakat</a>
     </div>
 </section>

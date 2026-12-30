@@ -1,4 +1,4 @@
-{{-- Ikon garis orisinal (SVG inline, hijau zamrud + aksen emas).
+{{-- Ikon garis orisinal (SVG inline, biru tua + aksen biru muda).
      Pemakaian: @include('partials.ikon', ['nama' => 'keuangan'])
      Nama tersedia: keuangan, ziswaf, pasar, lembaga, edukasi,
      kalkulator, beranda, akun, kembali. Warna mengikuti color elemen induk. --}}

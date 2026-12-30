@@ -1,7 +1,7 @@
 {{-- Logo resmi lembaga dari domain resminya, dengan fallback monogram
      otomatis bila logo belum terverifikasi atau gambar gagal dimuat. --}}
 <div class="logo-lembaga logo-{{ $l['slug'] }} {{ ($besar ?? false) ? 'logo-lembaga-lg' : '' }} {{ empty($l['logo']) ? 'tanpa-logo' : '' }}"
-     @if(!empty($l['logo_gelap'])) style="background:var(--zamrud-900)" @endif>
+     @if(!empty($l['logo_gelap'])) style="background:var(--biru-900)" @endif>
     @if(!empty($l['logo']))
         <img src="{{ $l['logo'] }}" alt="Logo {{ $l['singkatan'] }}" loading="eager" decoding="async" referrerpolicy="no-referrer"
              onerror="this.remove();this.parentElement.classList.add('tanpa-logo')"
