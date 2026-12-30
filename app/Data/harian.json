@@ -1,0 +1,27 @@
+{
+  "diperbarui_pada": "2026-12-30T22:40:43+07:00",
+  "diperbarui_teks": "Rabu, 30 Desember 2026 pukul 22.40 WIB",
+  "tanggal_masehi": "Rabu, 30 Desember 2026",
+  "tanggal_hijriah": {
+    "hari": 20,
+    "bulan": 7,
+    "nama_bulan": "Rajab",
+    "tahun": 1448,
+    "teks": "20 Rajab 1448 H",
+    "catatan": "Perhitungan kalender Hijriah (hisab tabular); penetapan resmi awal bulan mengikuti keputusan pemerintah/Kementerian Agama."
+  },
+  "harga_emas": {
+    "harga_per_gram": 2414000,
+    "satuan": "Rp/gram (harga dasar emas batangan Antam 1 gram, belum termasuk pajak)",
+    "sumber": "Logam Mulia — PT Aneka Tambang Tbk (Antam)",
+    "sumber_url": "https://www.logammulia.com/id/harga-emas-hari-ini",
+    "tanggal_harga": "2026-12-30",
+    "tanggal_harga_teks": "Rabu, 30 Desember 2026"
+  },
+  "status_pembaruan_terakhir": {
+    "harga_emas": "gagal: Laman Logam Mulia tidak terjangkau: HTTP Error 503: Service Unavailable",
+    "dijalankan_oleh": "GitHub Actions terjadwal harian (scripts/update-harian.py)"
+  },
+  "jadwal": "Otomatis setiap hari pukul 07.30 WIB melalui GitHub Actions; commit hasilnya memicu auto-deploy Vercel.",
+  "peninjauan_lembaga": "Profil lembaga ditinjau manual berkala dari situs resmi masing-masing; tanggal pemeriksaan terakhir tercantum per lembaga."
+}

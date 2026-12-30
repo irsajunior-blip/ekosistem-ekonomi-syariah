@@ -46,14 +46,54 @@ Logo orisinal `public/logo.svg` (kubah/arch emas + bintang delapan sudut di
 atas fondasi, hijau zamrud + emas) dipakai di header, hero, halaman
 masuk/daftar, footer, dan favicon `public/favicon.svg`.
 
-Desain: hijau zamrud + aksen emas, responsif mobile-first dengan navigasi
-bawah di HP, CSS ditulis sendiri di
-`public/css/app.css` (tanpa build step, supaya deploy Vercel sederhana).
+Desain v4 (rombak total): hijau zamrud + emas premium, hero bergradasi
+dengan statistik data harian, strip data harian di bawah header, strip logo
+lembaga di beranda, kartu lembaga berlogo resmi, navigasi bawah melayang di
+HP, CSS ditulis sendiri di `public/css/app.css` (tanpa build step).
+
+## Data terupdate setiap hari
+
+Vital: data yang berubah harian **diperbarui otomatis setiap hari**, bukan
+manual.
+
+- **Mekanisme:** GitHub Actions terjadwal
+  (`.github/workflows/update-harian.yml`, cron 00.30 UTC = **07.30 WIB**)
+  menjalankan `scripts/update-harian.py`, lalu commit hasilnya ke `main`
+  sehingga Vercel auto-deploy. Bisa juga dijalankan manual dari tab Actions
+  (workflow_dispatch) atau lokal: `python3 scripts/update-harian.py`.
+- **Yang diperbarui:** harga dasar emas batangan Antam 1 gram dari laman
+  resmi [Logam Mulia](https://www.logammulia.com/id/harga-emas-hari-ini)
+  (nilai awal kalkulator zakat), tanggal Masehi + Hijriah hari berjalan,
+  dan stempel "data diperbarui terakhir" yang tampil di strip atas web,
+  hero beranda, dan footer. Hasilnya tersimpan di `app/Data/harian.json`,
+  dibaca lewat `app/Data/Harian.php`.
+- **Gagal aman:** bila laman Logam Mulia tidak terjangkau, harga terakhir
+  yang terverifikasi dipertahankan beserta tanggalnya dan kegagalan dicatat
+  di `status_pembaruan_terakhir` — angka tidak pernah dikarang.
+- **Tanggal Hijriah** adalah perhitungan kalender tabular (hisab);
+  penetapan resmi awal bulan mengikuti keputusan pemerintah/Kemenag.
+- **Profil lembaga** tidak berubah harian; ditinjau manual berkala dari
+  situs resmi masing-masing, tanggal pemeriksaan terakhir tercantum per
+  lembaga (`diperiksa` di `app/Data/Lembaga.php`).
+
+## Logo lembaga
+
+Kartu dan profil lembaga menampilkan logo resmi masing-masing dari domain
+resmi lembaga (`app/Data/LogoLembaga.php`, URL terverifikasi hidup saat
+riset 30 Desember 2026), dengan fallback monogram otomatis bila logo belum
+terverifikasi atau gambar gagal dimuat. Logo dan nama lembaga adalah milik
+lembaga masing-masing, ditampilkan semata untuk identifikasi; portal ini
+independen dan bukan situs resmi lembaga mana pun.
 
 ## Struktur
 
 ```
 app/Data/Lembaga.php    Direktori lembaga nyata + fatwa DSN-MUI
+app/Data/LogoLembaga.php URL logo resmi lembaga (domain resmi, terverifikasi)
+app/Data/Harian.php     Pembaca data harian (harga emas, tanggal, stempel)
+app/Data/harian.json    Data harian hasil pembaruan otomatis
+scripts/update-harian.py Skrip pembaruan data harian
+.github/workflows/update-harian.yml  Jadwal harian 07.30 WIB
 app/Http/Controllers/   Home, Lembaga, Zakat, Ziswaf, Keuangan, Pasar, Edukasi
 app/Models/User.php     Model user bawaan (untuk auth nanti)
 bootstrap/app.php       Konfigurasi aplikasi Laravel 11

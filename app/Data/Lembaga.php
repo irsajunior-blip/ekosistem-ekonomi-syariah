@@ -9,7 +9,12 @@ namespace App\Data;
  * dicantumkan: nama resmi, peran, layanan/produk nyata, dan tautan resmi.
  * Statistik, angka penggalangan, dan progres program TIDAK ditampilkan
  * karena berubah-ubah dan harus dicek langsung di situs resmi lembaga.
- * Data diperiksa pada 30 Desember 2026.
+ * Data diperiksa pada 30 Desember 2026 dan ditinjau manual berkala;
+ * tanggal pemeriksaan terakhir tercantum per lembaga ('diperiksa').
+ * Logo resmi tiap lembaga ada di LogoLembaga (URL dari domain resmi
+ * lembaga, terverifikasi hidup); lembaga tanpa logo terverifikasi
+ * ditampilkan dengan monogram. Harga emas dan tanggal yang berubah
+ * setiap hari ada di Harian (diperbarui otomatis harian).
  */
 class Lembaga
 {
@@ -28,6 +33,17 @@ class Lembaga
     ];
 
     public static function all(): array
+    {
+        $logo = LogoLembaga::all();
+        return array_map(function (array $l) use ($logo) {
+            $l['logo'] = $logo[$l['slug']]['url'] ?? null;
+            $l['logo_gelap'] = $logo[$l['slug']]['gelap'] ?? false;
+            $l['diperiksa'] = $l['diperiksa'] ?? self::TANGGAL_AKSES;
+            return $l;
+        }, self::daftar());
+    }
+
+    private static function daftar(): array
     {
         return [
             // ---------- Regulator & Fatwa ----------

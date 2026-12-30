@@ -10,7 +10,23 @@
         <a class="btn btn-gold" href="{{ route('lembaga.index') }}">Jelajahi {{ $totalLembaga }} Lembaga</a>
         <a class="btn btn-outline" href="{{ route('zakat.index') }}">Hitung Zakat</a>
     </div>
-    <p class="hero-note">Data lembaga diperiksa dari sumber resmi pada {{ $tanggalAkses }}.</p>
+    <div class="hero-stats">
+        <div class="hero-stat"><b>{{ $totalLembaga }} Lembaga</b><span>Nyata, dengan tautan situs resmi</span></div>
+        <div class="hero-stat"><b>{{ \App\Data\Harian::hargaEmasTeks() ?? '—' }}</b><span>Emas Antam 1 gram · {{ \App\Data\Harian::tanggalHargaTeks() }}</span></div>
+        <div class="hero-stat"><b>{{ \App\Data\Harian::tanggalHijriahTeks() ?? '—' }}</b><span>{{ \App\Data\Harian::tanggalMasehi() }}</span></div>
+        <div class="hero-stat"><b>Setiap Hari</b><span>Data diperbarui otomatis pukul 07.30 WIB</span></div>
+    </div>
+    <p class="hero-note">Data lembaga diperiksa dari sumber resmi, terakhir {{ $tanggalAkses }}. Harga emas dan tanggal diperbarui otomatis setiap hari.</p>
+</section>
+
+<h2 class="section-title">Lembaga dalam Ekosistem</h2>
+<section class="logo-strip">
+    @foreach(\App\Data\Lembaga::all() as $l)
+        <a href="{{ route('lembaga.show', $l['slug']) }}">
+            @include('partials.logo-lembaga', ['l' => $l])
+            <span>{{ $l['singkatan'] }}</span>
+        </a>
+    @endforeach
 </section>
 
 <h2 class="section-title">Pilar Ekosistem</h2>

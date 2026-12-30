@@ -8,9 +8,23 @@
     <meta name="theme-color" content="#04382a">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="apple-touch-icon" href="{{ asset('logo.svg') }}">
-    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=3' }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=4' }}">
 </head>
 <body>
+<div class="data-strip">
+    <div class="container">
+        <span class="dot" aria-hidden="true"></span>
+        @if(\App\Data\Harian::tanggalMasehi())
+            <span>{{ \App\Data\Harian::tanggalMasehi() }}@if(\App\Data\Harian::tanggalHijriahTeks()) · <b>{{ \App\Data\Harian::tanggalHijriahTeks() }}</b>@endif</span>
+        @endif
+        @if(\App\Data\Harian::hargaEmasTeks())
+            <span>Emas Antam 1 gram <b>{{ \App\Data\Harian::hargaEmasTeks() }}</b>@if(\App\Data\Harian::tanggalHargaTeks()) ({{ \App\Data\Harian::tanggalHargaTeks() }})@endif</span>
+        @endif
+        @if(\App\Data\Harian::diperbaruiTeks())
+            <span>Data diperbarui otomatis setiap hari · terakhir {{ \App\Data\Harian::diperbaruiTeks() }}</span>
+        @endif
+    </div>
+</div>
 <header class="site-header">
     <div class="container nav-wrap">
         <a class="brand" href="{{ route('home') }}" aria-label="Ekosistem Ekonomi Syariah — Beranda">
@@ -63,12 +77,16 @@
         </div>
         <div>
             <p><strong>Sumber data</strong></p>
-            <p class="muted">Profil lembaga dirangkum dari situs resmi masing-masing lembaga dan regulasi terkait, diperiksa 30 Desember 2026. Angka penggalangan, harga produk, dan statistik yang berubah-ubah sengaja tidak ditampilkan; cek langsung di situs resmi lembaga.</p>
+            <p class="muted">Harga emas Antam dan tanggal diperbarui otomatis setiap hari pukul 07.30 WIB dari <a href="{{ \App\Data\Harian::sumberEmas()['url'] }}" target="_blank" rel="noopener">Logam Mulia</a>@if(\App\Data\Harian::diperbaruiTeks()), terakhir {{ \App\Data\Harian::diperbaruiTeks() }}@endif. Profil lembaga dirangkum dari situs resmi masing-masing dan ditinjau berkala; tanggal pemeriksaan terakhir tercantum per lembaga. Angka penggalangan dan statistik yang berubah-ubah sengaja tidak ditampilkan; cek langsung di situs resmi lembaga.</p>
         </div>
         <div>
             <p><strong>Disclaimer</strong></p>
-            <p class="muted">Situs ini portal informasi independen, <strong>bukan situs resmi</strong> MUI, BSI, BAZNAS, BPJPH, OJK, atau lembaga lain yang ditampilkan, dan bukan nasihat keuangan atau fatwa. Transaksi dan donasi dilakukan langsung melalui kanal resmi lembaga.</p>
+            <p class="muted">Situs ini portal informasi independen, <strong>bukan situs resmi</strong> MUI, BSI, BAZNAS, BPJPH, OJK, atau lembaga lain yang ditampilkan, dan bukan nasihat keuangan atau fatwa. Logo dan nama lembaga yang tampil adalah milik lembaga masing-masing, ditampilkan semata untuk identifikasi. Transaksi dan donasi dilakukan langsung melalui kanal resmi lembaga.</p>
         </div>
+    </div>
+    <div class="container footer-bottom">
+        <span>© {{ date('Y') }} Ekosistem Ekonomi Syariah — portal informasi independen.</span>
+        <span>Data harian: harga emas Logam Mulia · tanggal Hijriah hisab tabular, penetapan resmi mengikuti pemerintah.</span>
     </div>
 </footer>
 <nav class="bottom-nav" aria-label="Navigasi bawah">
