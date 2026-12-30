@@ -51,7 +51,7 @@
     <p>Tidak ada entri terverifikasi yang cocok dengan pencarian Anda. Coba kata kunci atau wilayah lain, tampilkan kembali seluruh direktori, atau periksa langsung status halal produk di BPJPH.</p>
     <div class="fb-aksi">
         <a class="btn btn-primary" href="{{ route('umkm-halal.index') }}">Reset Filter dan Tampilkan Semua</a>
-        <a class="btn btn-outline-dark" href="https://bpjph.halal.go.id" target="_blank" rel="noopener">Cek Produk Halal di BPJPH @include('partials.ikon-panah', ['jenis' => 'keluar'])</a>
+        <a class="btn btn-outline-dark" href="https://bpjph.halal.go.id" target="_blank" rel="noopener">Cek Produk Halal di BPJPH</a>
     </div>
 </section>
 @endif

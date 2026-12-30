@@ -36,7 +36,7 @@
   <section class="auth-card" aria-labelledby="auth-judul">
     <div class="auth-top">
       <img class="auth-logo" src="{{ asset('logo.svg') }}" alt="Logo Ekosistem Ekonomi Syariah" width="64" height="64">
-      <a class="auth-back" href="{{ route('home') }}">@include('partials.ikon', ['nama' => 'kembali'])<span>Beranda</span></a>
+      <a class="auth-back" href="{{ route('home') }}"><span>Beranda</span></a>
     </div>
     <h1 id="auth-judul">Masuk ke Akun</h1>
     <p class="auth-sub">Selamat datang kembali. Masuk untuk membuka dashboard pribadi dan melanjutkan perjalanan ekonomi syariah Anda.</p>

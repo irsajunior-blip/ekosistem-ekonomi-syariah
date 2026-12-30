@@ -78,11 +78,7 @@ main:focus{outline:none}
 .breadcrumb [aria-current="page"]{font-weight:800;color:var(--tinta);
   overflow-wrap:anywhere}
 .breadcrumb-pemisah{color:var(--muted);display:inline-flex;align-items:center}
-.ikon-panah{width:16px;height:16px;flex:0 0 auto;vertical-align:-3px}
-.ikon-chevron{width:13px;height:13px}
-a .ikon-panah{transition:transform .18s ease}
-a:hover .ikon-panah{transform:translateX(2px)}
-.site-header{position:sticky;top:0;z-index:50;color:#fff;
+a a:hover .site-header{position:sticky;top:0;z-index:50;color:#fff;
   background:linear-gradient(120deg,var(--zamrud-950),var(--zamrud-900) 55%,var(--zamrud-800));
   box-shadow:0 6px 24px -10px rgba(6,40,29,.55)}
 .nav-wrap{display:flex;align-items:center;gap:18px;padding:10px 0;flex-wrap:wrap}

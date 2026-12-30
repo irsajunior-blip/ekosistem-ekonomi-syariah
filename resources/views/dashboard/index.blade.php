@@ -186,7 +186,7 @@
       @endforeach
     </table>
     </div>
-    <p style="margin:18px 0 0"><a class="card-link" href="{{ route('zakat.index') }}">Hitung zakat baru @include('partials.ikon-panah', ['jenis' => 'kanan'])</a></p>
+    <p style="margin:18px 0 0"><a class="card-link" href="{{ route('zakat.index') }}">Hitung zakat baru</a></p>
   @endif
 </section>
 

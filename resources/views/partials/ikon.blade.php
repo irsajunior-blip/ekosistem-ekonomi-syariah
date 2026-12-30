@@ -56,11 +56,6 @@
         <circle cx="12" cy="8" r="3.7"/>
         <path d="M4.8 20.4c1.5-3.3 4.1-5 7.2-5s5.7 1.7 7.2 5"/>
         @break
-    @case('kembali')
-        {{-- Panah kembali ke kiri --}}
-        <path d="M20 12H5"/>
-        <path class="emas" d="m11 5.5-6.5 6.5 6.5 6.5"/>
-        @break
     @default
         {{-- Bintang delapan sudut --}}
         <path d="M12 3l1.8 4.7L18.5 6l-1.7 4.7L21.5 12l-4.7 1.3L18.5 18l-4.7-1.7L12 21l-1.8-4.7L5.5 18l1.7-4.7L2.5 12l4.7-1.3L5.5 6l4.7 1.7L12 3Z"/>

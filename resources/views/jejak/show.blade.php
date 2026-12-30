@@ -30,7 +30,7 @@
         @if(!empty($entri['url']))
             <div>
                 <dt>Kanal Resmi</dt>
-                <dd><a href="{{ $entri['url'] }}" target="_blank" rel="noopener" referrerpolicy="no-referrer">{{ $entri['url'] }} @include('partials.ikon-panah', ['jenis' => 'keluar'])</a></dd>
+                <dd><a href="{{ $entri['url'] }}" target="_blank" rel="noopener" referrerpolicy="no-referrer">{{ $entri['url'] }}</a></dd>
             </div>
         @endif
         <div>
@@ -38,7 +38,7 @@
             <dd>
                 {{ $entri['sumber'] }} · ditinjau {{ $entri['diperiksa'] }}
                 @if(!empty($entri['sumber_url']))
-                    <br><a href="{{ $entri['sumber_url'] }}" target="_blank" rel="noopener" referrerpolicy="no-referrer">Buka sumber @include('partials.ikon-panah', ['jenis' => 'keluar'])</a>
+                    <br><a href="{{ $entri['sumber_url'] }}" target="_blank" rel="noopener" referrerpolicy="no-referrer">Buka sumber</a>
                 @endif
             </dd>
         </div>
@@ -66,7 +66,7 @@
                 <p class="muted">{{ $wilayahList[$e['wilayah']] ?? $e['wilayah'] }} · {{ $e['alamat'] }}</p>
                 <p>{{ $e['peran'] }}</p>
                 <div class="card-actions">
-                    <a class="btn btn-outline-dark" href="{{ route('jejak.show', $e['slug']) }}">Lihat profil @include('partials.ikon-panah', ['jenis' => 'kanan'])</a>
+                    <a class="btn btn-outline-dark" href="{{ route('jejak.show', $e['slug']) }}">Lihat profil</a>
                 </div>
             </article>
         @endforeach

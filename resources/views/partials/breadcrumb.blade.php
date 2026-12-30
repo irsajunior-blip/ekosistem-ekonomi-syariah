@@ -32,7 +32,7 @@
     <div class="breadcrumb-wrap">
         @if(!empty($kembali['url']))
             <a class="btn-kembali" href="{{ $kembali['url'] }}">
-                <span class="btn-kembali-ikon">@include('partials.ikon', ['nama' => 'kembali'])</span>
+                
                 <span>{{ $kembali['label'] ?? 'Kembali' }}</span>
             </a>
         @endif
@@ -42,7 +42,7 @@
                     @foreach($jejak as $item)
                         <li>
                             @if(!$loop->first)
-                                <span class="breadcrumb-pemisah" aria-hidden="true">@include('partials.ikon-panah', ['jenis' => 'chevron'])</span>
+                                <span class="breadcrumb-pemisah" aria-hidden="true">/</span>
                             @endif
                             @if($loop->last)
                                 <span aria-current="page">{{ $item['label'] ?? '' }}</span>

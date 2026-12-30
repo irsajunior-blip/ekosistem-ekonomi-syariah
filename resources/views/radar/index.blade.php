@@ -110,7 +110,7 @@
                     </p>
                 @endif
                 <div class="card-actions">
-                    <a class="btn btn-outline-dark" href="{{ $item['url'] }}" target="_blank" rel="noopener">Baca di sumber resmi @include('partials.ikon-panah', ['jenis' => 'keluar'])</a>
+                    <a class="btn btn-outline-dark" href="{{ $item['url'] }}" target="_blank" rel="noopener">Baca di sumber resmi</a>
                 </div>
             </article>
         @endforeach
