@@ -114,6 +114,8 @@ Route::get('/diag-db-778899', function () {
         . "(SELECT count(*) FROM users WHERE member_no IS NULL) AS tanpa_nomor, "
         . "(SELECT string_agg(COALESCE(member_no::text,'null'), ',' ORDER BY id) FROM users) AS nomor"
     ));
+    $langkah('kunci_langsung', fn () => \Illuminate\Support\Facades\DB::selectOne('SELECT pg_try_advisory_xact_lock(CAST(? AS bigint)) AS kunci', [778899001]));
+    $langkah('kunci_pasangan', fn () => \Illuminate\Support\Facades\DB::selectOne('SELECT pg_try_advisory_xact_lock(778899, 1) AS kunci'));
     $langkah('transaksi', function () {
         return \Illuminate\Support\Facades\DB::transaction(function () {
             \Illuminate\Support\Facades\DB::select('SELECT pg_advisory_xact_lock(CAST(? AS bigint)) AS kunci', [778899001]);
