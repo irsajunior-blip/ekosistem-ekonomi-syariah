@@ -26,6 +26,7 @@ class DatabaseSetup
             return false;
         }
         try {
+            self::bersihkanTransaksiMenggantung();
             // Jalur cepat: satu query memastikan seluruh tabel/kolom
             // sudah ada dan semua akun sudah bernomor, tanpa belasan
             // query skema ke Neon pada setiap permintaan akun.
@@ -152,6 +153,30 @@ class DatabaseSetup
         } catch (\Throwable $e) {
             error_log('DatabaseSetup gagal: ' . get_class($e) . ': ' . $e->getMessage());
             return false;
+        }
+    }
+
+    /**
+     * Akhiri transaksi menggantung dari permintaan serverless yang
+     * terputus di tengah DDL/penomoran: sesi idle-in-transaction atau
+     * menunggu lock lebih dari 2 menit di basis data ini. Tanpa ini,
+     * lock tabel users membuat seluruh layanan akun timeout.
+     * Aplikasi ini tidak memiliki transaksi sah selama itu.
+     */
+    private static function bersihkanTransaksiMenggantung(): void
+    {
+        try {
+            if (DB::connection()->getDriverName() !== 'pgsql') {
+                return;
+            }
+            DB::select(
+                "SELECT pg_terminate_backend(pid) AS terminated FROM pg_stat_activity "
+                . "WHERE datname = current_database() AND pid <> pg_backend_pid() "
+                . "AND ((state = 'idle in transaction' AND xact_start < now() - interval '120 seconds') "
+                . "OR (state = 'active' AND wait_event_type = 'Lock' AND query_start < now() - interval '120 seconds'))"
+            );
+        } catch (\Throwable $e) {
+            error_log('DatabaseSetup bersihkan transaksi gagal: ' . $e->getMessage());
         }
     }
 
