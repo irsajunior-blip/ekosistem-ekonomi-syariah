@@ -25,12 +25,17 @@ class DatabaseSetup
         if (!DatabaseStatus::configured()) {
             return false;
         }
+        $diagMulai = microtime(true);
         try {
+            error_log('DIAG ensure mulai');
             self::bersihkanTransaksiMenggantung();
+            error_log('DIAG bersihkan selesai ' . round(microtime(true) - $diagMulai, 2));
             // Jalur cepat: satu query memastikan seluruh tabel/kolom
             // sudah ada dan semua akun sudah bernomor, tanpa belasan
             // query skema ke Neon pada setiap permintaan akun.
-            if (self::sudahLengkap()) {
+            $lengkap = self::sudahLengkap();
+            error_log('DIAG sudahLengkap=' . ($lengkap ? 'ya' : 'tidak') . ' ' . round(microtime(true) - $diagMulai, 2));
+            if ($lengkap) {
                 self::$sudah = true;
                 return true;
             }
