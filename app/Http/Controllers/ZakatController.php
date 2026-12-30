@@ -56,7 +56,7 @@ class ZakatController extends Controller
         ];
 
         // Simpan ke riwayat bila pengguna masuk dan database terhubung.
-        if ($request->user() && DatabaseSetup::ensure()) {
+        if ($request->user() && $request->user()->hasVerifiedEmail() && DatabaseSetup::ensure()) {
             try {
                 $request->user()->zakatCalculations()->create([
                     'jenis' => $hasil['jenis'],

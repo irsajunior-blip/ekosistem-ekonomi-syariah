@@ -117,7 +117,7 @@ class KalenderController extends Controller
             'disimpan_pada' => now()->translatedFormat('j F Y, H:i') . ' WIB',
         ]);
 
-        if ($request->user() && DatabaseSetup::ensure()) {
+        if ($request->user() && $request->user()->hasVerifiedEmail() && DatabaseSetup::ensure()) {
             try {
                 $request->user()->haulReminder()->updateOrCreate([], [
                     'tanggal_mulai' => $mulai->format('Y-m-d'),

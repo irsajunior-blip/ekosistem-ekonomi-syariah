@@ -344,7 +344,7 @@ class SkorController extends Controller
             'kategori' => $kategori,
             'dihitung_pada' => $dihitungPada,
         ]);
-        if ($request->user() && DatabaseSetup::ensure()) {
+        if ($request->user() && $request->user()->hasVerifiedEmail() && DatabaseSetup::ensure()) {
             try {
                 $request->user()->readinessScores()->create([
                     'skor' => $skor, 'kategori' => $kategori, 'jawaban' => $jawaban,

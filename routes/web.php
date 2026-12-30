@@ -44,7 +44,18 @@ Route::middleware('guest')->group(function () {
     Route::post('/daftar', [AuthController::class, 'register']);
 });
 Route::post('/keluar', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
-Route::get('/dashboard', [DashboardController::class, 'index'])->middleware('auth')->name('dashboard');
+// Verifikasi email: akun belum terverifikasi hanya dapat membuka halaman
+// ini, mengganti email, mengirim ulang tautan, keluar, atau menghapus akun.
+Route::middleware('auth')->group(function () {
+    Route::get('/verifikasi-email', [AuthController::class, 'verificationNotice'])->name('verification.notice');
+    Route::get('/verifikasi-email/{id}/{hash}', [AuthController::class, 'verify'])
+        ->middleware('signed')->name('verification.verify');
+    Route::post('/verifikasi-email/kirim-ulang', [AuthController::class, 'resendVerification'])
+        ->name('verification.resend');
+    Route::post('/verifikasi-email/ganti-email', [AuthController::class, 'changeEmail'])
+        ->name('verification.change-email');
+});
+Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard');
 Route::post('/dashboard/hapus-akun', [AuthController::class, 'destroy'])->middleware('auth')->name('account.destroy');
 
 // Fitur pembeda ekosistem

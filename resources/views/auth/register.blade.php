@@ -39,7 +39,12 @@
       <a class="auth-back" href="{{ route('home') }}"><span aria-hidden="true">←</span> Kembali ke Beranda</a>
     </div>
     <h1 id="auth-judul">Buat Akun</h1>
-    <p class="auth-sub">Daftarkan diri Anda untuk dashboard pribadi yang merangkum hitungan zakat, skor kesiapan, dan pengingat haul dalam satu tempat.</p>
+    <p class="auth-sub">Daftarkan diri Anda untuk dashboard pribadi yang merangkum hitungan zakat, skor kesiapan, dan pengingat haul dalam satu tempat. Dashboard aktif setelah alamat email Anda terverifikasi.</p>
+    @unless($mailReady ?? false)
+        <div class="alert" role="status" style="background:#fdf6e0;border:1px solid #e3cf8a;border-radius:14px;padding:14px 16px;margin:0 0 16px;line-height:1.6">
+            Verifikasi email sedang disiapkan, sehingga tautan verifikasi belum dapat dikirim saat ini. Anda tetap dapat mendaftar dengan email aktif; akun tersimpan sebagai belum terverifikasi dan dashboard pribadi aktif setelah verifikasi selesai.
+        </div>
+    @endunless
 
     @if($errors->any())
         <div class="alert alert-error" role="alert"><ul>@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>
@@ -52,16 +57,23 @@
         </label>
         <label>Email
             <input type="email" name="email" value="{{ old('email') }}" required autocomplete="email" placeholder="nama@email.com">
-            <small>Email ini menjadi identitas masuk Anda ke dashboard.</small>
+            <small>Gunakan email aktif yang benar-benar Anda miliki. Tautan verifikasi dikirim ke alamat ini; email sekali pakai tidak diterima.</small>
         </label>
         <label>Kata Sandi
-            <input type="password" name="password" required autocomplete="new-password" placeholder="Minimal 8 karakter">
-            <small>Gunakan minimal 8 karakter yang hanya Anda ketahui.</small>
+            <input type="password" name="password" required autocomplete="new-password" placeholder="Minimal 10 karakter">
+            <small>Minimal 10 karakter, memadukan huruf besar, huruf kecil, dan angka.</small>
         </label>
         <label>Ulangi Kata Sandi
             <input type="password" name="password_confirmation" required autocomplete="new-password" placeholder="Ulangi kata sandi">
         </label>
-        <button class="btn btn-gold btn-block auth-submit" type="submit">Daftar Sekarang</button>
+        <label>Hitungan Pengaman: berapa {{ $captchaQuestion ?? '' }}?
+            <input type="number" name="captcha" required inputmode="numeric" autocomplete="off" placeholder="Jawaban Anda">
+            <small>Hitungan sederhana ini memastikan pendaftaran dilakukan manusia, bukan program otomatis.</small>
+        </label>
+        <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">
+            <label>Jangan diisi<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <button class="btn btn-gold btn-block auth-submit" type="submit">Daftar dan Verifikasi Email</button>
     </form>
 
     <p class="auth-switch">Sudah punya akun? <a href="{{ route('login') }}"><strong>Masuk</strong></a></p>

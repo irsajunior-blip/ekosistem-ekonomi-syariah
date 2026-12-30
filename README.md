@@ -197,6 +197,64 @@ database eksternal gratis. Langkah persisnya (sekali saja, oleh pemilik akun):
    Setelah itu `/daftar` dan `/masuk` berfungsi penuh dan riwayat zakat
    pengguna tersimpan di dashboard.
 
+
+## Verifikasi Email dan Anti Akun Bodong
+
+Pendaftaran tidak langsung mengaktifkan dashboard. Skemanya:
+
+1. Setelah daftar, akun berstatus **belum terverifikasi**. Pengguna hanya
+   dapat membuka halaman `/verifikasi-email`, mengirim ulang tautan,
+   mengganti alamat email, keluar, atau menghapus akun. Dashboard dan
+   penyimpanan data personal (riwayat zakat, skor kesiapan, pengingat
+   haul) terkunci middleware `verified` sampai email terverifikasi.
+2. Tautan verifikasi **bertanda tangan dan kedaluwarsa dalam 60 menit**
+   (`/verifikasi-email/{id}/{hash}`, middleware `signed`). Kirim ulang
+   dibatasi jeda 1 menit dan maksimal 5 kali per hari per akun, dicatat
+   di tabel `email_verification_sends`.
+3. Pendaftaran dilindungi berlapis: captcha hitungan sederhana,
+   honeypot, waktu isi minimum 3 detik, blokir domain email sekali
+   pakai (disposable), kata sandi minimal 10 karakter dengan huruf
+   besar, huruf kecil, dan angka, serta batas laju berbasis basis data
+   (maksimal 5 pendaftaran per IP per jam dan 3 per email per hari,
+   tabel `auth_attempts` — cache serverless tidak persisten, jadi batas
+   laju tidak mengandalkan cache).
+4. Akun belum terverifikasi **dihapus otomatis setelah 14 hari** beserta
+   data pribadinya, secara idempoten dari `DatabaseSetup::cleanup()`.
+   Penghapusan hanya berjalan setelah layanan email aktif, agar pengguna
+   yang mendaftar sebelum email dapat dikirim tidak kehilangan akun
+   sebelum sempat memverifikasi.
+5. Bila layanan email belum dikonfigurasi, halaman daftar dan halaman
+   verifikasi menyatakannya secara jujur: akun tersimpan sebagai belum
+   terverifikasi dan tautan belum dapat dikirim. Tidak ada klaim email
+   terkirim.
+
+### Mengaktifkan pengiriman email gratis (Resend, disarankan)
+
+Sekali saja, oleh pemilik akun. Jangan kirim kunci API lewat chat dan
+jangan commit ke repo.
+
+1. Buat akun gratis di [resend.com](https://resend.com).
+2. Untuk mengirim ke semua pengguna, tambahkan dan verifikasi domain
+   Anda di Resend (Domains → Add Domain), lalu pasang catatan DNS
+   SPF/DKIM yang diberikan Resend pada domain tersebut. Tanpa domain
+   terverifikasi, alamat pengirim bawaan `onboarding@resend.dev` hanya
+   dapat mengirim ke alamat email pemilik akun Resend — cukup untuk
+   uji coba, belum cukup untuk pengguna umum.
+3. Buat API key di Resend (API Keys → Create API Key).
+4. Di Vercel → project `ekosistem-ekonomi-syariah` → **Settings →
+   Environment Variables** (Production), isi:
+   - `RESEND_API_KEY` = API key dari Resend (tipe Secret).
+   - `MAIL_FROM_ADDRESS` = alamat pengirim pada domain terverifikasi,
+     misalnya `halo@domain-anda.id`.
+   - `MAIL_FROM_NAME` = `Ekosistem Ekonomi Syariah`.
+5. Redeploy di Vercel. Setelah itu pendaftaran dan tombol kirim ulang
+   benar-benar mengirim tautan verifikasi.
+
+Alternatif SMTP: isi `MAIL_MAILER=smtp`, `MAIL_HOST`, `MAIL_PORT`
+(umumnya 587), `MAIL_USERNAME`, `MAIL_PASSWORD`, dan
+`MAIL_FROM_ADDRESS` dari penyedia email Anda di Environment Variables
+Vercel, lalu redeploy.
+
 ## Langkah Berikutnya
 
 1. **Database eksternal** (Neon/Supabase/MySQL cloud) + model & migrasi untuk

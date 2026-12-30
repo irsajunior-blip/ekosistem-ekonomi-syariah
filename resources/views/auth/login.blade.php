@@ -58,7 +58,7 @@
     </form>
 
     <p class="auth-switch">Belum punya akun? <a href="{{ route('register') }}"><strong>Daftar sekarang</strong></a></p>
-    <p class="auth-note">Tanpa akun pun seluruh layanan informasi dan kalkulator portal tetap terbuka untuk Anda.</p>
+    <p class="auth-note">Akun yang emailnya belum terverifikasi akan diarahkan ke halaman verifikasi setelah masuk. Tanpa akun pun seluruh layanan informasi dan kalkulator portal tetap terbuka untuk Anda.</p>
   </section>
 
   <aside class="auth-benefits" aria-label="Manfaat memiliki akun">

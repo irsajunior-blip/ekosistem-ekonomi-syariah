@@ -2,6 +2,7 @@
 namespace App\Support;
 
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -91,10 +92,53 @@ class DatabaseSetup
                     $table->timestamps();
                 });
             }
+
+            if (!Schema::hasTable('auth_attempts')) {
+                Schema::create('auth_attempts', function (Blueprint $table) {
+                    $table->id();
+                    $table->string('key_hash', 64)->index();
+                    $table->timestamp('created_at')->index();
+                });
+            }
+            if (!Schema::hasTable('email_verification_sends')) {
+                Schema::create('email_verification_sends', function (Blueprint $table) {
+                    $table->id();
+                    $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+                    $table->timestamp('created_at')->index();
+                });
+            }
+            self::cleanup();
             self::$sudah = true;
             return true;
         } catch (\Throwable $e) {
             return false;
+        }
+    }
+
+    /**
+     * Pembersihan idempoten: catatan batas laju lama dibuang, dan akun
+     * yang belum terverifikasi lebih dari 14 hari dihapus beserta data
+     * pribadinya (cascade). Penghapusan akun hanya berjalan bila layanan
+     * email sudah aktif, agar pengguna yang mendaftar sebelum email dapat
+     * dikirim tidak kehilangan akun sebelum sempat memverifikasi.
+     */
+    private static function cleanup(): void
+    {
+        try {
+            DB::table('auth_attempts')
+                ->where('created_at', '<', now()->subDays(2))
+                ->delete();
+            DB::table('email_verification_sends')
+                ->where('created_at', '<', now()->subDays(30))
+                ->delete();
+            if (EmailVerification::configured()) {
+                DB::table('users')
+                    ->whereNull('email_verified_at')
+                    ->where('created_at', '<', now()->subDays(14))
+                    ->delete();
+            }
+        } catch (\Throwable $e) {
+            // Pembersihan gagal tidak boleh menggagalkan layanan akun.
         }
     }
 }
