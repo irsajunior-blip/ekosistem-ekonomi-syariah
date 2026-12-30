@@ -142,11 +142,12 @@ main.container{padding:28px 0 56px}
   border:1px solid var(--garis);display:grid;place-items:center;overflow:hidden;
   padding:10px 12px;box-shadow:0 4px 14px -6px rgba(4,56,42,.25)}
 .logo-lembaga img{display:block;width:100%;height:100%;object-fit:contain}
-/* SVG BPJPH berpadding internal besar: diperbesar agar terbaca */
-.logo-bpjph{padding:2px 4px}
-.logo-bpjph img{transform:scale(1.9)}
-/* SVG ALAMI tanpa ukuran intrinsik jelas di sebagian browser HP */
-.logo-alami img{width:100%;height:auto;max-height:100%}
+/* Logo BPJPH tampil utuh di tengah, tanpa scale yang memotong sisi */
+.logo-bpjph{padding:4px 6px}
+.logo-bpjph img{object-fit:contain;object-position:center}
+/* Ikon aplikasi ALAMI persegi: isi kotak logo secara proporsional */
+.logo-alami{padding:0}
+.logo-alami img{width:100%;height:100%;object-fit:cover;border-radius:10px}
 .logo-lembaga .monogram{display:none;width:100%;height:100%;border-radius:10px;
   background:linear-gradient(140deg,var(--zamrud-800),var(--zamrud-600));
   color:var(--emas-300);font-weight:800;font-size:1rem;letter-spacing:.03em;

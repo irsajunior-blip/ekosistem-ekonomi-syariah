@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#04382a">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="apple-touch-icon" href="{{ asset('logo.svg') }}">
-    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=6' }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=7' }}">
 </head>
 <body>
 <div class="data-strip">
@@ -105,9 +105,11 @@
 // (anti-bot lembaga) diganti monogram, kartu tidak pernah kosong.
 document.querySelectorAll('.logo-lembaga img').forEach(function(img){
   function gagal(){ if(img.parentElement){img.parentElement.classList.add('tanpa-logo');} img.remove(); }
-  if(img.complete && img.naturalWidth===0){ gagal(); return; }
+  function kosong(){ return !img.complete || img.naturalWidth===0 || img.clientWidth<4 || img.clientHeight<4; }
+  if(img.complete && kosong()){ gagal(); return; }
   img.addEventListener('error', gagal);
-  setTimeout(function(){ if(!img.complete || img.naturalWidth===0){ gagal(); } }, 6000);
+  img.addEventListener('load', function(){ if(kosong()){ gagal(); } });
+  setTimeout(function(){ if(kosong()){ gagal(); } }, 6000);
 });
 </script>
 </body>

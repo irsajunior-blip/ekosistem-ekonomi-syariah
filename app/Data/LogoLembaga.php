@@ -100,9 +100,12 @@ class LogoLembaga
             'idx-islamic' => ['url' => 'https://idxislamic.idx.co.id/assets/islamic/img/logo.png'],
             // Logo berwarna header ammana.id (806x145).
             'ammana' => ['url' => 'https://ammana.id/assets/ammana-logo.png'],
-            // SVG logo resmi alamisharia.co.id, fill gelap #013C50 untuk
-            // kartu putih; menggantikan favicon putih yang kosong.
-            'alami' => ['url' => 'https://alamisharia.co.id/wp-content/themes/alami/images/logo/alami.svg'],
+            // Ikon aplikasi resmi ALAMI P2P Funding Syariah di Google
+            // Play (tautan dari situs resmi alamisharia.co.id). SVG logo
+            // header alamisharia.co.id tidak tampil di browser HP user
+            // meski URL-nya hidup, jadi diganti ikon PNG resmi ini;
+            // hotlink teruji HTTP 200 cross-origin 30 Des 2026.
+            'alami' => ['url' => 'https://play-lh.googleusercontent.com/lHVQ2wxNIXJwyP4cV4aB44oQw0fjhKbbPIm8hqRPbX8um2k1nimBGTbUEuBg3MkXyvg'],
             // Lambang berwarna resmi ethis.co.id (394x394); menggantikan
             // ethis-2-dark.png yang putih di atas transparan (kosong).
             'ethis' => ['url' => 'https://ethis.co.id/images/logo/ethis.png'],
