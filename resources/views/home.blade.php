@@ -29,6 +29,46 @@
     @endforeach
 </section>
 
+
+<h2 class="section-title">Fitur Unggulan Ekosistem</h2>
+<section class="grid">
+    <article class="card">
+        <div class="card-icon">@include('partials.ikon', ['nama' => 'kalkulator'])</div>
+        <h3>Skor Kesiapan Syariah</h3>
+        <p>Ukur kesiapan keuangan syariah Anda dalam sepuluh aspek, lalu terima peta jalan personal beserta rekomendasi lembaga dan materi.</p>
+        <p class="badge">Personal · 2 menit</p>
+        <a class="card-link" href="{{ route('skor.index') }}">Mulai pengukuran →</a>
+    </article>
+    <article class="card">
+        <div class="card-icon">@include('partials.ikon', ['nama' => 'edukasi'])</div>
+        <h3>Radar Syariah Harian</h3>
+        <p>Harga emas, nisab zakat hari ini, tanggal Hijriah, fatwa DSN-MUI terbaru, dan perkembangan sertifikasi halal dalam satu pandangan.</p>
+        <p class="badge">Diperbarui setiap hari</p>
+        <a class="card-link" href="{{ route('radar.index') }}">Lihat radar hari ini →</a>
+    </article>
+    <article class="card">
+        <div class="card-icon">@include('partials.ikon', ['nama' => 'lembaga'])</div>
+        <h3>Jejak Ponorogo–Madiun</h3>
+        <p>{{ count(\App\Data\JejakLokal::all()) }} lembaga dan titik ekonomi syariah di Ponorogo dan Madiun: BMT, perbankan syariah, zakat, kampung halal, pesantren, dan kampus.</p>
+        <p class="badge">Ciri khas lokal</p>
+        <a class="card-link" href="{{ route('jejak.index') }}">Jelajahi jejak lokal →</a>
+    </article>
+    <article class="card">
+        <div class="card-icon">@include('partials.ikon', ['nama' => 'keuangan'])</div>
+        <h3>Simulasi Akad Interaktif</h3>
+        <p>Bandingkan murabahah dengan kredit konvensional serta wadiah dengan mudharabah, lengkap dengan penjelasan akad dan dalilnya.</p>
+        <p class="badge">Murabahah · Wadiah · Mudharabah</p>
+        <a class="card-link" href="{{ route('simulasi.index') }}">Coba simulasi →</a>
+    </article>
+    <article class="card">
+        <div class="card-icon">@include('partials.ikon', ['nama' => 'ziswaf'])</div>
+        <h3>Tanya Syariah Berdalil</h3>
+        <p>Ajukan pertanyaan ekonomi syariah dan terima jawaban dari materi terkurasi, wajib disertai dalil ayat, hadis, atau fatwa beserta sumbernya.</p>
+        <p class="badge">Setiap jawaban berdalil</p>
+        <a class="card-link" href="{{ route('tanya.index') }}">Bertanya sekarang →</a>
+    </article>
+</section>
+
 <h2 class="section-title">Pilar Ekosistem</h2>
 <section class="grid">
     @foreach($pilar as $p)

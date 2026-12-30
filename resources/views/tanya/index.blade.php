@@ -1,0 +1,84 @@
+@extends('layouts.app')
+@section('title', 'Tanya Syariah Berdalil — Ekosistem Ekonomi Syariah')
+@section('content')
+<h1 class="page-title">Tanya Syariah Berdalil</h1>
+<p class="lead">Tulis pertanyaan seputar ekonomi dan keuangan syariah. Jawaban diambil dari materi edukasi terkurasi portal ini, lengkap dengan dalil Al-Qur'an, hadis, fatwa DSN-MUI, dan sumber rujukannya.</p>
+
+<form method="get" action="{{ route('tanya.index') }}" class="panel form" role="search">
+    <label>Pertanyaan Anda
+        <input type="search" name="q" maxlength="200" value="{{ $pertanyaan }}"
+            placeholder="Contoh: apa beda murabahah dengan kredit berbunga?">
+        <small>Gunakan kata kunci topiknya, misalnya zakat penghasilan, wakaf uang, saham syariah, atau gadai emas.</small>
+    </label>
+    <button class="btn btn-primary" type="submit">Tanya</button>
+</form>
+
+<section class="panel">
+    <h2>Pertanyaan Populer</h2>
+    <div class="fb-chip-grid">
+        @foreach($populer as $p)
+            <a class="fb-chip" href="{{ route('tanya.index', ['q' => $p]) }}">{{ $p }}</a>
+        @endforeach
+    </div>
+</section>
+
+@if($pertanyaan !== '' && $jawaban)
+    @php($m = $jawaban['materi'])
+    <article class="panel result materi" aria-live="polite">
+        <span class="badge">Jawaban dari materi edukasi</span>
+        <h2>{{ $m['judul'] }}</h2>
+        <p class="lead">{{ $m['ringkasan'] }}</p>
+        <h2>Penjelasan</h2>
+        <p>{{ $m['pengertian'] }}</p>
+        <p><strong>Penerapan:</strong> {{ $m['penerapan'] }}</p>
+        <p class="contoh"><strong>Contoh:</strong> {{ $m['contoh'] }}</p>
+        <h2>Dalil</h2>
+        <div class="dalil-list">
+            @foreach($m['dalil'] as $dalil)
+                <blockquote class="dalil">{{ $dalil }}</blockquote>
+            @endforeach
+        </div>
+        <h2>Sumber</h2>
+        <ul class="sumber-list">
+            @foreach($m['sumber'] as $sumber)
+                <li><a href="{{ $sumber }}" target="_blank" rel="noopener">{{ $sumber }}</a></li>
+            @endforeach
+        </ul>
+        <div class="card-actions">
+            <a class="card-link" href="{{ route('edukasi.show', $m['slug']) }}">Baca materi lengkap: {{ $m['judul'] }} &rarr;</a>
+        </div>
+    </article>
+
+    @if($terkait)
+        <h2 class="section-title">Materi Terkait</h2>
+        <div class="grid">
+            @foreach($terkait as $item)
+                <article class="card">
+                    <h3>{{ $item['materi']['judul'] }}</h3>
+                    <p>{{ $item['materi']['ringkasan'] }}</p>
+                    <div class="card-actions">
+                        <a class="card-link" href="{{ route('edukasi.show', $item['materi']['slug']) }}">Baca materi &rarr;</a>
+                    </div>
+                </article>
+            @endforeach
+        </div>
+    @endif
+@elseif($pertanyaan !== '')
+    <section class="panel" aria-live="polite">
+        <h2>Belum ada materi yang cukup cocok</h2>
+        <p>Pertanyaan <strong>&ldquo;{{ $pertanyaan }}&rdquo;</strong> belum menemukan jawaban yang cukup tepat dari materi edukasi portal ini. Coba rumuskan ulang dengan kata kunci topiknya, atau mulai dari materi terdekat berikut.</p>
+        <div class="grid">
+            @foreach($terdekat as $item)
+                <article class="card">
+                    <h3>{{ $item['materi']['judul'] }}</h3>
+                    <p>{{ $item['materi']['ringkasan'] }}</p>
+                    <div class="card-actions">
+                        <a class="card-link" href="{{ route('edukasi.show', $item['materi']['slug']) }}">Baca materi &rarr;</a>
+                    </div>
+                </article>
+            @endforeach
+        </div>
+        <p class="muted">Untuk persoalan hukum yang spesifik, rujuk fatwa DSN-MUI dan konsultasikan dengan ulama atau lembaga berwenang setempat.</p>
+    </section>
+@endif
+@endsection

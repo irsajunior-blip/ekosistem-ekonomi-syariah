@@ -1,0 +1,114 @@
+<?php
+
+namespace App\Data;
+
+/**
+ * Radar Syariah: fatwa DSN-MUI terbaru dan info sertifikasi halal BPJPH.
+ *
+ * Hanya item yang terverifikasi dari sumber resmi (mui.or.id,
+ * dsnmui.or.id, ojk.go.id, bpjph.halal.go.id) yang dicantumkan, lengkap
+ * dengan tanggal dan tautan sumbernya agar pengunjung dapat memeriksa
+ * langsung. Data diperiksa pada 30 Desember 2026 dan ditinjau manual
+ * berkala; angka dan kebijakan dapat berubah mengikuti sumber resmi.
+ */
+class RadarInfo
+{
+    public const TANGGAL_AKSES = '30 Desember 2026';
+
+    public static function all(): array
+    {
+        return [
+            'fatwa' => self::fatwaTerbaru(),
+            'halal' => self::halalTerbaru(),
+        ];
+    }
+
+    /** Fatwa DSN-MUI paling baru yang terverifikasi, urut terbaru dulu. */
+    public static function fatwaTerbaru(): array
+    {
+        return [
+            [
+                'nomor' => '170/DSN-MUI/XII/2026',
+                'judul' => 'Aset Kripto Terdukung',
+                'tanggal' => '14 Desember 2026',
+                'ringkasan' => 'Fatwa ke-170 DSN-MUI yang disetujui dalam Rapat Pleno ke-62 di Bogor ini menjadi pedoman syariah bagi OJK dan industri untuk aset kripto yang didukung komoditas (sil\'ah) halal atau surat berharga syariah. Jenis aset kripto lain seperti stablecoin dan Bitcoin belum termasuk dan akan dikaji tersendiri.',
+                'url' => 'https://mui.or.id/baca/berita/fatwa-aset-kripto-terdukung-jadi-pedoman-regulator',
+                'sumber' => 'Situs resmi MUI (mui.or.id), 15 Desember 2026',
+            ],
+            [
+                'nomor' => '169/DSN-MUI/IX/2026',
+                'judul' => 'Efek Beragun Aset Syariah Berbentuk Surat Partisipasi (EBAS-SP) dengan Mekanisme Penerbitan Surat Berharga Syariah',
+                'tanggal' => '29 September 2026',
+                'ringkasan' => 'Fatwa ini memberi landasan syariah bagi penerbitan EBAS-SP melalui mekanisme surat berharga syariah, termasuk untuk pembiayaan perumahan syariah. Fatwa ditetapkan dalam Rapat Pleno DSN-MUI pada 29 September 2026.',
+                'url' => 'https://mui.or.id/baca/opini/fatwa-169-dan-jalan-baru-dana-rumah-syariah',
+                'sumber' => 'Situs resmi MUI (mui.or.id)',
+            ],
+            [
+                'nomor' => '168/DSN-MUI/IX/2026',
+                'judul' => 'Jual Beli Emas Fisik Secara Digital',
+                'tanggal' => '29 September 2026',
+                'ringkasan' => 'Fatwa ini menjadi pedoman syariah transaksi emas fisik yang kepemilikannya dicatat secara digital, melengkapi aturan perdagangan emas digital yang berlaku. Fatwa dibahas dan ditetapkan dalam Rapat Pleno ke-61 DSN-MUI pada 29 September 2026.',
+                'url' => 'https://mui.or.id/baca/berita/dsn-mui-bahas-dan-tetapkan-pembaruan-fatwa-transaksi-emas-digital-hingga-produk-rahn',
+                'sumber' => 'Situs resmi MUI (mui.or.id)',
+            ],
+            [
+                'nomor' => '167/DSN-MUI/IX/2026',
+                'judul' => 'Akad Rahn dan Produk Rahn',
+                'tanggal' => '29 September 2026',
+                'ringkasan' => 'Fatwa ini mengonsolidasikan ketentuan gadai syariah (rahn) dan produk turunannya seperti rahn emas dan rahn tasjily ke dalam satu fatwa utuh, termasuk penegasan biaya pemeliharaan riil (mu\'nah). Sejumlah fatwa rahn sebelumnya dinyatakan tidak berlaku lagi sebagaimana fatwa ini.',
+                'url' => 'https://dsnmui.or.id/pembiayaan-yang-disertai-rahn-al-tamwil-al-mautsuq-bi-al-rahn/',
+                'sumber' => 'Situs resmi DSN-MUI (dsnmui.or.id) & MUI (mui.or.id)',
+            ],
+            [
+                'nomor' => '166/DSN-MUI/II/2026',
+                'judul' => 'Kegiatan Usaha Bulion Berdasarkan Prinsip Syariah',
+                'tanggal' => '11 Februari 2026',
+                'ringkasan' => 'Fatwa ini menjadi landasan syariah kegiatan usaha bulion (emas batangan) oleh lembaga jasa keuangan, termasuk kedudukan emas sebagai objek transaksi, pilihan akad, kepemilikan, dan penyerahan. OJK menyebut fatwa ini dalam Roadmap Pengembangan dan Penguatan Kegiatan Usaha dan Ekosistem Bulion 2026–2031.',
+                'url' => 'https://ojk.go.id:443/id/berita-dan-kegiatan/siaran-pers/Pages/OJK-Luncurkan-Roadmap-Bulion-2026-2031.aspx',
+                'sumber' => 'Siaran pers resmi OJK (ojk.go.id)',
+            ],
+        ];
+    }
+
+    /** Info sertifikasi halal BPJPH terbaru yang terverifikasi, urut terbaru dulu. */
+    public static function halalTerbaru(): array
+    {
+        return [
+            [
+                'judul' => 'BPJPH dorong sertifikasi halal RPH dan RPU di Jawa Timur',
+                'tanggal' => '22–24 Desember 2026',
+                'ringkasan' => 'BPJPH mendorong percepatan sertifikasi halal Rumah Potong Hewan (RPH) dan Rumah Potong Unggas (RPU) di Jawa Timur agar kehalalan daging terjamin sejak proses penyembelihan. Sertifikasi di hulu ini dinilai menentukan kemudahan warung, katering, dan restoran memperoleh sertifikat halal.',
+                'url' => 'https://bpjph.halal.go.id/read/perkuat-perlindungan-konsumen-bpjph-dorong-sertifikasi-rph-dan-rpu-di-jawa-timur',
+                'sumber' => 'Situs resmi BPJPH (bpjph.halal.go.id)',
+            ],
+            [
+                'judul' => 'Fasilitasi sertifikasi halal UMK Jawa Barat dan kuota tahun depan',
+                'tanggal' => '20 Desember 2026',
+                'ringkasan' => 'Di Bandung Halal Market, Kepala BPJPH menyebut kuota fasilitasi sertifikasi halal tahun depan hanya 350.000 dan mendorong optimalisasi fasilitasi termasuk di daerah. Pemerintah Provinsi Jawa Barat menargetkan sekitar 5,3 juta UMK terdaftar NIB di wilayahnya mengikuti sertifikasi halal.',
+                'url' => 'https://bpjph.halal.go.id/read/di-bandung-halal-market-kepala-bpjph-dorong-penguatan-fasilitasi-untuk-akselerasi-sertifikasi-halal-5-3-juta-umk-jawa-barat',
+                'sumber' => 'Situs resmi BPJPH (bpjph.halal.go.id)',
+            ],
+            [
+                'judul' => 'Tindak lanjut pengaduan layanan sertifikasi halal mencapai 100 persen',
+                'tanggal' => '11 November 2026',
+                'ringkasan' => 'Saat menerima laporan hasil pengawasan Ombudsman RI, Kepala BPJPH menyatakan pengaduan masyarakat melalui Posko Aduan Daring dan Respons Cepat Ombudsman terkait layanan sertifikasi halal telah ditindaklanjuti dengan tingkat penyelesaian 100 persen. Ombudsman menekankan penyesuaian tahapan wajib halal hingga 2028 harus jadi kesempatan pembenahan, bukan alasan menunda.',
+                'url' => 'https://bpjph.halal.go.id/main/read/bpjph-apresiasi-pengawasan-ombudsman-perkuat-sinergi-untuk-pastikan-hak-masyarakat-atas-jaminan-produk-halal-terpenuhi',
+                'sumber' => 'Situs resmi BPJPH (bpjph.halal.go.id)',
+            ],
+            [
+                'judul' => 'Penyesuaian penahapan wajib halal diatur PP 40 Tahun 2026',
+                'tanggal' => 'Oktober 2026',
+                'ringkasan' => 'PP Nomor 40 Tahun 2026 mengubah PP Nomor 42 Tahun 2024: masa penahapan wajib halal makanan, minuman, hasil sembelihan, dan jasa penyembelihan UMK disesuaikan sampai 17 Oktober 2028, begitu pula sejumlah produk lain seperti kosmetik dan barang gunaan tertentu. Kewajiban bagi usaha menengah dan besar yang berlaku sejak 18 Oktober 2024 tidak berubah, dan BPJPH menegaskan penyesuaian ini bukan alasan menunda sertifikasi.',
+                'url' => 'https://bpjph.halal.go.id/read/penyesuaian-penahapan-kewajiban-sertifikasi-halal-diatur-dalam-pp-40-tahun-2026-begini-rinciannya',
+                'sumber' => 'Situs resmi BPJPH (bpjph.halal.go.id)',
+            ],
+            [
+                'judul' => '141.352 Pendamping PPH dalam 410 LP3H di seluruh Indonesia',
+                'tanggal' => '26 Juni 2026',
+                'ringkasan' => 'BPJPH menyatakan telah memiliki 141.352 Pendamping Proses Produk Halal (PPH) yang tergabung dalam 410 Lembaga Pendamping Proses Produk Halal (LP3H). Pendamping PPH mendampingi UMK memperoleh sertifikat halal, termasuk melalui skema fasilitasi atau program SEHATI (Sertifikasi Halal Gratis).',
+                'url' => 'https://bpjph.halal.go.id/read/kepala-bpjph-pendamping-pph-berperan-strategis-perkuat-ekosistem-halal-nasional',
+                'sumber' => 'Situs resmi BPJPH (bpjph.halal.go.id)',
+            ],
+        ];
+    }
+}

@@ -8,7 +8,8 @@
     <meta name="theme-color" content="#04382a">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="apple-touch-icon" href="{{ asset('logo.svg') }}">
-    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=9' }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=10' }}">
+    @include('partials.fitur-baru-css')
 </head>
 <body>
 <div class="data-strip">
@@ -42,6 +43,11 @@
             <a href="{{ route('pasar.index') }}" class="{{ request()->routeIs('pasar.*') ? 'active' : '' }}">Pasar Halal</a>
             <a href="{{ route('zakat.index') }}" class="{{ request()->routeIs('zakat.*') ? 'active' : '' }}">Kalkulator Zakat</a>
             <a href="{{ route('edukasi.index') }}" class="{{ request()->routeIs('edukasi.*') ? 'active' : '' }}">Edukasi</a>
+            <a href="{{ route('skor.index') }}" class="{{ request()->routeIs('skor.*') ? 'active' : '' }}">Skor Kesiapan</a>
+            <a href="{{ route('radar.index') }}" class="{{ request()->routeIs('radar.*') ? 'active' : '' }}">Radar Harian</a>
+            <a href="{{ route('jejak.index') }}" class="{{ request()->routeIs('jejak.*') ? 'active' : '' }}">Jejak Lokal</a>
+            <a href="{{ route('simulasi.index') }}" class="{{ request()->routeIs('simulasi.*') ? 'active' : '' }}">Simulasi Akad</a>
+            <a href="{{ route('tanya.index') }}" class="{{ request()->routeIs('tanya.*') ? 'active' : '' }}">Tanya Syariah</a>
         </nav>
         <div class="header-actions">
             @auth

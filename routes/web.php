@@ -3,6 +3,11 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EdukasiController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\JejakController;
+use App\Http\Controllers\RadarController;
+use App\Http\Controllers\SimulasiController;
+use App\Http\Controllers\SkorController;
+use App\Http\Controllers\TanyaController;
 use App\Http\Controllers\LembagaController;
 use App\Http\Controllers\KeuanganController;
 use App\Http\Controllers\PasarController;
@@ -37,3 +42,12 @@ Route::middleware('guest')->group(function () {
 });
 Route::post('/keluar', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 Route::get('/dashboard', [DashboardController::class, 'index'])->middleware('auth')->name('dashboard');
+
+// Fitur pembeda ekosistem
+Route::get('/skor-kesiapan', [SkorController::class, 'index'])->name('skor.index');
+Route::post('/skor-kesiapan', [SkorController::class, 'hitung'])->name('skor.hitung');
+Route::get('/radar-syariah', [RadarController::class, 'index'])->name('radar.index');
+Route::get('/jejak-ponorogo-madiun', [JejakController::class, 'index'])->name('jejak.index');
+Route::get('/simulasi-akad', [SimulasiController::class, 'index'])->name('simulasi.index');
+Route::post('/simulasi-akad', [SimulasiController::class, 'hitung'])->name('simulasi.hitung');
+Route::get('/tanya-syariah', [TanyaController::class, 'index'])->name('tanya.index');
