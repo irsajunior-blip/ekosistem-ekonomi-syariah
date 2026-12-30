@@ -88,3 +88,26 @@ Route::get('/kalender-syariah', [KalenderController::class, 'index'])->name('kal
 Route::post('/kalender-syariah/haul', [KalenderController::class, 'haul'])->name('kalender.haul');
 Route::get('/panduan-sertifikasi-halal', [HalalUmkmController::class, 'panduan'])->name('halal.panduan');
 Route::get('/umkm-halal-ponorogo-madiun', [HalalUmkmController::class, 'direktori'])->name('umkm-halal.index');
+
+// Diagnostik sementara basis data (dihapus setelah penyebab timeout ketemu).
+Route::get('/diag-db-778899', function () {
+    $hasil = [];
+    $langkah = function ($nama, $fn) use (&$hasil) {
+        $t = microtime(true);
+        try {
+            $hasil[$nama] = ['ok' => true, 'detik' => round(microtime(true) - $t, 2), 'nilai' => $fn()];
+            $hasil[$nama]['detik'] = round(microtime(true) - $t, 2);
+        } catch (\Throwable $e) {
+            $hasil[$nama] = ['ok' => false, 'detik' => round(microtime(true) - $t, 2), 'error' => get_class($e) . ': ' . $e->getMessage()];
+        }
+    };
+    $langkah('ping', fn () => \Illuminate\Support\Facades\DB::selectOne('SELECT 1 AS satu')->satu);
+    $langkah('users', fn () => \Illuminate\Support\Facades\DB::table('users')->count());
+    $langkah('kolom', fn () => \Illuminate\Support\Facades\Schema::hasColumn('users', 'member_no'));
+    $langkah('aktivitas', fn () => \Illuminate\Support\Facades\DB::select(
+        "SELECT state, wait_event_type, count(*) AS jumlah, max(now() - xact_start)::text AS xact_terlama "
+        . "FROM pg_stat_activity WHERE datname = current_database() GROUP BY state, wait_event_type"
+    ));
+    $langkah('ensure', fn () => \App\Support\DatabaseSetup::ensure());
+    return response()->json($hasil);
+});
