@@ -31,21 +31,10 @@ class DatabaseSetup
             // sudah ada dan semua akun sudah bernomor, tanpa belasan
             // query skema ke Neon pada setiap permintaan akun.
             $detail = self::detailKelengkapan();
-            if ($detail && $detail['tabel'] >= 9 && $detail['kolom'] >= 4) {
+            if ($detail && $detail['tabel'] >= 10 && $detail['kolom'] >= 4) {
                 // Skema lengkap; hanya penomoran yang mungkin kurang.
                 if ($detail['tanpa_nomor'] > 0) {
-                    if (!Schema::hasTable('kerjasama_pengajuan')) {
-                Schema::create('kerjasama_pengajuan', function (Blueprint $table) {
-                    $table->id();
-                    $table->string('nama', 100);
-                    $table->string('usaha', 150);
-                    $table->string('kontak', 150);
-                    $table->string('paket', 50);
-                    $table->text('pesan')->nullable();
-                    $table->timestamps();
-                });
-            }
-            MemberId::backfill();
+                    MemberId::backfill();
                 }
                 self::$sudah = true;
                 return true;
@@ -174,6 +163,17 @@ class DatabaseSetup
                     $table->timestamps();
                 });
             }
+            if (!Schema::hasTable('kerjasama_pengajuan')) {
+                Schema::create('kerjasama_pengajuan', function (Blueprint $table) {
+                    $table->id();
+                    $table->string('nama', 100);
+                    $table->string('usaha', 150);
+                    $table->string('kontak', 150);
+                    $table->string('paket', 50);
+                    $table->text('pesan')->nullable();
+                    $table->timestamps();
+                });
+            }
             MemberId::backfill();
             self::cleanup();
             self::$sudah = true;
@@ -219,7 +219,7 @@ class DatabaseSetup
                 "SELECT "
                 . "(SELECT count(*) FROM information_schema.tables WHERE table_schema = 'public' "
                 . "AND table_name IN ('users','password_reset_tokens','sessions','zakat_calculations',"
-                . "'readiness_scores','haul_reminders','auth_attempts','email_verification_sends','password_changes')) AS tabel, "
+                . "'readiness_scores','haul_reminders','auth_attempts','email_verification_sends','password_changes','kerjasama_pengajuan')) AS tabel, "
                 . "(SELECT count(*) FROM information_schema.columns WHERE table_schema = 'public' "
                 . "AND table_name = 'users' AND column_name IN ('member_no','bio','city','avatar_data')) AS kolom, "
                 . "(SELECT count(*) FROM users WHERE member_no IS NULL) AS tanpa_nomor"
