@@ -67,6 +67,34 @@
         <p class="badge">Setiap jawaban berdalil</p>
         <a class="card-link" href="{{ route('tanya.index') }}">Bertanya sekarang →</a>
     </article>
+    <article class="card">
+        <div class="card-icon">@include('partials.ikon', ['nama' => 'kalkulator'])</div>
+        <h3>Kalkulator Faraid</h3>
+        <p>Pembagian waris Islam untuk ahli waris inti setelah utang dan wasiat, lengkap kaidah, dalil QS An-Nisa, dan ringkasan siap salin untuk keluarga.</p>
+        <p class="badge">Waris Islam berdalil</p>
+        <a class="card-link" href="{{ route('faraid.index') }}">Hitung pembagian waris →</a>
+    </article>
+    <article class="card">
+        <div class="card-icon">@include('partials.ikon', ['nama' => 'edukasi'])</div>
+        <h3>Kalender dan Pengingat Syariah</h3>
+        <p>Tanggal Hijriah hari ini, hitung mundur Ramadan dan hari raya, hari penting Islam, serta pengingat jatuh tempo haul zakat dari nisab hari ini.</p>
+        <p class="badge">Hijriah · Haul zakat</p>
+        <a class="card-link" href="{{ route('kalender.index') }}">Lihat kalender syariah →</a>
+    </article>
+    <article class="card">
+        <div class="card-icon">@include('partials.ikon', ['nama' => 'pasar'])</div>
+        <h3>Panduan Sertifikasi Halal UMKM</h3>
+        <p>Alur self declare dan reguler BPJPH, kriteria, tarif layanan resmi, jadwal penahapan sampai 2028, dan checklist dokumen siap salin.</p>
+        <p class="badge">SIHALAL · SEHATI · BPJPH</p>
+        <a class="card-link" href="{{ route('halal.panduan') }}">Baca panduan halal →</a>
+    </article>
+    <article class="card">
+        <div class="card-icon">@include('partials.ikon', ['nama' => 'pasar'])</div>
+        <h3>UMKM Halal Ponorogo–Madiun</h3>
+        <p>Direktori UMKM dan produk halal lokal Ponorogo dan Madiun dari sumber publik resmi, lengkap status halal dan sumber verifikasi per entri.</p>
+        <p class="badge">Produk halal lokal</p>
+        <a class="card-link" href="{{ route('umkm-halal.index') }}">Jelajahi UMKM halal lokal →</a>
+    </article>
 </section>
 
 <h2 class="section-title">Pilar Ekosistem</h2>

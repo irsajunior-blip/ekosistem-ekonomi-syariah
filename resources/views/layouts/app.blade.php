@@ -48,6 +48,10 @@
             <a href="{{ route('jejak.index') }}" class="{{ request()->routeIs('jejak.*') ? 'active' : '' }}">Jejak Lokal</a>
             <a href="{{ route('simulasi.index') }}" class="{{ request()->routeIs('simulasi.*') ? 'active' : '' }}">Simulasi Akad</a>
             <a href="{{ route('tanya.index') }}" class="{{ request()->routeIs('tanya.*') ? 'active' : '' }}">Tanya Syariah</a>
+            <a href="{{ route('faraid.index') }}" class="{{ request()->routeIs('faraid.*') ? 'active' : '' }}">Faraid</a>
+            <a href="{{ route('kalender.index') }}" class="{{ request()->routeIs('kalender.*') ? 'active' : '' }}">Kalender Syariah</a>
+            <a href="{{ route('halal.panduan') }}" class="{{ request()->routeIs('halal.*') ? 'active' : '' }}">Sertifikasi Halal</a>
+            <a href="{{ route('umkm-halal.index') }}" class="{{ request()->routeIs('umkm-halal.*') ? 'active' : '' }}">UMKM Halal Lokal</a>
         </nav>
         <div class="header-actions">
             @auth
@@ -124,6 +128,26 @@ document.querySelectorAll('.logo-lembaga img').forEach(function(img){
     if(img.complete && img.naturalWidth>1){ clearInterval(cek); return; }
     if(Date.now() - mulai > 4000){ clearInterval(cek); gagal(); }
   }, 500);
+});
+</script>
+
+<script>
+// Tombol salin ringkasan (faraid, haul, checklist, dan fitur lain)
+document.querySelectorAll('[data-copy-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+        var el = document.getElementById(btn.getAttribute('data-copy-target'));
+        var status = btn.parentElement.querySelector('[data-copy-status]');
+        function selesai(ok) {
+            if (status) { status.textContent = ok ? 'Tersalin. Siap ditempel ke WhatsApp.' : 'Gagal menyalin otomatis; blok teks lalu salin manual.'; }
+        }
+        function fallback() {
+            el.focus(); el.select(); el.setSelectionRange(0, el.value.length);
+            try { selesai(document.execCommand('copy')); } catch (e) { selesai(false); }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(el.value).then(function () { selesai(true); }, fallback);
+        } else { fallback(); }
+    });
 });
 </script>
 </body>

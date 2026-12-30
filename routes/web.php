@@ -8,6 +8,9 @@ use App\Http\Controllers\RadarController;
 use App\Http\Controllers\SimulasiController;
 use App\Http\Controllers\SkorController;
 use App\Http\Controllers\TanyaController;
+use App\Http\Controllers\FaraidController;
+use App\Http\Controllers\KalenderController;
+use App\Http\Controllers\HalalUmkmController;
 use App\Http\Controllers\LembagaController;
 use App\Http\Controllers\KeuanganController;
 use App\Http\Controllers\PasarController;
@@ -52,3 +55,11 @@ Route::get('/jejak-ponorogo-madiun/{slug}', [JejakController::class, 'show'])->n
 Route::get('/simulasi-akad', [SimulasiController::class, 'index'])->name('simulasi.index');
 Route::post('/simulasi-akad', [SimulasiController::class, 'hitung'])->name('simulasi.hitung');
 Route::get('/tanya-syariah', [TanyaController::class, 'index'])->name('tanya.index');
+
+// Fitur bernilai tambah: faraid, kalender syariah, halal UMKM
+Route::get('/kalkulator-faraid', [FaraidController::class, 'index'])->name('faraid.index');
+Route::post('/kalkulator-faraid', [FaraidController::class, 'hitung'])->name('faraid.hitung');
+Route::get('/kalender-syariah', [KalenderController::class, 'index'])->name('kalender.index');
+Route::post('/kalender-syariah/haul', [KalenderController::class, 'haul'])->name('kalender.haul');
+Route::get('/panduan-sertifikasi-halal', [HalalUmkmController::class, 'panduan'])->name('halal.panduan');
+Route::get('/umkm-halal-ponorogo-madiun', [HalalUmkmController::class, 'direktori'])->name('umkm-halal.index');
