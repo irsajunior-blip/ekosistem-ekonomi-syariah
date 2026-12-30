@@ -90,23 +90,3 @@ Route::get('/panduan-sertifikasi-halal', [HalalUmkmController::class, 'panduan']
 Route::get('/umkm-halal-ponorogo-madiun', [HalalUmkmController::class, 'direktori'])->name('umkm-halal.index');
 
 
-// Diagnostik sementara (dihapus setelah login pulih).
-Route::get('/diag-db-778899', function () {
-    $hasil = [];
-    $langkah = function ($nama, $fn) use (&$hasil) {
-        $t = microtime(true);
-        try {
-            $nilai = $fn();
-            $hasil[$nama] = ['ok' => true, 'detik' => round(microtime(true) - $t, 2), 'nilai' => $nilai];
-        } catch (\Throwable $e) {
-            $hasil[$nama] = ['ok' => false, 'detik' => round(microtime(true) - $t, 2), 'error' => get_class($e) . ': ' . $e->getMessage()];
-        }
-    };
-    $langkah('nomor', fn () => \Illuminate\Support\Facades\DB::selectOne(
-        "SELECT string_agg(COALESCE(member_no::text,'null'), ',' ORDER BY id) AS nomor, count(*) AS jumlah FROM users"
-    ));
-    $langkah('ensure', fn () => \App\Support\DatabaseSetup::ensure());
-    $langkah('cari_user', fn () => \App\Models\User::where('email', 'tidak-ada-uji11@example.com')->exists());
-    $langkah('attempt', fn () => \Illuminate\Support\Facades\Auth::attempt(['email' => 'tidak-ada-uji11@example.com', 'password' => 'SalahPassword123']));
-    return response()->json($hasil);
-});
