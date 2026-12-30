@@ -108,6 +108,12 @@ Route::get('/diag-db-778899', function () {
         "SELECT state, wait_event_type, count(*) AS jumlah, max(now() - xact_start)::text AS xact_terlama "
         . "FROM pg_stat_activity WHERE datname = current_database() GROUP BY state, wait_event_type"
     ));
+    $langkah('detail', fn () => \Illuminate\Support\Facades\DB::selectOne(
+        "SELECT (SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_name IN ('users','password_reset_tokens','sessions','zakat_calculations','readiness_scores','haul_reminders','auth_attempts','email_verification_sends','password_changes')) AS tabel, "
+        . "(SELECT count(*) FROM information_schema.columns WHERE table_schema='public' AND table_name='users' AND column_name IN ('member_no','bio','city','avatar_data')) AS kolom, "
+        . "(SELECT count(*) FROM users WHERE member_no IS NULL) AS tanpa_nomor, "
+        . "(SELECT string_agg(COALESCE(member_no::text,'null'), ',' ORDER BY id) FROM users) AS nomor"
+    ));
     $langkah('ensure', fn () => \App\Support\DatabaseSetup::ensure());
     return response()->json($hasil);
 });
