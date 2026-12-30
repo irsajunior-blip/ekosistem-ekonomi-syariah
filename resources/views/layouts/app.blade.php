@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#04382a">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="apple-touch-icon" href="{{ asset('logo.svg') }}">
-    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=7' }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=8' }}">
 </head>
 <body>
 <div class="data-strip">
@@ -109,7 +109,15 @@ document.querySelectorAll('.logo-lembaga img').forEach(function(img){
   if(img.complete && kosong()){ gagal(); return; }
   img.addEventListener('error', gagal);
   img.addEventListener('load', function(){ if(kosong()){ gagal(); } });
-  setTimeout(function(){ if(kosong()){ gagal(); } }, 6000);
+  // Periksa berkala: koneksi yang menggantung (anti-bot) tidak
+  // memicu error, jadi logo yang belum tampil dalam 4 detik
+  // diganti monogram; kartu tidak pernah kosong.
+  var mulai = Date.now();
+  var cek = setInterval(function(){
+    if(!img.parentElement){ clearInterval(cek); return; }
+    if(img.complete && img.naturalWidth>1){ clearInterval(cek); return; }
+    if(Date.now() - mulai > 4000){ clearInterval(cek); gagal(); }
+  }, 500);
 });
 </script>
 </body>

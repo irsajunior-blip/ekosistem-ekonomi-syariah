@@ -63,10 +63,13 @@ class LogoLembaga
             'bsi' => ['url' => 'https://www.bankbsi.co.id/img/logo-dark.png', 'gelap' => true],
             // Logo bertumpuk resmi bankmuamalat.co.id (1663x752).
             'bank-muamalat' => ['url' => 'https://www.bankmuamalat.co.id/assets/images/pages/BMI_Logo.png'],
-            // Logo resmi dari halaman program resmi bcasyariah.co.id
-            // (sahabatberkahmu); URL cfind sebelumnya tampil kosong di
-            // browser pengunjung karena anti-bot host www.
-            'bca-syariah' => ['url' => 'https://bcasyariah.co.id/sahabatberkahmu/images/bca-syariah-logo.png'],
+            // Ikon aplikasi resmi BSya by BCA Syariah di Google Play
+            // (pengembang PT Bank BCA Syariah, id.co.bcasyariah.bsya).
+            // Logo dari bcasyariah.co.id tampil kosong di browser HP
+            // pengunjung karena servernya menutup koneksi hotlink
+            // (terverifikasi audit 30 Des 2026); ikon Play ini
+            // terverifikasi HTTP 200 cross-origin 512x512.
+            'bca-syariah' => ['url' => 'https://play-lh.googleusercontent.com/W3dfk9ApmQ66L_0usufi5Axned5uN_yz3Doh0d99E-LdyQ_6oaJIBJlpFRoGO5JYPJh3RWtd_wGx2Qm6-mraCg'],
             // SVG logo berwarna resmi megasyariah.co.id (header situs baru).
             'bank-mega-syariah' => ['url' => 'https://www.megasyariah.co.id/bms-new/asset/images/LogoColor.svg'],
             // Favicon resmi btpnsyariah.com; file logo lebih besar tidak
@@ -90,8 +93,11 @@ class LogoLembaga
             // Logo resmi bwi.go.id dari halaman "Logo Badan Wakaf Indonesia"
             // (500x500).
             'bwi' => ['url' => 'https://www.bwi.go.id/wp-content/uploads/2026/04/LOGO-BADAN-WAKAF-INDONESIA.png'],
-            // SVG logo header resmi bpjph.halal.go.id.
-            'bpjph' => ['url' => 'https://bpjph.halal.go.id/images/logo-bpjph-with-text.svg'],
+            // SVG logo header resmi bpjph.halal.go.id (179x46).
+            // Seluruh teksnya fill putih (audit isi SVG 30 Des 2026),
+            // jadi wajib latar gelap; di kartu putih hanya lambang
+            // kecilnya yang terlihat dan teksnya hilang.
+            'bpjph' => ['url' => 'https://bpjph.halal.go.id/images/logo-bpjph-with-text.svg', 'gelap' => true],
             // Logo primer resmi halalmui.org (112x50).
             'lppom-mui' => ['url' => 'https://halalmui.org/wp-content/uploads/2026/06/01.-Logo-LPPOM-Primary-A.png'],
             // Logo resmi idxislamic.idx.co.id; fetch dari jaringan
