@@ -26,20 +26,15 @@ class DatabaseSetup
         if (!DatabaseStatus::configured()) {
             return false;
         }
-        $diagMulai = microtime(true);
         try {
-            Log::warning('DIAG ensure mulai');
-            self::bersihkanTransaksiMenggantung();
-            Log::warning('DIAG bersihkan selesai ' . round(microtime(true) - $diagMulai, 2));
             // Jalur cepat: satu query memastikan seluruh tabel/kolom
             // sudah ada dan semua akun sudah bernomor, tanpa belasan
             // query skema ke Neon pada setiap permintaan akun.
-            $lengkap = self::sudahLengkap();
-            Log::warning('DIAG sudahLengkap=' . ($lengkap ? 'ya' : 'tidak') . ' ' . round(microtime(true) - $diagMulai, 2));
-            if ($lengkap) {
+            if (self::sudahLengkap()) {
                 self::$sudah = true;
                 return true;
             }
+            self::bersihkanTransaksiMenggantung();
             if (!Schema::hasTable('users')) {
                 Schema::create('users', function (Blueprint $table) {
                     $table->id();
