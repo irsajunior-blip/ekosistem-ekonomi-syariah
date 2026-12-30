@@ -255,6 +255,37 @@ Alternatif SMTP: isi `MAIL_MAILER=smtp`, `MAIL_HOST`, `MAIL_PORT`
 `MAIL_FROM_ADDRESS` dari penyedia email Anda di Environment Variables
 Vercel, lalu redeploy.
 
+## Kemitraan Berbayar dan Kontak Sponsor
+
+Halaman `/kerja-sama` membuka kemitraan berbayar tanpa paket dan harga
+yang seragam. Bentuk kerja sama, penempatan, jadwal, serta nilai
+kemitraan dibahas langsung berdasarkan pengajuan dan disepakati bersama
+antara pengaju dan pemilik portal sebelum kerja sama dimulai. Kebijakan
+iklan halal tetap berlaku: hanya produk dan layanan halal, tanpa judi,
+pinjaman ribawi, produk tidak halal, investasi bodong, atau klaim
+keuntungan pasti.
+
+Untuk menampilkan kontak langsung di halaman tersebut, pemilik mengisi
+Environment Variables berikut di Vercel → project
+`ekosistem-ekonomi-syariah` → **Settings → Environment Variables**
+(Production), lalu redeploy:
+
+- `SPONSOR_CONTACT_EMAIL` — alamat email pemilik/portal untuk pengajuan
+  kemitraan. Ditampilkan sebagai tautan email.
+- `SPONSOR_CONTACT_WHATSAPP` — nomor WhatsApp pemilik, misalnya format
+  internasional `+62...` atau format lokal `08...`. Ditampilkan sebagai
+  tautan `wa.me`.
+
+Bila keduanya belum diisi, halaman tidak mengarang kontak: pengajuan
+tetap dapat dikirim melalui formulir resmi di `/kerja-sama`, dan halaman
+menyatakan kontak langsung akan ditampilkan setelah diatur pemilik.
+
+Setiap pengajuan yang masuk tersimpan dan tampil di dashboard pemilik
+(ID Anggota 1). Aplikasi juga mengirim pemberitahuan email kepada
+pemilik ID Anggota 1 melalui pengirim Resend/SMTP yang sudah
+dikonfigurasi. Bila pengiriman email gagal, pengajuan tetap tersimpan
+dan tetap tampil di dashboard.
+
 ## Langkah Berikutnya
 
 1. **Database eksternal** (Neon/Supabase/MySQL cloud) + model & migrasi untuk

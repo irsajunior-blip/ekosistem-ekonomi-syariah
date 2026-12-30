@@ -528,7 +528,7 @@ main:focus{outline:none}
   .akun-form-aksi .btn{flex:1 1 100%}
 }
 
-/* ===== Slot sponsor & paket kerja sama ===== */
+/* ===== Slot sponsor & kerja sama ===== */
 .sponsor{position:relative;margin:40px 0 0;border:1.5px dashed var(--emas-400);border-radius:var(--radius-lg);
   background:linear-gradient(180deg,var(--emas-50),#fff);padding:clamp(20px,3.4vw,30px)}
 .sponsor-label{position:absolute;top:-13px;left:22px;background:var(--emas-400);color:var(--zamrud-950);
@@ -537,7 +537,3 @@ main:focus{outline:none}
 .sponsor-judul{font-family:var(--font-judul);font-size:1.35rem;font-weight:700;color:var(--zamrud-950);margin:0 0 4px}
 .sponsor-teks{color:var(--tinta-2);margin:0;max-width:38em}
 .sponsor .btn{flex:none}
-.paket-card .layanan{margin-bottom:10px}
-.paket-utama{border:2px solid var(--emas-400);box-shadow:var(--bayang-hover)}
-.paket-harga{font-family:var(--font-judul);font-size:1.7rem;font-weight:700;color:var(--zamrud-900);margin:4px 0 12px}
-.paket-harga small{font-size:.95rem;color:var(--muted);font-family:var(--font)}

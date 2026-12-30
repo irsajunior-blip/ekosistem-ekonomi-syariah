@@ -104,21 +104,45 @@ class EmailVerification
             . '<a href="' . e($url) . '">' . e($url) . '</a></p>'
             . '<p>Bila Anda tidak merasa mendaftar, abaikan email ini; akun yang belum terverifikasi akan dihapus otomatis.</p>';
 
+        return self::sendMessage($user->email, $user->name, $subject, $text, $html);
+    }
+
+    /**
+     * Kirim email melalui Resend atau SMTP yang sudah dikonfigurasi.
+     * Mengembalikan true hanya bila penyedia menerima kiriman.
+     */
+    public static function sendMessage(
+        string $to,
+        ?string $toName,
+        string $subject,
+        string $text,
+        string $html,
+        ?string $replyTo = null
+    ): bool {
+        if (!self::configured() || !filter_var($to, FILTER_VALIDATE_EMAIL)) {
+            return false;
+        }
+
         try {
             if (self::resendConfigured()) {
+                $payload = [
+                    'from' => self::fromName() . ' <' . self::fromAddress() . '>',
+                    'to' => [$to],
+                    'subject' => $subject,
+                    'html' => $html,
+                    'text' => $text,
+                ];
+                if ($replyTo && filter_var($replyTo, FILTER_VALIDATE_EMAIL)) {
+                    $payload['reply_to'] = $replyTo;
+                }
+
                 $response = Http::withToken((string) env('RESEND_API_KEY'))
                     ->acceptJson()
                     ->timeout(15)
-                    ->post('https://api.resend.com/emails', [
-                        'from' => self::fromName() . ' <' . self::fromAddress() . '>',
-                        'to' => [$user->email],
-                        'subject' => $subject,
-                        'html' => $html,
-                        'text' => $text,
-                    ]);
+                    ->post('https://api.resend.com/emails', $payload);
 
                 if (!$response->successful()) {
-                    Log::warning('Kirim email verifikasi via Resend gagal', [
+                    Log::warning('Kirim email via Resend gagal', [
                         'status' => $response->status(),
                     ]);
 
@@ -128,16 +152,19 @@ class EmailVerification
                 return true;
             }
 
-            Mail::raw($text, function ($message) use ($user, $subject, $html) {
-                $message->to($user->email, $user->name)
+            Mail::raw($text, function ($message) use ($to, $toName, $subject, $html, $replyTo) {
+                $message->to($to, $toName)
                     ->from(self::fromAddress(), self::fromName())
                     ->subject($subject)
                     ->html($html);
+                if ($replyTo && filter_var($replyTo, FILTER_VALIDATE_EMAIL)) {
+                    $message->replyTo($replyTo);
+                }
             });
 
             return true;
         } catch (\Throwable $e) {
-            Log::warning('Kirim email verifikasi gagal', ['error' => $e->getMessage()]);
+            Log::warning('Kirim email gagal', ['error' => $e->getMessage()]);
 
             return false;
         }

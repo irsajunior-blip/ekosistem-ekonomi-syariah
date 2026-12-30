@@ -9,7 +9,7 @@
   <p>Portal literasi dan infrastruktur ekonomi syariah daerah Ponorogo–Madiun: direktori 25 lembaga, radar harian, skor kesiapan personal, jejak lokal, direktori UMKM halal, dan edukasi berdalil. Ruang sponsor kami terbatas, berlabel jelas, dan hanya untuk produk serta layanan halal.</p>
   <div class="hero-actions">
     <a class="btn btn-gold" href="#ajukan">Ajukan Kerja Sama</a>
-    <a class="btn btn-outline" href="#paket">Lihat Paket Sponsor</a>
+    <a class="btn btn-outline" href="#kontak">Hubungi Kami</a>
   </div>
 </section>
 
@@ -20,43 +20,30 @@
   <article class="card"><h3>Kepercayaan Terjaga</h3><p>Setiap sponsor berlabel jelas dan melewati kebijakan iklan halal. Kepercayaan pembaca adalah aset utama kami dan Anda.</p></article>
 </div>
 
-<h2 class="section-title" id="paket">Paket Sponsor</h2>
+<h2 class="section-title">Bentuk Kerja Sama yang Terbuka</h2>
 <div class="grid grid-3">
-  <article class="card paket-card">
-    <span class="badge">UMKM Lokal</span>
-    <h3>UMKM Halal Lokal</h3>
-    <p class="paket-harga">Mulai Rp150 ribu<small> / bulan</small></p>
-    <ul class="layanan">
-      <li>Profil usaha di direktori UMKM halal</li>
-      <li>Slot sponsor di halaman UMKM halal lokal</li>
-      <li>Pendampingan awal sertifikasi halal</li>
-    </ul>
-    <a class="card-link" href="#ajukan">Pilih paket ini →</a>
+  <article class="card">
+    <span class="badge">Sponsor</span>
+    <h3>Ruang Sponsor Berlabel</h3>
+    <p>Penempatan sponsor yang rapi dan berlabel jelas untuk produk serta layanan halal, disesuaikan dengan kebutuhan dan audiens yang ingin Anda jangkau.</p>
   </article>
-  <article class="card paket-card paket-utama">
-    <span class="badge">Paling Diminati</span>
-    <h3>Lembaga &amp; Brand</h3>
-    <p class="paket-harga">Mulai Rp500 ribu<small> / bulan</small></p>
-    <ul class="layanan">
-      <li>Slot sponsor beranda dan radar harian</li>
-      <li>Konten edukasi bersama yang berdalil</li>
-      <li>Laporan tayang dan klik berkala</li>
-    </ul>
-    <a class="card-link" href="#ajukan">Pilih paket ini →</a>
+  <article class="card">
+    <span class="badge">UMKM &amp; Lembaga</span>
+    <h3>Profil dan Program Bersama</h3>
+    <p>Profil UMKM halal atau lembaga, konten edukasi bersama yang berdalil, serta program literasi dan pendampingan yang bermanfaat bagi masyarakat.</p>
   </article>
-  <article class="card paket-card">
-    <span class="badge">Eksklusif</span>
-    <h3>Sponsor Utama</h3>
-    <p class="paket-harga">Kesepakatan khusus</p>
-    <ul class="layanan">
-      <li>Satu sponsor utama di seluruh portal</li>
-      <li>Program bersama: pelatihan, pendampingan UMKM, literasi</li>
-      <li>Penyebutan di materi dan kegiatan ekosistem</li>
-    </ul>
-    <a class="card-link" href="#ajukan">Diskusikan kebutuhan Anda →</a>
+  <article class="card">
+    <span class="badge">Pendampingan</span>
+    <h3>Pendampingan dan Pelatihan</h3>
+    <p>Pendampingan awal sertifikasi halal dan pelatihan ekonomi syariah untuk UMKM, sekolah, pesantren, komunitas, dan lembaga.</p>
   </article>
 </div>
-<p class="muted">Harga pembuka masa awal dan dapat disesuaikan dengan cakupan tayang. Kami tidak menjanjikan angka penjualan; yang kami jaga adalah penempatan yang rapi, label yang jujur, dan audiens yang tepat.</p>
+
+<section class="panel" aria-labelledby="judul-kemitraan-berbayar">
+  <h2 id="judul-kemitraan-berbayar">Kemitraan Berbayar</h2>
+  <p>Dengan hormat, kami membuka kemitraan berbayar bagi UMKM, lembaga, dan brand halal yang ingin tumbuh bersama Ekosistem Ekonomi Syariah. Kami tidak menetapkan paket dan harga yang seragam karena setiap pengajuan memiliki kebutuhan, cakupan, dan durasi yang berbeda.</p>
+  <p>Bentuk kerja sama, penempatan, jadwal tayang, serta nilai kemitraan akan dibahas langsung berdasarkan pengajuan Anda dan disepakati bersama sebelum kerja sama dimulai. Silakan sampaikan kebutuhan Anda melalui email, WhatsApp, atau formulir pengajuan resmi di halaman ini. Kami tidak menjanjikan angka penjualan; yang kami jaga adalah penempatan yang rapi, label yang jujur, dan audiens yang tepat.</p>
+</section>
 
 <section class="panel" aria-labelledby="judul-kebijakan">
   <h2 id="judul-kebijakan">Kebijakan Iklan Halal</h2>
@@ -67,9 +54,26 @@
   </div>
 </section>
 
+<section class="panel" id="kontak" aria-labelledby="judul-kontak">
+  <h2 id="judul-kontak">Hubungi Kami</h2>
+  @if($kontakEmail || $kontakWhatsappUrl)
+    <p class="muted">Untuk kemitraan berbayar, silakan hubungi kami melalui kontak berikut. Ceritakan kebutuhan Anda, lalu bentuk dan nilai kerja sama akan kita bahas serta sepakati bersama.</p>
+    <div class="hero-actions">
+      @if($kontakEmail)
+        <a class="btn btn-primary" href="mailto:{{ $kontakEmail }}?subject={{ rawurlencode('Pengajuan kemitraan berbayar — Ekosistem Ekonomi Syariah') }}">Email: {{ $kontakEmail }}</a>
+      @endif
+      @if($kontakWhatsappUrl)
+        <a class="btn btn-gold" href="{{ $kontakWhatsappUrl }}" target="_blank" rel="noopener">WhatsApp: {{ $kontakWhatsapp }}</a>
+      @endif
+    </div>
+  @else
+    <p class="muted">Untuk kemitraan berbayar, silakan sampaikan pengajuan Anda melalui formulir resmi di bawah ini. Kontak langsung melalui email dan WhatsApp akan ditampilkan di halaman ini setelah diatur oleh pemilik portal.</p>
+  @endif
+</section>
+
 <section class="panel" id="ajukan" aria-labelledby="judul-ajukan">
   <h2 id="judul-ajukan">Ajukan Kerja Sama</h2>
-  <p class="muted">Isi formulir singkat ini. Pengajuan Anda masuk langsung ke pengelola portal dan kami hubungi melalui kontak yang Anda cantumkan.</p>
+  <p class="muted">Isi formulir singkat ini sebagai jalur pengajuan resmi. Pengajuan Anda diterima pemilik portal, lalu kami hubungi melalui kontak yang Anda cantumkan untuk membahas bentuk dan kesepakatan kerja samanya.</p>
   @if($errors->any())
     <div class="alert alert-error" role="alert"><ul>@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>
   @endif
@@ -88,16 +92,16 @@
       <label>Kontak (WhatsApp / Email)
         <input type="text" name="kontak" value="{{ old('kontak') }}" required maxlength="150" placeholder="Nomor WhatsApp atau email aktif">
       </label>
-      <label>Paket yang Diminati
-        <select name="paket" required>
-          @foreach(['UMKM Lokal', 'Lembaga & Brand', 'Sponsor Utama', 'Lainnya'] as $paket)
-            <option value="{{ $paket }}" @selected(old('paket') === $paket)>{{ $paket }}</option>
+      <label>Bentuk Kerja Sama yang Diajukan
+        <select name="jenis" required>
+          @foreach($jenisKerjaSama as $jenis)
+            <option value="{{ $jenis }}" @selected(old('jenis') === $jenis)>{{ $jenis }}</option>
           @endforeach
         </select>
       </label>
     </div>
     <label>Ceritakan Kebutuhan Anda
-      <textarea name="pesan" maxlength="1000" placeholder="Produk/layanan Anda, target pembaca, dan durasi yang diinginkan">{{ old('pesan') }}</textarea>
+      <textarea name="pesan" maxlength="1000" placeholder="Produk/layanan Anda, kebutuhan kerja sama, target pembaca, dan durasi yang diinginkan">{{ old('pesan') }}</textarea>
     </label>
     <label class="check">
       <input type="checkbox" name="setuju" value="1" required>
