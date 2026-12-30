@@ -114,6 +114,16 @@ Route::get('/diag-db-778899', function () {
         . "(SELECT count(*) FROM users WHERE member_no IS NULL) AS tanpa_nomor, "
         . "(SELECT string_agg(COALESCE(member_no::text,'null'), ',' ORDER BY id) FROM users) AS nomor"
     ));
+    $langkah('transaksi', function () {
+        return \Illuminate\Support\Facades\DB::transaction(function () {
+            \Illuminate\Support\Facades\DB::statement('SELECT pg_advisory_xact_lock(778899001)');
+            return \Illuminate\Support\Facades\DB::table('users')->whereNull('member_no')->count();
+        });
+    });
+    $langkah('backfill', function () { \App\Support\MemberId::backfill(); return 'selesai'; });
+    $langkah('nomor_setelah', fn () => \Illuminate\Support\Facades\DB::selectOne(
+        "SELECT string_agg(COALESCE(member_no::text,'null'), ',' ORDER BY id) AS nomor FROM users"
+    ));
     $langkah('ensure', fn () => \App\Support\DatabaseSetup::ensure());
     return response()->json($hasil);
 });
