@@ -3,6 +3,7 @@ namespace App\Support;
 
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -27,14 +28,14 @@ class DatabaseSetup
         }
         $diagMulai = microtime(true);
         try {
-            error_log('DIAG ensure mulai');
+            Log::warning('DIAG ensure mulai');
             self::bersihkanTransaksiMenggantung();
-            error_log('DIAG bersihkan selesai ' . round(microtime(true) - $diagMulai, 2));
+            Log::warning('DIAG bersihkan selesai ' . round(microtime(true) - $diagMulai, 2));
             // Jalur cepat: satu query memastikan seluruh tabel/kolom
             // sudah ada dan semua akun sudah bernomor, tanpa belasan
             // query skema ke Neon pada setiap permintaan akun.
             $lengkap = self::sudahLengkap();
-            error_log('DIAG sudahLengkap=' . ($lengkap ? 'ya' : 'tidak') . ' ' . round(microtime(true) - $diagMulai, 2));
+            Log::warning('DIAG sudahLengkap=' . ($lengkap ? 'ya' : 'tidak') . ' ' . round(microtime(true) - $diagMulai, 2));
             if ($lengkap) {
                 self::$sudah = true;
                 return true;
@@ -156,7 +157,7 @@ class DatabaseSetup
             self::$sudah = true;
             return true;
         } catch (\Throwable $e) {
-            error_log('DatabaseSetup gagal: ' . get_class($e) . ': ' . $e->getMessage());
+            Log::warning('DatabaseSetup gagal: ' . get_class($e) . ': ' . $e->getMessage());
             return false;
         }
     }
@@ -181,7 +182,7 @@ class DatabaseSetup
                 . "OR (state = 'active' AND wait_event_type = 'Lock' AND query_start < now() - interval '120 seconds'))"
             );
         } catch (\Throwable $e) {
-            error_log('DatabaseSetup bersihkan transaksi gagal: ' . $e->getMessage());
+            Log::warning('DatabaseSetup bersihkan transaksi gagal: ' . $e->getMessage());
         }
     }
 
