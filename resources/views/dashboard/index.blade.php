@@ -27,8 +27,11 @@
 @endphp
 <style>
 .dash-top{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-.dash-top-main{display:flex;gap:18px;align-items:center;flex:1 1 320px;min-width:0}
-.dash-top-main h1{overflow-wrap:break-word}
+.dash-top-main{display:flex;gap:18px;align-items:center;flex:1 1 320px;min-width:0;max-width:100%}
+.dash-top-teks{flex:1 1 auto;min-width:0}
+.dash-top-main h1{font-size:clamp(1.45rem,6.8vw,2.7rem);overflow-wrap:break-word;text-wrap:balance}
+.dash-meta span{overflow-wrap:anywhere}
+@media (max-width:560px){.dash-top{gap:14px}.dash-top-main{gap:14px;flex-basis:100%}}
 .dash-meta{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:6px}
 .dash-logout{flex:none}
 .dash-grid-2{display:grid;grid-template-columns:1fr;gap:20px;margin:22px 0}
@@ -61,7 +64,7 @@
   <div class="dash-top">
     <div class="dash-top-main">
       <div class="dash-avatar" aria-hidden="true">{{ strtoupper(substr($user->name ?? 'P', 0, 1)) }}</div>
-      <div>
+      <div class="dash-top-teks">
         <h1 class="page-title" style="margin:0">Assalamu'alaikum, {{ $user->name ?? 'Pengguna' }}</h1>
         <p class="muted dash-meta" style="margin-bottom:0">
           @if(!empty($user->email))<span>{{ $user->email }}</span>@endif
