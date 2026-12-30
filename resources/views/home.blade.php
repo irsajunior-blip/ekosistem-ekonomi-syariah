@@ -2,10 +2,10 @@
 @section('title', 'Beranda — Ekosistem Ekonomi Syariah Indonesia')
 @section('content')
 <section class="hero" aria-labelledby="judul-beranda">
-    <img class="hero-logo" src="{{ asset('logo.svg') }}" alt="Logo Ekosistem Ekonomi Syariah" width="84" height="84">
+    <img class="hero-logo" src="{{ asset('logo.svg') }}" alt="Logo Ekosistem Ekonomi Syariah" width="48" height="48">
     <p class="hero-eyebrow">Ekosistem Ekonomi Syariah Indonesia</p>
     <h1 id="judul-beranda">Menggerakkan Ekonomi Syariah Indonesia dalam Satu Ekosistem</h1>
-    <p>Regulator dan fatwa, perbankan syariah, zakat dan wakaf, jaminan produk halal, pasar modal syariah, serta edukasi — terhubung dalam satu portal dengan profil lembaga dan akses langsung ke kanal resminya.</p>
+    <p>Regulator, perbankan, zakat dan wakaf, halal, pasar modal, dan edukasi syariah dalam satu portal.</p>
     <div class="hero-actions">
         <a class="btn btn-gold" href="{{ route('lembaga.index') }}">Jelajahi {{ $totalLembaga }} Lembaga</a>
         <a class="btn btn-outline" href="{{ route('zakat.index') }}">Hitung Zakat</a>

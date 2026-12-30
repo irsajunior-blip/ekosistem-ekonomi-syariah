@@ -7,7 +7,7 @@
 .auth-shell .auth-card h1{font-size:clamp(1.55rem,4vw,1.9rem);margin-bottom:6px}
 .auth-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
 .auth-top .auth-logo{margin-bottom:0}
-.auth-back{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--zamrud-700);white-space:nowrap}
+.auth-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 12px;border-radius:999px;background:var(--surface);border:1.5px solid var(--zamrud-800);font-weight:800;color:var(--zamrud-900);white-space:nowrap;box-shadow:var(--bayang)}.auth-back .ikon{width:18px;height:18px}
 .auth-back:hover{text-decoration:none;color:var(--zamrud-800)}
 .auth-benefits{position:relative;overflow:hidden;border-radius:24px;color:#fff;padding:clamp(26px,4.5vw,40px);
   background:linear-gradient(150deg,var(--zamrud-950),var(--zamrud-900) 55%,var(--zamrud-800));
@@ -36,7 +36,7 @@
   <section class="auth-card" aria-labelledby="auth-judul">
     <div class="auth-top">
       <img class="auth-logo" src="{{ asset('logo.svg') }}" alt="Logo Ekosistem Ekonomi Syariah" width="64" height="64">
-      <a class="auth-back" href="{{ route('home') }}"><span aria-hidden="true">←</span> Kembali ke Beranda</a>
+      <a class="auth-back" href="{{ route('home') }}">@include('partials.ikon', ['nama' => 'kembali'])<span>Beranda</span></a>
     </div>
     <h1 id="auth-judul">Masuk ke Akun</h1>
     <p class="auth-sub">Selamat datang kembali. Masuk untuk membuka dashboard pribadi dan melanjutkan perjalanan ekonomi syariah Anda.</p>

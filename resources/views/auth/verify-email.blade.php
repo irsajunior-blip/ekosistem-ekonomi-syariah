@@ -64,7 +64,7 @@
           @csrf
           <button class="btn" type="submit">Keluar</button>
       </form>
-      <a href="{{ route('home') }}">Kembali ke Beranda</a>
+      <a class="btn-kembali" href="{{ route('home') }}"><span class="btn-kembali-ikon">@include('partials.ikon', ['nama' => 'kembali'])</span><span>Beranda</span></a>
     </div>
 
     <div class="verify-seksi">

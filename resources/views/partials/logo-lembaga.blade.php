@@ -7,6 +7,6 @@
              onerror="this.remove();this.parentElement.classList.add('tanpa-logo')"
              onload="if(this.naturalWidth<=1&&this.naturalHeight<=1){this.remove();this.parentElement.classList.add('tanpa-logo')}">
     @endif
-    @php($panjangSingkatan = mb_strlen($l['singkatan']))
-    <span class="monogram {{ $panjangSingkatan <= 3 ? 'monogram-pendek' : ($panjangSingkatan <= 7 ? 'monogram-sedang' : ($panjangSingkatan <= 11 ? 'monogram-panjang' : 'monogram-sangat-panjang')) }}" aria-hidden="true">{{ $l['singkatan'] }}</span>
+    @php($panjangSingkatan = mb_strlen($l['nama']))
+    <span class="monogram {{ $panjangSingkatan <= 3 ? 'monogram-pendek' : ($panjangSingkatan <= 7 ? 'monogram-sedang' : ($panjangSingkatan <= 11 ? 'monogram-panjang' : 'monogram-sangat-panjang')) }}" aria-hidden="true">{{ $l['nama'] }}</span>
 </div>

@@ -34,10 +34,11 @@ class Lembaga
 
     public static function all(): array
     {
-        $logo = LogoLembaga::all();
-        return array_map(function (array $l) use ($logo) {
-            $l['logo'] = $logo[$l['slug']]['url'] ?? null;
-            $l['logo_gelap'] = $logo[$l['slug']]['gelap'] ?? false;
+        $logo = LogoData::all();
+        $gelap = ['mui', 'bank-indonesia', 'pegadaian-syariah'];
+        return array_map(function (array $l) use ($logo, $gelap) {
+            $l['logo'] = $logo[$l['slug']] ?? null;
+            $l['logo_gelap'] = in_array($l['slug'], $gelap, true);
             $l['diperiksa'] = $l['diperiksa'] ?? self::TANGGAL_AKSES;
             return $l;
         }, self::daftar());
