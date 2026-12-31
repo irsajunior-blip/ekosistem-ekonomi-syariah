@@ -16,6 +16,27 @@
   <p>{{ \App\Support\Bahasa::t('about.p4') }}</p>
 </section>
 
+<section class="panel pendiri" aria-labelledby="judul-pendiri">
+  <div class="pendiri-atas">
+    <div class="pendiri-medali" aria-hidden="true">IP</div>
+    <div>
+      <p class="pendiri-eyebrow">{{ \App\Support\Bahasa::t('about.founder_eyebrow') }}</p>
+      <h2 id="judul-pendiri">M. IRSA PERMANA</h2>
+      <p class="pendiri-peran">{{ \App\Support\Bahasa::t('about.founder_role') }}</p>
+    </div>
+  </div>
+  <p>{{ \App\Support\Bahasa::t('about.founder_p1') }}</p>
+  <p>{{ \App\Support\Bahasa::t('about.founder_p2') }}</p>
+  <blockquote class="pendiri-kutipan">{{ \App\Support\Bahasa::t('about.founder_quote') }}</blockquote>
+  <p class="pendiri-ig">
+    <span>{{ \App\Support\Bahasa::t('about.founder_ig') }}</span>
+    <a href="https://www.instagram.com/irsa.permana/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @irsa.permana">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/></svg>
+      <span dir="ltr">@irsa.permana</span>
+    </a>
+  </p>
+</section>
+
 <h2 class="section-title">{{ \App\Support\Bahasa::t('about.commit_t') }}</h2>
 <div class="grid grid-3">
   <article class="card">
