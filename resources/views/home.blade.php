@@ -33,6 +33,7 @@
 </div>
 </section>
 
+<div class="home-akhir">
 @include('partials.sponsor')
 
 <section class="panel home-prinsip" aria-labelledby="judul-prinsip">
@@ -43,4 +44,5 @@
         <div class="prinsip-item"><h3>{{ \App\Support\Bahasa::t('home.p3t') }}</h3><p>{{ \App\Support\Bahasa::t('home.p3') }}</p></div>
     </div>
 </section>
+</div>
 @endsection
