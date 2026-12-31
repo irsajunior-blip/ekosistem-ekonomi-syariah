@@ -99,7 +99,7 @@ class DashboardController extends Controller
     }
 
     /**
-     * Panel anggota khusus pemilik (ID Anggota 1): jumlah anggota yang
+     * Panel anggota khusus pemilik (ID Unique : 1): jumlah anggota yang
      * sudah daftar beserta daftarnya urut ID. Anggota lain ditolak,
      * tamu diarahkan masuk oleh middleware auth pada route-nya.
      */

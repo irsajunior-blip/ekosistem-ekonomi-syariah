@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\DB;
  * Kerja sama & sponsor halal: penjelasan kemitraan berbayar tanpa
  * paket harga dan formulir pengajuan resmi. Nilai serta bentuk kerja
  * sama dibahas langsung sesuai pengajuan dan kesepakatan kedua pihak.
- * Pengajuan tersimpan di dashboard pemilik (ID Anggota 1) dan
+ * Pengajuan tersimpan di dashboard pemilik (ID Unique : 1) dan
  * diberitahukan kepadanya melalui email bila pengirim email aktif.
  */
 class KerjasamaController extends Controller

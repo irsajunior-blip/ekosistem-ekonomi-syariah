@@ -27,10 +27,10 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(PasswordChange::class);
     }
 
-    /** Label ID anggota unik, angka polos: "ID Anggota 1". */
+    /** Label ID unik, angka polos: "ID Unique : 1". */
     public function memberIdLabel(): ?string
     {
-        return !empty($this->member_no) ? 'ID Anggota ' . (int) $this->member_no : null;
+        return !empty($this->member_no) ? 'ID Unique : ' . (int) $this->member_no : null;
     }
 
     /** Foto profil (data URI terkompresi) bila sudah diunggah. */

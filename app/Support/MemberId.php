@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Schema;
 
 /**
  * ID anggota unik berurutan: 1, 2, 3, ... tanpa batas, ditampilkan
- * sebagai angka polos (mis. "ID Anggota 1").
+ * sebagai angka polos (mis. "ID Unique : 1").
  *
  * Nomor diberikan saat akun didaftarkan dan bersifat permanen: nomor
  * akun yang dihapus tidak dipakai ulang, agar ID tidak pernah berpindah

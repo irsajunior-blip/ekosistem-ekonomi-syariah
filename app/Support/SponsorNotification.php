@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 /**
- * Pemberitahuan email kepada pemilik portal (ID Anggota 1) setiap ada
+ * Pemberitahuan email kepada pemilik portal (ID Unique : 1) setiap ada
  * pengajuan kemitraan. Kegagalan email tidak membatalkan pengajuan:
  * data tetap tersimpan dan tampil di dashboard pemilik.
  */

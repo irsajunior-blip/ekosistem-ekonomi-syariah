@@ -1,4 +1,4 @@
-{{-- Kepala akun: foto, nama, ID Anggota, lalu menu empat item. Simple, satu kolom. --}}
+{{-- Kepala akun: foto, nama, ID Unique, lalu menu empat item. Simple, satu kolom. --}}
 <div class="akun-kepala-kartu">
   <span class="akun-side-avatar">@include('partials.avatar', ['pengguna' => $user, 'kelas' => 'dash-avatar akun-avatar-besar'])</span>
   <div class="akun-kepala-teks">

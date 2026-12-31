@@ -61,7 +61,7 @@
   @isset($ringkasanAnggota)
   <section class="panel akun-panel akun-admin panel-anggota" aria-label="Jumlah anggota terdaftar">
     <h2>Anggota terdaftar</h2>
-    <p class="muted panel-anggota-teks">Panel khusus pemilik. ID unik menunjukkan urutan anggota yang sudah daftar.</p>
+    <p class="muted panel-anggota-teks">Panel khusus pemilik. ID Unique menunjukkan urutan anggota yang sudah daftar.</p>
     <div class="anggota-statistik">
       <div class="anggota-stat"><strong>{{ $ringkasanAnggota['total'] }}</strong><span>Total anggota</span></div>
       <div class="anggota-stat"><strong>{{ $ringkasanAnggota['terverifikasi'] }}</strong><span>Terverifikasi</span></div>

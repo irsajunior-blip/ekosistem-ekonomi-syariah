@@ -263,7 +263,7 @@ Vercel, lalu redeploy.
 
 Tombol Masuk dengan Google sudah terpasang di halaman masuk dan daftar.
 Akun hanya dibuat atau ditautkan bila Google menyatakan email pengguna
-terverifikasi; akun baru langsung aktif dan menerima ID Anggota berikutnya.
+terverifikasi; akun baru langsung aktif dan menerima ID Unique berikutnya.
 Sekali saja, oleh pemilik akun:
 
 1. Buka Google Cloud Console, buat atau pilih project, lalu buka
@@ -312,8 +312,8 @@ tetap dapat dikirim melalui formulir resmi di `/kerja-sama`, dan halaman
 menyatakan kontak langsung akan ditampilkan setelah diatur pemilik.
 
 Setiap pengajuan yang masuk tersimpan dan tampil di dashboard pemilik
-(ID Anggota 1). Aplikasi juga mengirim pemberitahuan email kepada
-pemilik ID Anggota 1 melalui pengirim Resend/SMTP yang sudah
+(ID Unique : 1). Aplikasi juga mengirim pemberitahuan email kepada
+pemilik ID Unique : 1 melalui pengirim Resend/SMTP yang sudah
 dikonfigurasi. Bila pengiriman email gagal, pengajuan tetap tersimpan
 dan tetap tampil di dashboard.
 

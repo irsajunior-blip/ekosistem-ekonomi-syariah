@@ -6,7 +6,7 @@
 <div class="akun-utama">
   <header class="akun-judul">
     <h1 class="page-title">Panel Anggota</h1>
-    <p class="lead">Khusus pemilik. ID unik menunjukkan urutan anggota yang sudah daftar, dari ID Anggota 1 dan seterusnya.</p>
+    <p class="lead">Khusus pemilik. ID Unique menunjukkan urutan anggota yang sudah daftar, dari ID Unique : 1 dan seterusnya.</p>
   </header>
 
   @if(! $dbReady || $statistik === null)
@@ -33,12 +33,12 @@
     <div class="table-wrap anggota-tabel-wrap">
       <table class="table anggota-tabel">
         <thead>
-          <tr><th>ID Anggota</th><th>Nama</th><th>Email</th><th>Status</th><th>Tanggal daftar</th><th>Metode login</th></tr>
+          <tr><th>ID Unique</th><th>Nama</th><th>Email</th><th>Status</th><th>Tanggal daftar</th><th>Metode login</th></tr>
         </thead>
         <tbody>
           @foreach($daftarAnggota as $a)
           <tr>
-            <td><span class="anggota-id">{{ $a['member_no'] ?? '—' }}</span></td>
+            <td><span class="anggota-id">{{ $a['member_no'] !== null ? 'ID Unique : ' . $a['member_no'] : '—' }}</span></td>
             <td class="anggota-nama">{{ $a['name'] }}</td>
             <td class="anggota-email">{{ $a['email'] }}</td>
             <td><span class="anggota-status {{ $a['terverifikasi'] ? 'anggota-status-ok' : 'anggota-status-belum' }}">{{ $a['terverifikasi'] ? 'Terverifikasi' : 'Belum terverifikasi' }}</span></td>

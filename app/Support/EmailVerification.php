@@ -87,9 +87,11 @@ class EmailVerification
         }
 
         $url = self::verificationUrl($user);
+        $labelId = $user->memberIdLabel();
         $subject = 'Verifikasi email akun Ekosistem Ekonomi Syariah';
         $text = "Assalamu'alaikum {$user->name},\n\n"
             . "Terima kasih sudah mendaftar di Ekosistem Ekonomi Syariah. "
+            . ($labelId ? "ID Anda adalah {$labelId}. " : '')
             . "Untuk mengaktifkan dashboard pribadi Anda, verifikasi alamat email ini melalui tautan berikut:\n\n"
             . $url . "\n\n"
             . 'Tautan berlaku ' . self::LINK_MINUTES . " menit. "
@@ -97,6 +99,7 @@ class EmailVerification
             . 'Ekosistem Ekonomi Syariah';
         $html = '<p>Assalamu\'alaikum ' . e($user->name) . ',</p>'
             . '<p>Terima kasih sudah mendaftar di <strong>Ekosistem Ekonomi Syariah</strong>. '
+            . ($labelId ? 'ID Anda adalah <strong>' . e($labelId) . '</strong>. ' : '')
             . 'Untuk mengaktifkan dashboard pribadi Anda, verifikasi alamat email ini:</p>'
             . '<p><a href="' . e($url) . '" style="display:inline-block;padding:12px 22px;background:#0b5d3b;color:#ffffff;'
             . 'text-decoration:none;border-radius:999px;font-weight:bold">Verifikasi Email Saya</a></p>'

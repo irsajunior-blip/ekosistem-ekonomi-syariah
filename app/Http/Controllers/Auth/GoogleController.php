@@ -155,7 +155,7 @@ class GoogleController extends Controller
 
         return redirect()->intended(route('dashboard'))
             ->with('status', $baru
-                ? 'Selamat datang, ' . $user->name . '. Akun Anda sudah aktif dengan ' . ($user->memberIdLabel() ?? 'ID Anggota') . '.'
+                ? 'Selamat datang, ' . $user->name . '. Akun Anda sudah aktif dengan ' . ($user->memberIdLabel() ?? 'ID Unique') . '.'
                 : 'Selamat datang kembali, ' . $user->name . '.');
     }
 }
