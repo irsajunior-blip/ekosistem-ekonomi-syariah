@@ -4,4 +4,4 @@ Disallow: /dashboard
 Disallow: /akun/
 Disallow: /verifikasi-email
 
-Sitemap: https://ekosistem-ekonomi-syariah.vercel.app/sitemap.xml
+Sitemap: https://ekosistem-syariah.my.id/sitemap.xml

@@ -4,7 +4,7 @@ Aplikasi web **Laravel 11** untuk ekosistem ekonomi syariah yang holistik:
 keuangan syariah, zakat-infaq-sedekah-wakaf (ZISWAF), pasar halal, UMKM
 syariah, dan edukasi literasi — dalam Bahasa Indonesia.
 
-Live di **https://ekosistem-ekonomi-syariah.vercel.app**, di-deploy ke
+Live di **https://ekosistem-syariah.my.id**, di-deploy ke
 **Vercel** memakai runtime PHP komunitas
 [`vercel-php`](https://github.com/vercel-community/php) dari repo GitHub
 `irsajunior-blip/ekosistem-ekonomi-syariah` (push ke `main` auto-deploy).
@@ -148,7 +148,7 @@ php artisan migrate
    | `APP_KEY` | hasil `php artisan key:generate --show` (wajib, jangan commit) |
    | `APP_ENV` | `production` |
    | `APP_DEBUG` | `false` |
-   | `APP_URL` | URL deployment Vercel Anda |
+   | `APP_URL` | https://ekosistem-syariah.my.id (domain resmi) |
    | `SESSION_DRIVER` | `cookie` |
    | `CACHE_STORE` | `array` |
    | `LOG_CHANNEL` | `stderr` |

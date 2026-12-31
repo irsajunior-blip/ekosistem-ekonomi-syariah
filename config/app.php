@@ -3,7 +3,7 @@ return [
     'name' => env('APP_NAME', 'Ekosistem Ekonomi Syariah'),
     'env' => env('APP_ENV', 'production'),
     'debug' => (bool) env('APP_DEBUG', false),
-    'url' => env('APP_URL', 'http://localhost'),
+    'url' => env('APP_URL', 'https://ekosistem-syariah.my.id'),
     'timezone' => env('APP_TIMEZONE', 'Asia/Jakarta'),
     'locale' => env('APP_LOCALE', 'id'),
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),

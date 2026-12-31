@@ -203,7 +203,7 @@ def main() -> int:
 
 
 
-SITUS_LIVE = "https://ekosistem-ekonomi-syariah.vercel.app"
+SITUS_LIVE = "https://ekosistem-syariah.my.id"
 
 def verifikasi_live() -> int:
     """Buktikan harga di harian.json benar-benar tampil di situs live.

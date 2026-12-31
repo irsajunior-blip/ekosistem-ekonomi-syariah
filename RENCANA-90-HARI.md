@@ -1,7 +1,7 @@
 # Rencana 90 Hari — Ekosistem Ekonomi Syariah
 
 **Pemilik:** M. Irsa Permana (Lacamoraa), mahasiswa Ekonomi Syariah UIN Kiai Ageng Muhammad Besari Ponorogo
-**Web:** https://ekosistem-ekonomi-syariah.vercel.app
+**Web:** https://ekosistem-syariah.my.id
 **Periode:** 1 Januari – 31 Maret 2027 (13 minggu)
 **Tujuan periode ini:** membangun bukti nyata — pengguna, UMKM terbantu, dan mitra pertama — sebelum berbicara dengan investor.
 
