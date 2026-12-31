@@ -2,10 +2,6 @@
 @section('title', \App\Support\Bahasa::t('home.title'))
 @section('content')
 <section class="hero hero-home" aria-labelledby="judul-beranda">
-    <div class="hero-top">
-        <img class="hero-logo" src="{{ asset('logo.svg') }}" alt="{{ \App\Support\Bahasa::t('logo.alt') }}" width="40" height="40">
-        <p class="hero-eyebrow">{{ \App\Support\Bahasa::t('home.eyebrow') }}</p>
-    </div>
     <h1 id="judul-beranda">{{ \App\Support\Bahasa::t('home.h1') }}</h1>
     <p class="hero-lead">{{ \App\Support\Bahasa::t('home.lead') }}</p>
     <div class="hero-actions">
