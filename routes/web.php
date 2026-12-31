@@ -21,6 +21,14 @@ use App\Http\Controllers\ZiswafController;
 use App\Http\Controllers\KerjasamaController;
 use App\Http\Controllers\TentangController;
 use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\KepercayaanController;
+use App\Http\Controllers\PetaController;
+use App\Http\Controllers\CekHalalController;
+use App\Http\Controllers\KelasController;
+use App\Http\Controllers\PeluangController;
+use App\Http\Controllers\UmkmNaikKelasController;
+use App\Http\Controllers\DataTerbukaController;
+use App\Http\Controllers\RevolusiController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -112,3 +120,14 @@ Route::get('/tentang-kami', [TentangController::class, 'index'])->name('tentang.
 // Kerja sama & sponsor halal
 Route::get('/kerja-sama', [KerjasamaController::class, 'index'])->name('kerja-sama.index');
 Route::post('/kerja-sama', [KerjasamaController::class, 'store'])->name('kerja-sama.store');
+
+// Sembilan ide revolusi ekosistem
+Route::get('/revolusi', [RevolusiController::class, 'index'])->name('revolusi.index');
+Route::get('/kepercayaan', [KepercayaanController::class, 'index'])->name('kepercayaan.index');
+Route::get('/peta-ekosistem', [PetaController::class, 'index'])->name('peta.index');
+Route::get('/cek-halal', [CekHalalController::class, 'index'])->name('cek-halal.index');
+Route::get('/kelas-komunitas', [KelasController::class, 'index'])->name('kelas.index');
+Route::get('/peluang-syariah', [PeluangController::class, 'index'])->name('peluang.index');
+Route::get('/data-terbuka', [DataTerbukaController::class, 'index'])->name('data-terbuka.index');
+Route::get('/data-terbuka.json', [DataTerbukaController::class, 'json'])->name('data-terbuka.json');
+Route::get('/umkm-naik-kelas', [UmkmNaikKelasController::class, 'index'])->name('umkm-naik-kelas.index');

@@ -15,7 +15,7 @@ class SitemapController extends Controller
             '/edukasi', '/kalkulator-zakat', '/skor-kesiapan', '/radar-syariah',
             '/jejak-ponorogo-madiun', '/simulasi-akad', '/tanya-syariah',
             '/kalkulator-faraid', '/kalender-syariah', '/panduan-sertifikasi-halal',
-            '/umkm-halal-ponorogo-madiun', '/tentang-kami', '/kerja-sama',
+            '/umkm-halal-ponorogo-madiun', '/tentang-kami', '/kerja-sama', '/revolusi', '/kepercayaan', '/peta-ekosistem', '/cek-halal', '/kelas-komunitas', '/peluang-syariah', '/data-terbuka', '/umkm-naik-kelas',
         ];
         foreach (Lembaga::all() as $l) {
             if (!empty($l['slug'])) $halaman[] = '/lembaga/' . $l['slug'];

@@ -58,6 +58,7 @@
             <a href="{{ route('jejak.index') }}" class="{{ request()->routeIs('jejak.*') ? 'active' : '' }}" {!! request()->routeIs('jejak.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.local') }}</a>
             <a href="{{ route('simulasi.index') }}" class="{{ request()->routeIs('simulasi.*') ? 'active' : '' }}" {!! request()->routeIs('simulasi.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.simulation') }}</a>
             <a href="{{ route('tanya.index') }}" class="{{ request()->routeIs('tanya.*') ? 'active' : '' }}" {!! request()->routeIs('tanya.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.ask') }}</a>
+            <a href="{{ route('revolusi.index') }}" class="{{ request()->routeIs('revolusi.*','kepercayaan.*','peta.*','cek-halal.*','kelas.*','peluang.*','data-terbuka.*','umkm-naik-kelas.*') ? 'active' : '' }}">Revolusi Ekosistem</a>
             <a href="{{ route('faraid.index') }}" class="{{ request()->routeIs('faraid.*') ? 'active' : '' }}" {!! request()->routeIs('faraid.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.faraid') }}</a>
             <a href="{{ route('kalender.index') }}" class="{{ request()->routeIs('kalender.*') ? 'active' : '' }}" {!! request()->routeIs('kalender.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.calendar') }}</a>
             <a href="{{ route('halal.panduan') }}" class="{{ request()->routeIs('halal.*') ? 'active' : '' }}" {!! request()->routeIs('halal.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.halal_cert') }}</a>
@@ -108,6 +109,14 @@
                     <a href="{{ route('radar.index') }}" class="{{ request()->routeIs('radar.*') ? 'active' : '' }}" {!! request()->routeIs('radar.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.radar') }}</a>
                     <a href="{{ route('simulasi.index') }}" class="{{ request()->routeIs('simulasi.*') ? 'active' : '' }}" {!! request()->routeIs('simulasi.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.simulation') }}</a>
                     <a href="{{ route('tanya.index') }}" class="{{ request()->routeIs('tanya.*') ? 'active' : '' }}" {!! request()->routeIs('tanya.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.ask') }}</a>
+                    <a href="{{ route('revolusi.index') }}">Revolusi Ekosistem</a>
+                    <a href="{{ route('kepercayaan.index') }}">Lencana Kepercayaan</a>
+                    <a href="{{ route('peta.index') }}">Peta Ekosistem</a>
+                    <a href="{{ route('cek-halal.index') }}">Cek Halal Cepat</a>
+                    <a href="{{ route('kelas.index') }}">Kelas dan Komunitas</a>
+                    <a href="{{ route('peluang.index') }}">Peluang Syariah</a>
+                    <a href="{{ route('data-terbuka.index') }}">Data Terbuka</a>
+                    <a href="{{ route('umkm-naik-kelas.index') }}">UMKM Naik Kelas</a>
                 </div>
             </div>
             <div class="nav-grup">
@@ -138,6 +147,9 @@
                 <a href="{{ route('kalender.index') }}" class="{{ request()->routeIs('kalender.*') ? 'active' : '' }}" {!! request()->routeIs('kalender.*') ? 'aria-current="page"' : '' !!}><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'kalender'])</span><span>{{ \App\Support\Bahasa::t('nav.calendar') }}</span></a>
                 <a href="{{ route('halal.panduan') }}" class="{{ request()->routeIs('halal.*') ? 'active' : '' }}" {!! request()->routeIs('halal.*') ? 'aria-current="page"' : '' !!}><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'sertifikasi'])</span><span>{{ \App\Support\Bahasa::t('nav.halal_cert') }}</span></a>
                 <a href="{{ route('umkm-halal.index') }}" class="{{ request()->routeIs('umkm-halal.*') ? 'active' : '' }}" {!! request()->routeIs('umkm-halal.*') ? 'aria-current="page"' : '' !!}><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'umkm'])</span><span>{{ \App\Support\Bahasa::t('nav.local_msme') }}</span></a>
+                <a href="{{ route('revolusi.index') }}"><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'skor'])</span><span>Revolusi Ekosistem</span></a>
+                <a href="{{ route('cek-halal.index') }}"><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'sertifikasi'])</span><span>Cek Halal Cepat</span></a>
+                <a href="{{ route('peta.index') }}"><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'jejak'])</span><span>Peta Ekosistem</span></a>
                 <a href="{{ route('kerja-sama.index') }}" class="{{ request()->routeIs('kerja-sama.*') ? 'active' : '' }}" {!! request()->routeIs('kerja-sama.*') ? 'aria-current="page"' : '' !!}><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'kerja-sama'])</span><span>{{ \App\Support\Bahasa::t('footer.partnership') }}</span></a>
                 <a href="{{ route('tentang.index') }}" class="{{ request()->routeIs('tentang.*') ? 'active' : '' }}" {!! request()->routeIs('tentang.*') ? 'aria-current="page"' : '' !!}><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'tentang'])</span><span>{{ \App\Support\Bahasa::t('nav.about') }}</span></a>
             </div>
