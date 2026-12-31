@@ -74,6 +74,7 @@ class DashboardController extends Controller
         }
 
         $pengajuanKerjaSama = null;
+        $ringkasanAnggota = null;
         if ($dbReady && (int) ($request->user()->member_no ?? 0) === 1) {
             try {
                 if (Schema::hasTable('kerjasama_pengajuan')) {
@@ -82,10 +83,12 @@ class DashboardController extends Controller
             } catch (\Throwable $e) {
                 $pengajuanKerjaSama = collect();
             }
+            $ringkasanAnggota = self::statistikAnggota();
         }
 
         return view('dashboard.index', [
             'pengajuanKerjaSama' => $pengajuanKerjaSama,
+            'ringkasanAnggota' => $ringkasanAnggota,
             'ringkasan' => $ringkasan,
             'user' => $request->user(),
             'riwayat' => $riwayat,
@@ -93,6 +96,80 @@ class DashboardController extends Controller
             'skor' => $skor ?? self::skorDariSesi($request),
             'haul' => $haul ?? self::haulDariSesi($request),
         ]);
+    }
+
+    /**
+     * Panel anggota khusus pemilik (ID Anggota 1): jumlah anggota yang
+     * sudah daftar beserta daftarnya urut ID. Anggota lain ditolak,
+     * tamu diarahkan masuk oleh middleware auth pada route-nya.
+     */
+    public function anggota(Request $request)
+    {
+        abort_unless((int) ($request->user()->member_no ?? 0) === 1, 403);
+
+        $dbReady = DatabaseSetup::ensure();
+        $statistik = null;
+        $daftar = collect();
+        if ($dbReady) {
+            $statistik = self::statistikAnggota();
+            try {
+                $kolom = ['member_no', 'name', 'email', 'email_verified_at', 'created_at'];
+                $adaGoogle = Schema::hasColumn('users', 'google_id');
+                if ($adaGoogle) {
+                    $kolom[] = 'google_id';
+                }
+                $daftar = DB::table('users')
+                    ->select($kolom)
+                    ->orderByRaw('member_no IS NULL, member_no ASC, created_at ASC')
+                    ->get()
+                    ->map(function ($a) use ($adaGoogle) {
+                        return [
+                            'member_no' => $a->member_no !== null ? (int) $a->member_no : null,
+                            'name' => (string) $a->name,
+                            'email' => (string) $a->email,
+                            'terverifikasi' => ! empty($a->email_verified_at),
+                            'daftar_pada' => $a->created_at
+                                ? \Illuminate\Support\Carbon::parse((string) $a->created_at)
+                                    ->setTimezone('Asia/Jakarta')
+                                    ->translatedFormat('j F Y, H:i') . ' WIB'
+                                : null,
+                            'metode' => $adaGoogle && ! empty($a->google_id) ? 'Google' : 'Email',
+                        ];
+                    });
+            } catch (\Throwable $e) {
+                $daftar = collect();
+            }
+        }
+
+        return view('dashboard.anggota', [
+            'user' => $request->user(),
+            'dbReady' => $dbReady,
+            'statistik' => $statistik,
+            'daftarAnggota' => $daftar,
+        ]);
+    }
+
+    /**
+     * Hitungan anggota untuk panel pemilik. Null bila database belum siap.
+     * @return array{total:int,terverifikasi:int,belum_terverifikasi:int,google:int}|null
+     */
+    private static function statistikAnggota(): ?array
+    {
+        try {
+            $total = (int) DB::table('users')->count();
+            $terverifikasi = (int) DB::table('users')->whereNotNull('email_verified_at')->count();
+            $google = Schema::hasColumn('users', 'google_id')
+                ? (int) DB::table('users')->whereNotNull('google_id')->where('google_id', '!=', '')->count()
+                : 0;
+            return [
+                'total' => $total,
+                'terverifikasi' => $terverifikasi,
+                'belum_terverifikasi' => max(0, $total - $terverifikasi),
+                'google' => $google,
+            ];
+        } catch (\Throwable $e) {
+            return null;
+        }
     }
 
     /**

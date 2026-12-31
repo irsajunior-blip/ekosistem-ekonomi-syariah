@@ -58,6 +58,19 @@
     <h1 class="page-title">Assalamu'alaikum, {{ $user->name ?? 'Pengguna' }}</h1>
     <p class="lead">Ini ringkasan akun Anda. Semua yang penting ada di halaman ini.</p>
   </header>
+  @isset($ringkasanAnggota)
+  <section class="panel akun-panel akun-admin panel-anggota" aria-label="Jumlah anggota terdaftar">
+    <h2>Anggota terdaftar</h2>
+    <p class="muted panel-anggota-teks">Panel khusus pemilik. ID unik menunjukkan urutan anggota yang sudah daftar.</p>
+    <div class="anggota-statistik">
+      <div class="anggota-stat"><strong>{{ $ringkasanAnggota['total'] }}</strong><span>Total anggota</span></div>
+      <div class="anggota-stat"><strong>{{ $ringkasanAnggota['terverifikasi'] }}</strong><span>Terverifikasi</span></div>
+      <div class="anggota-stat"><strong>{{ $ringkasanAnggota['belum_terverifikasi'] }}</strong><span>Belum terverifikasi</span></div>
+      <div class="anggota-stat"><strong>{{ $ringkasanAnggota['google'] }}</strong><span>Login Google</span></div>
+    </div>
+    <p class="panel-anggota-aksi"><a class="btn btn-primary" href="{{ route('dashboard.anggota') }}">Lihat Daftar Anggota</a></p>
+  </section>
+  @endisset
   @isset($pengajuanKerjaSama)
   <section class="panel akun-panel akun-admin" aria-label="Pengajuan sponsor masuk">
     <h2>Pengajuan sponsor masuk</h2>

@@ -1113,3 +1113,27 @@ html[dir="rtl"] .sponsor{background-position:left -34px center}
 .auth-top .brand-text,.verify-logo .brand-text{flex:none}
 .auth-top .brand-text strong,.auth-top .brand-text small,
 .verify-logo .brand-text strong,.verify-logo .brand-text small{white-space:nowrap}
+
+/* Panel anggota khusus pemilik (ID Anggota 1): zamrud-emas, motif girih hidup */
+.panel-anggota{position:relative;overflow:hidden;
+  background-image:var(--motif-girih-zamrud);background-size:64px}
+.panel-anggota>*{position:relative;z-index:1}
+.panel-anggota-teks{margin:0 0 16px}
+.anggota-statistik{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+@media (min-width:700px){.anggota-statistik{grid-template-columns:repeat(4,1fr)}}
+.anggota-stat{background:linear-gradient(150deg,var(--zamrud-950),var(--zamrud-800));
+  border:1px solid var(--emas-400);border-radius:14px;padding:16px 14px;text-align:center;color:#fff}
+.anggota-stat strong{display:block;font-family:var(--font-judul);font-size:2rem;line-height:1.1;color:var(--emas-300,#e8c766)}
+.anggota-stat span{display:block;margin-top:4px;font-size:.86rem;color:#cfe3d5}
+.panel-anggota-aksi{margin:18px 0 0}
+.anggota-tabel-wrap{margin:14px 0 0}
+.anggota-tabel{min-width:640px}
+.anggota-tabel th{width:auto;white-space:nowrap}
+.anggota-tabel td{vertical-align:top}
+.anggota-id{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 8px;
+  border-radius:999px;background:var(--emas-400);color:var(--zamrud-950);font-weight:800}
+.anggota-nama{font-weight:700;color:var(--zamrud-950);overflow-wrap:break-word}
+.anggota-email{overflow-wrap:anywhere}
+.anggota-status{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.82rem;font-weight:700;white-space:nowrap}
+.anggota-status-ok{background:var(--zamrud-50);color:var(--zamrud-800);border:1px solid var(--zamrud-700)}
+.anggota-status-belum{background:#fdf6e3;color:#7a5200;border:1px solid var(--emas-400)}

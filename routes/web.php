@@ -70,6 +70,8 @@ Route::middleware('auth')->group(function () {
         ->name('verification.change-email');
 });
 Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard');
+// Panel anggota khusus pemilik (ID Anggota 1); penjagaan di controller.
+Route::get('/dashboard/anggota', [DashboardController::class, 'anggota'])->middleware(['auth', 'verified'])->name('dashboard.anggota');
 Route::post('/dashboard/hapus-akun', [AuthController::class, 'destroy'])->middleware('auth')->name('account.destroy');
 
 // Akun simple: Dashboard, Profil, Pengaturan, Keluar. Ringkasan akun
