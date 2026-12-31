@@ -2,8 +2,8 @@
     <div class="lembaga-head">
         @include('partials.logo-lembaga', ['l' => $l])
         <div>
-            <span class="badge">{{ $kategoriList[$l['kategori']] ?? $l['kategori'] }}</span>
             <h3>{{ $l['nama'] }}</h3>
+            <span class="badge badge-kategori">{{ $kategoriList[$l['kategori']] ?? $l['kategori'] }}</span>
         </div>
     </div>
     <p>{{ $l['peran'] }}</p>

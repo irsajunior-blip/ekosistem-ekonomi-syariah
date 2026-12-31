@@ -6,8 +6,8 @@
     <div class="lembaga-head">
         @include('partials.logo-lembaga', ['l' => $lembaga, 'besar' => true])
         <div>
-            <span class="badge">{{ $kategoriNama }}</span>
             <h1 class="page-title">{{ $lembaga['nama'] }}</h1>
+            <span class="badge badge-kategori">{{ $kategoriNama }}</span>
             <p class="lead">{{ $lembaga['peran'] }}</p>
         </div>
     </div>
