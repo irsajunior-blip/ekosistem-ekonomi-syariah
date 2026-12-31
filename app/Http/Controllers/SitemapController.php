@@ -11,7 +11,7 @@ class SitemapController extends Controller
     public function index(): Response
     {
         $halaman = [
-            '/', '/lembaga', '/keuangan-syariah', '/ziswaf', '/pasar-halal-umkm',
+            '/', '/lembaga', '/bandingkan-lembaga', '/keuangan-syariah', '/ziswaf', '/pasar-halal-umkm',
             '/edukasi', '/kalkulator-zakat', '/skor-kesiapan', '/radar-syariah',
             '/jejak-ponorogo-madiun', '/simulasi-akad', '/tanya-syariah',
             '/kalkulator-faraid', '/kalender-syariah', '/panduan-sertifikasi-halal',

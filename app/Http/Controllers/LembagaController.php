@@ -43,6 +43,25 @@ class LembagaController extends Controller
         ]);
     }
 
+    public function bandingkan(Request $request)
+    {
+        $semua = Lembaga::all();
+        $pilih = [];
+        foreach (['a', 'b', 'c'] as $kunci) {
+            $slug = (string) $request->query($kunci, '');
+            $pilih[$kunci] = $slug !== '' ? Lembaga::find($slug) : null;
+        }
+        if (!array_filter($pilih)) {
+            $pilih = ['a' => Lembaga::find('bsi'), 'b' => Lembaga::find('bank-muamalat'), 'c' => null];
+        }
+        return view('lembaga.bandingkan', [
+            'semua' => $semua,
+            'pilih' => $pilih,
+            'kategoriList' => Lembaga::KATEGORI,
+            'tanggalAkses' => Lembaga::TANGGAL_AKSES,
+        ]);
+    }
+
     /**
      * Sajikan logo lembaga sebagai berkas tersendiri yang dapat
      * di-cache peramban, agar HTML direktori tidak lagi memuat

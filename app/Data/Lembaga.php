@@ -36,7 +36,7 @@ class Lembaga
     public static function all(): array
     {
         $logo = LogoData::all();
-        $gelap = ['mui', 'bank-indonesia', 'pegadaian-syariah'];
+        $gelap = ['bank-indonesia', 'pegadaian-syariah'];
         return array_map(function (array $l) use ($logo, $gelap) {
             $l['logo'] = $logo[$l['slug']] ?? null;
             $l['logo_gelap'] = in_array($l['slug'], $gelap, true);

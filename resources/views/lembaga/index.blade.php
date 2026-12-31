@@ -23,6 +23,7 @@
     @endif
 </form>
 
+<p><a class="btn btn-primary" href="{{ route('lembaga.bandingkan') }}">Bandingkan Lembaga</a></p>
 <h2 class="section-title">Daftar Lembaga</h2>
 <p class="muted" aria-live="polite">Menampilkan {{ $lembaga->count() }} lembaga{{ ($q !== '' || $kategori !== '') ? ' untuk filter yang dipilih' : '' }}.</p>
 @if($lembaga->isEmpty())

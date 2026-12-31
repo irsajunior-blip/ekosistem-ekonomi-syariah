@@ -68,6 +68,7 @@ Route::get('/edukasi', [EdukasiController::class, 'index'])->name('edukasi.index
 Route::get('/edukasi/{slug}', [EdukasiController::class, 'show'])->name('edukasi.show');
 
 Route::get('/lembaga', [LembagaController::class, 'index'])->name('lembaga.index');
+Route::get('/bandingkan-lembaga', [LembagaController::class, 'bandingkan'])->name('lembaga.bandingkan');
 Route::get('/lembaga/{slug}', [LembagaController::class, 'show'])->name('lembaga.show');
 Route::get('/logo-lembaga/{slug}', [LembagaController::class, 'logo'])->name('lembaga.logo');
 
