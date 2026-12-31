@@ -84,7 +84,15 @@ main:focus{outline:none}
 .nav-wrap{display:flex;align-items:center;gap:18px;padding:10px 0;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;color:#fff;min-height:52px;flex:none}
 .brand:hover{text-decoration:none}
-.brand img{border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.logo-lockup{display:inline-flex;align-items:center;gap:12px;color:#fff}
+.logo-lockup img{border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.35);flex:none}
+.logo-besar img{width:48px;height:48px}
+.logo-besar .brand-text strong{font-size:1.22rem}
+.logo-besar .brand-text small{font-size:.78rem}
+.logo-tema-terang{color:var(--zamrud-950)}
+.logo-tema-terang .brand-text strong span{color:var(--emas-600,#a87b00)}
+.logo-tema-terang .brand-text small{color:var(--muted)}
+.verify-logo{margin-bottom:16px}
 .brand-text{display:flex;flex-direction:column;line-height:1.15}
 .brand-text strong{font-size:1.14rem;font-weight:800;letter-spacing:.01em}
 .brand-text strong span{color:var(--emas-300)}
@@ -313,7 +321,6 @@ main:focus{outline:none}
 .auth-card{width:min(460px,100%);background:var(--surface);border:1px solid var(--garis);
   border-radius:24px;padding:clamp(26px,5vw,40px);box-shadow:var(--bayang-hover);text-align:center}
 .auth-card h1{font-size:clamp(1.5rem,6.5vw,1.85rem);font-weight:700;overflow-wrap:break-word}
-.auth-logo{border-radius:18px;margin-bottom:16px}
 .auth-sub{color:var(--tinta-2)}
 .auth-card .form{text-align:left;margin-top:20px}
 .auth-switch{margin-top:20px;color:var(--tinta-2)}
@@ -356,9 +363,7 @@ main:focus{outline:none}
 .site-footer .muted{color:#a9cbb5}
 .site-footer a{color:var(--emas-300)}
 .footer-legal{font-size:.82rem;line-height:1.55}
-.footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.footer-brand img{border-radius:12px}
-.footer-brand strong{font-size:1.08rem}
+.footer-brand{margin-bottom:14px}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.14);padding:18px 0 26px;
   font-size:.9rem;color:#a9cbb5;display:flex;gap:8px 24px;flex-wrap:wrap;justify-content:space-between}
 .bottom-nav{display:none}
@@ -618,7 +623,8 @@ html[dir="rtl"] input[type="number"],html[dir="rtl"] input[type="tel"]{direction
   .site-header .container{width:calc(100% - 20px)}
   .nav-wrap{flex-wrap:wrap;gap:5px 8px;padding:7px 0 6px;row-gap:5px}
   .brand{order:1;gap:7px;min-height:32px;flex:none}
-  .brand img{width:28px;height:28px;border-radius:8px;flex:none}
+  .brand .logo-lockup{gap:7px}
+  .brand .logo-lockup img{width:28px;height:28px;border-radius:8px}
   .brand-text{flex:none;line-height:1.1}
   .brand-text strong{font-size:.92rem;white-space:nowrap}
   .brand-text small{display:block;font-size:.54rem;letter-spacing:.09em}
@@ -641,7 +647,7 @@ html[dir="rtl"] input[type="number"],html[dir="rtl"] input[type="tel"]{direction
   html[dir="rtl"] .lang-switch{margin:0}
 }
 @media (max-width:380px){
-  .brand img{width:26px;height:26px}
+  .brand .logo-lockup img{width:26px;height:26px}
   .brand-text strong{font-size:.86rem}
   .brand-text small{font-size:.5rem}
   .btn-login,.header-actions .btn-register{padding:5px 9px;font-size:.74rem}

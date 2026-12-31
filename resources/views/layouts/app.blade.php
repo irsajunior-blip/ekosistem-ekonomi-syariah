@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=36' }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=37' }}">
     @include('partials.fitur-baru-css')
 </head>
 <body>
@@ -33,11 +33,7 @@
 <header class="site-header">
     <div class="container nav-wrap">
         <a class="brand" href="{{ route('home') }}" aria-label="{{ \App\Support\Bahasa::t('brand.aria') }}">
-            <img src="{{ asset('logo.svg') }}" alt="{{ \App\Support\Bahasa::t('logo.alt') }}" width="44" height="44">
-            <span class="brand-text">
-                <strong>Ekosistem <span>Syariah</span></strong>
-                <small>{{ \App\Support\Bahasa::t('brand.small') }}</small>
-            </span>
+            @include('partials.logo', ['ukuran' => 'sedang', 'tema' => 'gelap'])
         </a>
         <nav class="main-nav" aria-label="{{ \App\Support\Bahasa::t('nav.main') }}">
             <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}" {!! request()->routeIs('home') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.home') }}</a>
@@ -131,8 +127,7 @@
     <div class="container footer-grid">
         <div>
             <div class="footer-brand">
-                <img src="{{ asset('logo.svg') }}" alt="{{ \App\Support\Bahasa::t('logo.alt') }}" width="48" height="48">
-                <strong>Ekosistem Ekonomi Syariah</strong>
+                @include('partials.logo', ['ukuran' => 'besar', 'tema' => 'gelap'])
             </div>
             <p class="muted">{{ \App\Support\Bahasa::t('footer.desc') }}</p>
         </div>

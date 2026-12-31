@@ -15,7 +15,7 @@
 
 <div class="verify-shell">
   <section class="verify-card" aria-labelledby="verify-judul">
-    <img class="auth-logo" src="{{ asset('logo.svg') }}" alt="Logo Ekosistem Ekonomi Syariah" width="64" height="64">
+    <div class="verify-logo">@include('partials.logo', ['ukuran' => 'besar', 'tema' => 'terang'])</div>
     <h1 id="verify-judul">Verifikasi Email Anda</h1>
     <p>Assalamu'alaikum {{ $user->name }}. Akun Anda sudah dibuat, tetapi dashboard pribadi baru aktif setelah alamat email berikut terverifikasi:</p>
     <p><span class="verify-email">{{ $user->email }}</span>@if($user->memberIdLabel()) <span class="akun-id">{{ $user->memberIdLabel() }}</span>@endif</p>

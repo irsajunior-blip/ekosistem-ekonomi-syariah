@@ -6,7 +6,6 @@
 .auth-shell .auth-card{width:100%;text-align:left}
 .auth-shell .auth-card h1{font-size:clamp(1.55rem,4vw,1.9rem);margin-bottom:6px}
 .auth-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
-.auth-top .auth-logo{margin-bottom:0}
 .auth-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 12px;border-radius:999px;background:var(--surface);border:1.5px solid var(--zamrud-800);font-weight:800;color:var(--zamrud-900);white-space:nowrap;box-shadow:var(--bayang)}.auth-back .ikon{width:18px;height:18px}
 .auth-back:hover{text-decoration:none;color:var(--zamrud-800)}
 .auth-benefits{position:relative;overflow:hidden;border-radius:24px;color:#fff;padding:clamp(26px,4.5vw,40px);
@@ -35,7 +34,7 @@
 <div class="auth-shell">
   <section class="auth-card" aria-labelledby="auth-judul">
     <div class="auth-top">
-      <img class="auth-logo" src="{{ asset('logo.svg') }}" alt="{{ \App\Support\Bahasa::t('logo.alt') }}" width="64" height="64">
+      @include('partials.logo', ['ukuran' => 'besar', 'tema' => 'terang'])
       <a class="auth-back" href="{{ route('home') }}"><span>{{ \App\Support\Bahasa::t('nav.home') }}</span></a>
     </div>
     <h1 id="auth-judul">{{ \App\Support\Bahasa::t('reg.h1') }}</h1>
