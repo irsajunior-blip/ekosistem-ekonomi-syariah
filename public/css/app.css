@@ -993,3 +993,109 @@ html[dir="rtl"] .pendiri-kutipan{border-radius:8px 0 0 8px}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
+
+/* ============================================================
+   Motif keuangan syariah yang hidup (v47, 31 Des 2026).
+   Corak orisinal SVG lokal: girih bintang delapan, garis
+   kontur pertumbuhan, lengkung mihrab, koin dinar abstrak,
+   anyaman arabesque. Opasitas rendah, kontras teks tetap kuat,
+   tanpa gradien kabut dan tanpa gambar stok.
+   ============================================================ */
+:root{
+  --motif-girih-emas:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' fill='none' stroke='%23f2c94c' stroke-opacity='.17'%3E%3Cpath d='M48 14 82 48 48 82 14 48Z'/%3E%3Cpath d='M24 24h48v48H24Z'/%3E%3Ccircle cx='48' cy='48' r='7'/%3E%3Cpath d='M48 0v14M48 82v14M0 48h14M82 48h14'/%3E%3Cpath d='M0 12 12 0M84 0l12 12M96 84 84 96M12 96 0 84'/%3E%3C/svg%3E");
+  --motif-girih-zamrud:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' fill='none' stroke='%230b5d3b' stroke-opacity='.07'%3E%3Cpath d='M48 14 82 48 48 82 14 48Z'/%3E%3Cpath d='M24 24h48v48H24Z'/%3E%3Ccircle cx='48' cy='48' r='7'/%3E%3Cpath d='M48 0v14M48 82v14M0 48h14M82 48h14'/%3E%3Cpath d='M0 12 12 0M84 0l12 12M96 84 84 96M12 96 0 84'/%3E%3C/svg%3E");
+  --motif-kontur-emas:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 140' fill='none' stroke='%23f2c94c' stroke-opacity='.22'%3E%3Cpath d='M0 122C60 116 92 96 132 82S220 42 260 20'/%3E%3Cpath d='M0 140C62 132 96 112 138 98S226 58 260 38'/%3E%3Cpath d='M0 104C56 100 88 80 126 66S214 28 260 4'/%3E%3Ccircle cx='132' cy='82' r='3.5' fill='%23f2c94c' fill-opacity='.5' stroke='none'/%3E%3Ccircle cx='206' cy='48' r='3.5' fill='%23f2c94c' fill-opacity='.5' stroke='none'/%3E%3C/svg%3E");
+  --motif-kontur-zamrud:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 140' fill='none' stroke='%230b5d3b' stroke-opacity='.13'%3E%3Cpath d='M0 122C60 116 92 96 132 82S220 42 260 20'/%3E%3Cpath d='M0 140C62 132 96 112 138 98S226 58 260 38'/%3E%3Cpath d='M0 104C56 100 88 80 126 66S214 28 260 4'/%3E%3Ccircle cx='132' cy='82' r='3.5' fill='%23c99700' fill-opacity='.45' stroke='none'/%3E%3Ccircle cx='206' cy='48' r='3.5' fill='%23c99700' fill-opacity='.45' stroke='none'/%3E%3C/svg%3E");
+  --motif-mihrab:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 96' fill='none' stroke='%230b5d3b' stroke-opacity='.08'%3E%3Cpath d='M10 96V44C10 26 24 18 36 6c12 12 26 20 26 38v52'/%3E%3Cpath d='M18 96V46c0-13 9-19 18-28 9 9 18 15 18 28v50'/%3E%3Cpath d='M0 95.5h72'/%3E%3C/svg%3E");
+  --motif-dinar-zamrud:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 88' fill='none' stroke='%230b5d3b' stroke-opacity='.14'%3E%3Ccircle cx='44' cy='44' r='31'/%3E%3Ccircle cx='44' cy='44' r='23' stroke-dasharray='3 4'/%3E%3Cpath d='M44 31l13 13-13 13-13-13Z'/%3E%3Cpath d='M35 35h18v18H35Z'/%3E%3C/svg%3E");
+  --motif-dinar-emas:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 88' fill='none' stroke='%23c99700' stroke-opacity='.2'%3E%3Ccircle cx='44' cy='44' r='31'/%3E%3Ccircle cx='44' cy='44' r='23' stroke-dasharray='3 4'/%3E%3Cpath d='M44 31l13 13-13 13-13-13Z'/%3E%3Cpath d='M35 35h18v18H35Z'/%3E%3C/svg%3E");
+  --motif-anyaman:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b5d3b' stroke-opacity='.16'%3E%3Cpath d='M0 24 24 0M-6 6 6-6M18 30l12-12M0 0l24 24M-6 18 6 30M18-6l12 12'/%3E%3C/svg%3E");
+  --motif-bintang:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c99700' stroke-width='1.4'%3E%3Cpath d='M12 2l7 10-7 10L5 12Z'/%3E%3Cpath d='M5 5h14v14H5Z'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%23c99700' stroke='none'/%3E%3C/svg%3E");
+}
+
+/* Latar halaman: girih sangat tipis agar tidak mati */
+body{background-image:var(--motif-girih-zamrud);background-size:124px}
+
+/* Header, strip data, footer: corak girih dan kontur emas */
+.site-header{background-image:var(--motif-girih-emas);background-size:88px}
+.data-strip{background-image:var(--motif-kontur-emas);
+  background-size:300px auto;background-repeat:repeat-x;
+  background-position:right center}
+.site-footer{background-image:var(--motif-girih-emas);background-size:104px}
+.akun-kepala-kartu{background-image:var(--motif-girih-emas);background-size:80px}
+
+/* Hero: girih memudar ke sisi teks, kontur pertumbuhan di dasar */
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:var(--motif-girih-emas);background-size:104px;
+  -webkit-mask-image:linear-gradient(100deg,transparent 26%,#000 80%);
+  mask-image:linear-gradient(100deg,transparent 26%,#000 80%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;
+  pointer-events:none;background-image:var(--motif-kontur-emas);
+  background-size:540px auto;background-repeat:repeat-x;
+  background-position:right bottom;opacity:.6;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 62%);
+  mask-image:linear-gradient(180deg,transparent,#000 62%)}
+.hero>*{position:relative;z-index:1}
+html[dir="rtl"] .hero::before{transform:scaleX(-1)}
+html[dir="rtl"] .hero::after{background-position:left bottom}
+
+/* Statistik hero: angka tidak patah baris, kolom emas lebih lega */
+.hero-stat b{white-space:nowrap;overflow-wrap:normal}
+@media (max-width:820px){
+  .hero-home .hero-stats{grid-template-columns:.68fr 1.42fr 1.14fr .9fr}
+  .hero-home .hero-stat b{font-size:.8rem;letter-spacing:-.02em}
+  .hero-home .hero-stat:nth-child(3) b{white-space:normal}
+}
+
+/* Judul seksi: bintang delapan dan garis anyaman arabesque */
+.section-title::before{content:"";flex:none;width:20px;height:20px;
+  background:var(--motif-bintang) center/contain no-repeat}
+.section-title::after{content:"";flex:1;height:12px;align-self:center;
+  background-image:var(--motif-anyaman);background-size:18px;
+  background-repeat:repeat-x;background-position:center}
+
+/* Kartu: dinar abstrak di sudut, hidup saat disentuh */
+.card{position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;top:-20px;right:-20px;
+  width:122px;height:122px;pointer-events:none;
+  background:var(--motif-dinar-zamrud) center/contain no-repeat;
+  opacity:.5;transition:opacity .2s ease,transform .25s ease}
+.card:hover::after{opacity:1;transform:rotate(8deg) scale(1.05)}
+html[dir="rtl"] .card::after{right:auto;left:-20px}
+.card-icon{background-color:var(--zamrud-50);
+  background-image:var(--motif-girih-zamrud);background-size:46px}
+
+/* Variasi motif per pilar: keuangan kontur, ZISWAF dinar,
+   pasar halal mihrab, lembaga girih, edukasi anyaman, zakat dinar emas */
+.grid-fitur .card:nth-child(1)::after{width:190px;height:104px;top:-8px;right:-14px;
+  background-image:var(--motif-kontur-zamrud)}
+.grid-fitur .card:nth-child(3)::after{width:96px;height:128px;top:-16px;
+  background-image:var(--motif-mihrab)}
+.grid-fitur .card:nth-child(4)::after{background-image:var(--motif-girih-zamrud);
+  background-size:96px;background-repeat:repeat}
+.grid-fitur .card:nth-child(5)::after{background-image:var(--motif-anyaman);
+  background-size:22px;background-repeat:repeat;width:130px;height:130px;
+  -webkit-mask-image:radial-gradient(circle at top right,#000 30%,transparent 72%);
+  mask-image:radial-gradient(circle at top right,#000 30%,transparent 72%)}
+.grid-fitur .card:nth-child(6)::after{background-image:var(--motif-dinar-emas)}
+
+/* Panel naratif dan prinsip: lengkung mihrab tipis */
+.home-prinsip,.tentang-isi,.tentang-cta,.auth-card{
+  background-image:var(--motif-mihrab);background-size:72px 96px}
+.prinsip-item{position:relative}
+.prinsip-item::before{content:"";position:absolute;top:-11px;left:0;
+  width:20px;height:20px;background:var(--motif-bintang) center/contain no-repeat;
+  background-color:var(--surface);padding-right:6px}
+html[dir="rtl"] .prinsip-item::before{left:auto;right:0;padding-right:0;padding-left:6px}
+
+/* Sponsor dan frame pendiri: dinar dan girih emas */
+.sponsor{background-image:var(--motif-dinar-zamrud);
+  background-size:150px;background-repeat:no-repeat;
+  background-position:right -34px center}
+html[dir="rtl"] .sponsor{background-position:left -34px center}
+.pendiri-figura{background-image:var(--motif-girih-emas);background-size:72px}
+.pendiri-kutipan{background-image:var(--motif-anyaman);background-size:22px}
+
+@media (prefers-reduced-motion:reduce){
+  .card:hover::after{transform:none}
+}
