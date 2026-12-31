@@ -8,7 +8,7 @@
     <link rel="canonical" href="{{ \App\Support\Seo::kanonik() }}">
     @if(\App\Support\Seo::noindex())<meta name="robots" content="noindex, nofollow">@endif
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Ekosistem Syariah — Ekonomi Syariah Indonesia">
+    <meta property="og:site_name" content="Ekosistem Syariah, Ekonomi Syariah Indonesia">
     <meta property="og:title" content="@yield('title', 'Ekosistem Ekonomi Syariah')">
     <meta property="og:description" content="{{ \App\Support\Seo::deskripsi() }}">
     <meta property="og:url" content="{{ \App\Support\Seo::kanonik() }}">
@@ -16,7 +16,7 @@
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="@yield('title', 'Ekosistem Ekonomi Syariah')">
     <meta name="twitter:description" content="{{ \App\Support\Seo::deskripsi() }}">
-    <script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@graph' => [['@type' => 'Organization', 'name' => 'Ekosistem Syariah — Ekonomi Syariah Indonesia', 'url' => url('/'), 'logo' => asset('logo.svg'), 'description' => 'Portal ekosistem ekonomi syariah Indonesia yang tumbuh dari Ponorogo dan melayani Indonesia.', 'alternateName' => 'Ekosistem Ekonomi Syariah', 'areaServed' => 'ID', 'founder' => ['@type' => 'Person', 'name' => 'M. Irsa Permana', 'sameAs' => ['https://www.instagram.com/irsa.permana']], 'sameAs' => ['https://www.instagram.com/irsa.permana']], ['@type' => 'WebSite', 'name' => 'Ekosistem Ekonomi Syariah', 'url' => url('/'), 'inLanguage' => 'id-ID']]], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+    <script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@graph' => [['@type' => 'Organization', 'name' => 'Ekosistem Syariah, Ekonomi Syariah Indonesia', 'url' => url('/'), 'logo' => asset('logo.svg'), 'description' => 'Portal ekosistem ekonomi syariah Indonesia yang tumbuh dari Ponorogo dan melayani Indonesia.', 'alternateName' => 'Ekosistem Ekonomi Syariah', 'areaServed' => 'ID', 'founder' => ['@type' => 'Person', 'name' => 'M. Irsa Permana', 'sameAs' => ['https://www.instagram.com/irsa.permana']], 'sameAs' => ['https://www.instagram.com/irsa.permana']], ['@type' => 'WebSite', 'name' => 'Ekosistem Ekonomi Syariah', 'url' => url('/'), 'inLanguage' => 'id-ID']]], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
     <meta name="theme-color" content="#06281d">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="apple-touch-icon" href="{{ asset('logo.svg') }}">

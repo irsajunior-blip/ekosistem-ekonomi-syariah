@@ -1,9 +1,9 @@
 @extends('layouts.app')
-@section('title', 'UMKM Naik Kelas — Ekosistem Ekonomi Syariah')
+@section('title', 'UMKM Naik Kelas: Ekosistem Ekonomi Syariah')
 @section('content')
 @include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'UMKM Naik Kelas', 'url' => null]], 'kembali' => null])
 <h1 class="page-title">UMKM Naik Kelas</h1>
-<p class="lead">{{ $total }} UMKM halal Ponorogo–Madiun yang sudah terverifikasi dari sumber publik resmi, beserta langkah pendampingan umum untuk tahap berikutnya: menjaga standar halal, merapikan label dan pencatatan, sampai siap mengakses pembiayaan syariah.</p>
+<p class="lead">{{ $total }} UMKM halal Ponorogo dan Madiun yang sudah terverifikasi dari sumber publik resmi, beserta langkah pendampingan umum untuk tahap berikutnya: menjaga standar halal, merapikan label dan pencatatan, sampai siap mengakses pembiayaan syariah.</p>
 
 <div class="fb-aksi">
     <a class="btn btn-primary" href="{{ route('kerja-sama.index') }}">Ajukan Pendampingan</a>

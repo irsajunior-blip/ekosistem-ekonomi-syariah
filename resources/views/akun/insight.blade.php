@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Insight Akun — Ekosistem Ekonomi Syariah')
+@section('title', 'Insight Akun: Ekosistem Ekonomi Syariah')
 @section('content')
 @include('partials.breadcrumb', [
     'jejak' => [

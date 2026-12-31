@@ -1,10 +1,10 @@
 @extends('layouts.app')
-@section('title', 'Jejak Ponorogo–Madiun — Ekosistem Ekonomi Syariah')
+@section('title', 'Jejak Ponorogo dan Madiun: Ekosistem Ekonomi Syariah')
 @section('content')
-@include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Jejak Ponorogo–Madiun', 'url' => null]], 'kembali' => null])
+@include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Jejak Ponorogo dan Madiun', 'url' => null]], 'kembali' => null])
 <section class="panel">
     <h1 class="page-title">Ekosistem Syariah yang Hidup di Sekitar Kita</h1>
-    <p class="lead">{{ $total }} lembaga dan titik ekonomi syariah di Kabupaten Ponorogo, Kota Madiun, dan Kabupaten Madiun, daerah tempat ekosistem ini tumbuh dan belajar melayani masyarakat sebelum melayani Indonesia lebih luas: perbankan syariah, BMT dan koperasi, zakat dan wakaf, kampung halal, pesantren, perguruan tinggi, dan masjid — lengkap dengan alamat dan layanan, disusun dari publikasi resmi, dengan penambahan entri terakhir ditinjau {{ $tanggalAkses }}. Ketuk nama lembaga untuk membuka profil lengkapnya.</p>
+    <p class="lead">{{ $total }} lembaga dan titik ekonomi syariah di Kabupaten Ponorogo, Kota Madiun, dan Kabupaten Madiun, daerah tempat ekosistem ini tumbuh dan belajar melayani masyarakat sebelum melayani Indonesia lebih luas: perbankan syariah, BMT dan koperasi, zakat dan wakaf, kampung halal, pesantren, perguruan tinggi, dan masjid, lengkap dengan alamat dan layanan, disusun dari publikasi resmi, dengan penambahan entri terakhir ditinjau {{ $tanggalAkses }}. Ketuk nama lembaga untuk membuka profil lengkapnya.</p>
 </section>
 
 <form method="get" action="{{ route('jejak.index') }}" class="panel filter-bar">

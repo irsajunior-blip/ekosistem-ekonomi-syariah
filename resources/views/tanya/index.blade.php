@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Tanya Syariah Berdalil — Ekosistem Ekonomi Syariah')
+@section('title', 'Tanya Syariah Berdalil: Ekosistem Ekonomi Syariah')
 @section('content')
 @include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Tanya Syariah', 'url' => null]], 'kembali' => null])
 <h1 class="page-title">Tanya Syariah Berdalil</h1>

@@ -10,13 +10,13 @@ use DateTimeZone;
  *
  * Tanggal Masehi dan Hijriah dihitung langsung saat halaman dibuka
  * menurut zona waktu Asia/Jakarta, sehingga selalu mengikuti hari
- * berjalan — termasuk lewat tengah malam, sebelum pembaruan pagi.
+ * berjalan, termasuk lewat tengah malam, sebelum pembaruan pagi.
  *
  * Harga emas Antam berasal dari app/Data/harian.json, diperbarui
  * otomatis setiap pagi oleh update harian terjadwal
  * (scripts/update-harian.py). Bila sumber sedang tidak terjangkau,
  * harga terakhir yang terverifikasi dipertahankan beserta tanggal
- * harganya — angka tidak pernah dikarang, dan label tanggal harga
+ * harganya, angka tidak pernah dikarang, dan label tanggal harga
  * selalu menunjukkan hari harga tersebut diterbitkan.
  */
 class Harian
@@ -134,7 +134,7 @@ class Harian
     {
         $emas = self::all()['harga_emas'] ?? [];
         return [
-            'nama' => $emas['sumber'] ?? 'Logam Mulia — PT Aneka Tambang Tbk (Antam)',
+            'nama' => $emas['sumber'] ?? 'Logam Mulia, PT Aneka Tambang Tbk (Antam)',
             'url' => $emas['sumber_url'] ?? 'https://www.logammulia.com/id/harga-emas-hari-ini',
         ];
     }

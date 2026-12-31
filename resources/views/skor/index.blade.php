@@ -1,13 +1,13 @@
 @extends('layouts.app')
-@section('title', 'Skor Kesiapan Syariah Personal — Ekosistem Ekonomi Syariah')
+@section('title', 'Skor Kesiapan Syariah Personal: Ekosistem Ekonomi Syariah')
 @section('content')
 @include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Skor Kesiapan Syariah', 'url' => null]], 'kembali' => null])
 <h1 class="page-title">Skor Kesiapan Syariah Personal</h1>
-<p class="lead">Sepuluh pertanyaan singkat untuk memetakan kesiapan keuangan syariah Anda: rekening, zakat, infak, produk halal, investasi, takaful, utang, pembiayaan, wakaf, dan literasi akad. Jawab sesuai kondisi saat ini; hasil berupa skor 0–100, kategori, dan peta jalan langkah berikutnya.</p>
+<p class="lead">Sepuluh pertanyaan singkat untuk memetakan kesiapan keuangan syariah Anda: rekening, zakat, infak, produk halal, investasi, takaful, utang, pembiayaan, wakaf, dan literasi akad. Jawab sesuai kondisi saat ini; hasil berupa skor 0 sampai 100, kategori, dan peta jalan langkah berikutnya.</p>
 
 @if($skorTerakhir)
     <div class="alert alert-info">
-        Skor terakhir Anda <strong>{{ $skorTerakhir['skor'] }}/100 — {{ $skorTerakhir['kategori'] }}</strong>
+        Skor terakhir Anda <strong>{{ $skorTerakhir['skor'] }}/100, {{ $skorTerakhir['kategori'] }}</strong>
         (dihitung {{ $skorTerakhir['dihitung_pada'] }}).
         @if($perkembangan)
             @if($perkembangan['selisih'] > 0)
@@ -28,7 +28,7 @@
         <p class="muted">Tersimpan pada sesi peramban ini, terbaru lebih dulu. Gunakan untuk memantau perkembangan setelah menjalankan target 30 dan 90 hari.</p>
         <ol class="fb-riwayat-list">
             @foreach($riwayat as $r)
-                <li><strong>{{ $r['skor'] }}/100 — {{ $r['kategori'] }}</strong> <span class="muted">({{ $r['dihitung_pada'] }})</span></li>
+                <li><strong>{{ $r['skor'] }}/100, {{ $r['kategori'] }}</strong> <span class="muted">({{ $r['dihitung_pada'] }})</span></li>
             @endforeach
         </ol>
     </section>

@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Sembilan Ide Revolusi — Ekosistem Ekonomi Syariah')
+@section('title', 'Sembilan Ide Revolusi: Ekosistem Ekonomi Syariah')
 @section('content')
 @include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Sembilan Ide Revolusi', 'url' => null]], 'kembali' => null])
 
@@ -47,7 +47,7 @@
 
 <section class="panel">
     <h2>Bertumbuh Bersama, dengan Data yang Jujur</h2>
-    <p>Setiap fitur di atas dibangun di atas data nyata yang sama: direktori lembaga dengan tautan resmi, Jejak Ponorogo–Madiun, direktori UMKM halal, materi edukasi berdalil, dan data harian harga emas serta penanggalan. Tidak ada angka atau daftar yang dikarang untuk mengisi halaman; bila sebuah fitur belum siap, statusnya dinyatakan apa adanya.</p>
+    <p>Setiap fitur di atas dibangun di atas data nyata yang sama: direktori lembaga dengan tautan resmi, Jejak Ponorogo dan Madiun, direktori UMKM halal, materi edukasi berdalil, dan data harian harga emas serta penanggalan. Tidak ada angka atau daftar yang dikarang untuk mengisi halaman; bila sebuah fitur belum siap, statusnya dinyatakan apa adanya.</p>
     <p>Masyarakat, pelaku UMKM, lembaga, dan mitra yang ingin ikut bertumbuh dipersilakan menyampaikan usulan dan kerja sama. Setiap masukan ditinjau terhadap sumber resminya sebelum ditampilkan.</p>
     <div class="fb-aksi">
         <a class="btn btn-gold" href="{{ route('kerja-sama.index') }}">Ajukan Kerja Sama</a>

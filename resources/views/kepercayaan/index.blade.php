@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Lencana Terverifikasi dan Skor Kepercayaan — Ekosistem Ekonomi Syariah')
+@section('title', 'Lencana Terverifikasi dan Skor Kepercayaan: Ekosistem Ekonomi Syariah')
 @section('content')
 @include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Skor Kepercayaan', 'url' => null]], 'kembali' => null])
 <h1 class="page-title">Lencana Terverifikasi dan Skor Kepercayaan</h1>

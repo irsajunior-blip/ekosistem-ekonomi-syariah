@@ -10,7 +10,7 @@
     </div>
     <div class="hero-stats" aria-label="{{ \App\Support\Bahasa::t('home.today') }}">
         <div class="hero-stat"><b>{{ $totalLembaga }}</b><span>{{ \App\Support\Bahasa::t('home.stat_institutions') }}</span></div>
-        <div class="hero-stat"><b>{{ \App\Data\Harian::hargaEmasTeks() ?? '—' }}</b><span>{{ \App\Support\Bahasa::t('home.stat_gold') }} @if(\App\Data\Harian::tanggalHargaSingkat()) · {{ \App\Support\Bahasa::t('home.stat_gold_date', ['date' => \App\Data\Harian::tanggalHargaSingkat()]) }}@endif</span></div>
+        <div class="hero-stat"><b>{{ \App\Data\Harian::hargaEmasTeks() ?? '-' }}</b><span>{{ \App\Support\Bahasa::t('home.stat_gold') }} @if(\App\Data\Harian::tanggalHargaSingkat()) · {{ \App\Support\Bahasa::t('home.stat_gold_date', ['date' => \App\Data\Harian::tanggalHargaSingkat()]) }}@endif</span></div>
         <div class="hero-stat"><b>{{ \App\Support\Bahasa::tanggalHijriah() }}</b><span>{{ \App\Support\Bahasa::t('home.stat_hijri') }}</span></div>
         <div class="hero-stat"><b>{{ count(\App\Data\JejakLokal::all()) }}</b><span>{{ \App\Support\Bahasa::t('home.stat_local') }}</span></div>
     </div>

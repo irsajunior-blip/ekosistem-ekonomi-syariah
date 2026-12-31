@@ -30,7 +30,7 @@ class KepercayaanController extends Controller
     public function index(Request $request)
     {
         $kategoriList = Lembaga::KATEGORI + [
-            'umkm-halal' => 'UMKM Halal Ponorogo–Madiun',
+            'umkm-halal' => 'UMKM Halal Ponorogo dan Madiun',
         ];
 
         $kategori = (string) $request->query('kategori', '');
@@ -178,7 +178,7 @@ class KepercayaanController extends Controller
                 'nama' => $u['nama'],
                 'jenis' => 'UMKM Halal',
                 'kategori' => 'umkm-halal',
-                'kategori_label' => 'UMKM Halal Ponorogo–Madiun',
+                'kategori_label' => 'UMKM Halal Ponorogo dan Madiun',
                 'keterangan' => $u['produk'] . ' · ' . $u['wilayah']
                     . (!empty($u['kecamatan']) ? ', ' . $u['kecamatan'] : ''),
                 'sumber' => $u['sumber_nama'] ?? '',

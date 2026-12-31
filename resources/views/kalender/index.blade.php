@@ -1,12 +1,12 @@
 @extends('layouts.app')
-@section('title', 'Kalender dan Pengingat Syariah — Ekosistem Ekonomi Syariah')
+@section('title', 'Kalender dan Pengingat Syariah: Ekosistem Ekonomi Syariah')
 @section('content')
 @php
     $rp = fn ($n) => 'Rp ' . number_format($n, 0, ',', '.');
 @endphp
 @include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Kalender Syariah', 'url' => null]], 'kembali' => null])
 <h1 class="page-title">Kalender dan Pengingat Syariah</h1>
-<p class="lead">Tanggal Hijriah hari ini, hitung mundur Ramadan dan hari raya, hari-hari penting Islam, serta pengingat haul zakat berdasarkan nisab terkini — semuanya untuk perencanaan ibadah dan keuangan syariah Anda.</p>
+<p class="lead">Tanggal Hijriah hari ini, hitung mundur Ramadan dan hari raya, hari-hari penting Islam, serta pengingat haul zakat berdasarkan nisab terkini, semuanya untuk perencanaan ibadah dan keuangan syariah Anda.</p>
 
 <section class="panel">
     <h2>Hari Ini</h2>
@@ -14,7 +14,7 @@
         <div class="fb-stat"><b>{{ $hijriahTeks }}</b><span>Tanggal Hijriah (hisab tabular)</span></div>
         <div class="fb-stat"><b>{{ $hariIniTeks }}</b><span>Tanggal Masehi</span></div>
         @if($nisab)
-            <div class="fb-stat"><b>{{ $rp($nisab) }}</b><span>Nisab zakat mal, 85 gram emas Antam {{ $rp($hargaEmas) }}/gram (harga per {{ \App\Data\Harian::tanggalHargaSingkat() ?? '—' }})</span></div>
+            <div class="fb-stat"><b>{{ $rp($nisab) }}</b><span>Nisab zakat mal, 85 gram emas Antam {{ $rp($hargaEmas) }}/gram (harga per {{ \App\Data\Harian::tanggalHargaSingkat() ?? '-' }})</span></div>
         @endif
     </div>
     <h3>Hitung Mundur</h3>
@@ -65,13 +65,13 @@
     <section class="panel result" aria-live="polite">
         <h2>Jatuh Tempo Haul Anda</h2>
         <p>Haul dimulai <strong>{{ $hasilHaul['mulai_teks'] }}</strong> ({{ $hasilHaul['mulai_hijriah'] }}) dan jatuh tempo pada <strong>{{ $hasilHaul['jatuh_tempo_teks'] }}</strong> ({{ $hasilHaul['jatuh_tempo_hijriah'] }})
-            @if($hasilHaul['selisih_hari'] > 0) — <strong>{{ $hasilHaul['selisih_hari'] }} hari lagi</strong>.
-            @elseif($hasilHaul['selisih_hari'] === 0) — <strong>hari ini</strong>.
-            @else — sudah lewat <strong>{{ abs($hasilHaul['selisih_hari']) }} hari</strong>, segera tunaikan bila belum dibayar.
+            @if($hasilHaul['selisih_hari'] > 0), <strong>{{ $hasilHaul['selisih_hari'] }} hari lagi</strong>.
+            @elseif($hasilHaul['selisih_hari'] === 0), <strong>hari ini</strong>.
+            @else, sudah lewat <strong>{{ abs($hasilHaul['selisih_hari']) }} hari</strong>, segera tunaikan bila belum dibayar.
             @endif
         </p>
         @if($hasilHaul['nisab'])
-            <p>Nisab terkini {{ $rp($hasilHaul['nisab']) }} (85 gram emas Antam {{ $rp($hasilHaul['harga_emas']) }}/gram, harga per {{ \App\Data\Harian::tanggalHargaSingkat() ?? '—' }}) dan harta Anda {{ $rp($hasilHaul['harta']) }}.
+            <p>Nisab terkini {{ $rp($hasilHaul['nisab']) }} (85 gram emas Antam {{ $rp($hasilHaul['harga_emas']) }}/gram, harga per {{ \App\Data\Harian::tanggalHargaSingkat() ?? '-' }}) dan harta Anda {{ $rp($hasilHaul['harta']) }}.
             @if($hasilHaul['wajib'])
                 Zakat yang wajib dikeluarkan sebesar 2,5 persen, yaitu <strong>{{ $rp($hasilHaul['zakat']) }}</strong>, ditunaikan pada saat haul jatuh tempo bila harta tetap mencapai nisab.
             @else
@@ -80,7 +80,7 @@
             </p>
         @endif
         <div class="dalil-list">
-            <blockquote class="dalil">QS At-Taubah [9]:103 — Ambillah zakat dari sebagian harta mereka, dengan zakat itu kamu membersihkan dan menyucikan mereka.</blockquote>
+            <blockquote class="dalil">QS At-Taubah [9]:103. Ambillah zakat dari sebagian harta mereka, dengan zakat itu kamu membersihkan dan menyucikan mereka.</blockquote>
         </div>
         <div class="fb-copy-box">
             <h3>Pengingat Siap Salin</h3>

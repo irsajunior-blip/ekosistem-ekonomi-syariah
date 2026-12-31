@@ -3,7 +3,7 @@
 namespace App\Data;
 
 /**
- * Direktori UMKM halal Ponorogo–Madiun.
+ * Direktori UMKM halal Ponorogo dan Madiun.
  *
  * Entri disusun dari sumber publik resmi dan repositori kampus
  * yang dicek 31 Desember 2026: publikasi Pemkab Ponorogo tentang

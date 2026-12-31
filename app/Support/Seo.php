@@ -40,7 +40,7 @@ class Seo
         $slug = (string) (request()->route()?->parameter('slug') ?? '');
         if ($rute === 'lembaga.show' && $slug !== '') {
             $l = \App\Data\Lembaga::find($slug);
-            if ($l) return mb_substr(($l['nama'] ?? '') . ' — ' . ($l['deskripsi'] ?? 'Profil lembaga ekosistem ekonomi syariah Indonesia dari sumber resmi.'), 0, 300);
+            if ($l) return mb_substr(($l['nama'] ?? '') . ', ' . ($l['deskripsi'] ?? 'Profil lembaga ekosistem ekonomi syariah Indonesia dari sumber resmi.'), 0, 300);
         }
         if ($rute === 'edukasi.show' && $slug !== '') {
             foreach (\App\Data\MateriEdukasi::all() as $m) {
@@ -49,7 +49,7 @@ class Seo
         }
         if ($rute === 'jejak.show' && $slug !== '') {
             $j = \App\Data\JejakLokal::find($slug);
-            if ($j) return mb_substr(($j['nama'] ?? '') . ' — ' . ($j['deskripsi'] ?? $j['ringkasan'] ?? 'Jejak ekonomi syariah Ponorogo dan Madiun.'), 0, 300);
+            if ($j) return mb_substr(($j['nama'] ?? '') . ', ' . ($j['deskripsi'] ?? $j['ringkasan'] ?? 'Jejak ekonomi syariah Ponorogo dan Madiun.'), 0, 300);
         }
         return Bahasa::t('meta.desc');
     }

@@ -28,7 +28,7 @@ class SponsorNotification
             }
 
             $dashboardUrl = rtrim((string) config('app.url', ''), '/') . '/dashboard';
-            $subject = 'Pengajuan kemitraan baru — Ekosistem Ekonomi Syariah';
+            $subject = 'Pengajuan kemitraan baru: Ekosistem Ekonomi Syariah';
             $pesan = trim((string) ($pengajuan['pesan'] ?? ''));
             $text = "Assalamu'alaikum {$owner->name},\n\n"
                 . "Ada pengajuan kemitraan baru yang masuk melalui halaman Kerja Sama.\n\n"

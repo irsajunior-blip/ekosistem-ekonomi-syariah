@@ -85,7 +85,7 @@ class KelasController extends Controller
 
         $tantangan = [
             [
-                'pekan' => 'Pekan 1 · Hari 1–7',
+                'pekan' => 'Pekan 1 · Hari 1 sampai 7',
                 'judul' => 'Kenali fondasi dan posisi Anda',
                 'langkah' => [
                     'Hitung skor kesiapan syariah Anda sebagai titik awal, lalu simpan hasilnya.',
@@ -94,7 +94,7 @@ class KelasController extends Controller
                 ],
             ],
             [
-                'pekan' => 'Pekan 2 · Hari 8–14',
+                'pekan' => 'Pekan 2 · Hari 8 sampai 14',
                 'judul' => 'Pahami akad yang Anda temui',
                 'langkah' => [
                     'Baca materi Tahap 2 satu per hari, mulai dari akad jual beli sampai rahn, qardh, dan wadiah.',
@@ -103,7 +103,7 @@ class KelasController extends Controller
                 ],
             ],
             [
-                'pekan' => 'Pekan 3 · Hari 15–21',
+                'pekan' => 'Pekan 3 · Hari 15 sampai 21',
                 'judul' => 'Tunaikan yang wajib, biasakan berbagi',
                 'langkah' => [
                     'Baca materi zakat, infak dan sedekah, serta wakaf pada Tahap 3.',
@@ -112,7 +112,7 @@ class KelasController extends Controller
                 ],
             ],
             [
-                'pekan' => 'Pekan 4 · Hari 22–30',
+                'pekan' => 'Pekan 4 · Hari 22 sampai 30',
                 'judul' => 'Terapkan dan ukur kembali',
                 'langkah' => [
                     'Baca materi Tahap 4 dan Tahap 5 sesuai kebutuhan: perbankan, pasar modal, takaful, BMT, sertifikasi halal, fintech, dan investasi.',

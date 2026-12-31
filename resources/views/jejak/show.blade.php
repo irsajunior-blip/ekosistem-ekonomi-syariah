@@ -1,7 +1,7 @@
 @extends('layouts.app')
-@section('title', $entri['nama'] . ' — Jejak Ponorogo–Madiun')
+@section('title', $entri['nama'] . ', Jejak Ponorogo dan Madiun')
 @section('content')
-@include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Jejak Ponorogo–Madiun', 'url' => route('jejak.index')], ['label' => $entri['nama'], 'url' => null]], 'kembali' => ['label' => 'Kembali ke Jejak Ponorogo–Madiun', 'url' => route('jejak.index', ['wilayah' => $entri['wilayah']])]])
+@include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Jejak Ponorogo dan Madiun', 'url' => route('jejak.index')], ['label' => $entri['nama'], 'url' => null]], 'kembali' => ['label' => 'Kembali ke Jejak Ponorogo dan Madiun', 'url' => route('jejak.index', ['wilayah' => $entri['wilayah']])]])
 
 <section class="panel">
     <div class="fb-jejak-badge-row">
@@ -74,7 +74,7 @@
 @endif
 
 <nav class="fb-aksi" aria-label="Navigasi bawah halaman">
-    <a class="btn btn-primary" href="{{ route('jejak.index', ['wilayah' => $entri['wilayah']]) }}">Kembali ke Jejak Ponorogo–Madiun</a>
+    <a class="btn btn-primary" href="{{ route('jejak.index', ['wilayah' => $entri['wilayah']]) }}">Kembali ke Jejak Ponorogo dan Madiun</a>
     <a class="btn btn-outline-dark" href="{{ route('jejak.index', ['kategori' => $entri['kategori']]) }}">Lihat Kategori yang Sama</a>
     <a class="btn btn-outline-dark" href="{{ route('jejak.index', ['wilayah' => $entri['wilayah']]) }}">Lihat Wilayah yang Sama</a>
 </nav>

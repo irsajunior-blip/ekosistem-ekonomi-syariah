@@ -1,27 +1,27 @@
 @extends('layouts.app')
-@section('title', 'Radar Syariah Harian — Ekosistem Ekonomi Syariah')
+@section('title', 'Radar Syariah Harian: Ekosistem Ekonomi Syariah')
 @section('content')
 @include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Radar Syariah Harian', 'url' => null]], 'kembali' => null])
 <section class="panel">
     <h1 class="page-title">Syariah Hari Ini, dalam Satu Pandangan</h1>
-    <p class="lead">Harga emas terbaru, nisab zakat, penanggalan Hijriah hari ini, fatwa DSN-MUI terbaru, dan perkembangan sertifikasi halal — dirangkum dari sumber resmi dan diperbarui berkala.</p>
+    <p class="lead">Harga emas terbaru, nisab zakat, penanggalan Hijriah hari ini, fatwa DSN-MUI terbaru, dan perkembangan sertifikasi halal, dirangkum dari sumber resmi dan diperbarui berkala.</p>
 
     <div class="fb-stat-grid">
         <div class="fb-stat">
-            <b>{{ \App\Data\Harian::hargaEmasTeks() ?? '—' }}</b>
-            <span>Harga emas Antam 1 gram · per {{ \App\Data\Harian::tanggalHargaTeks() ?? '—' }}</span>
+            <b>{{ \App\Data\Harian::hargaEmasTeks() ?? '-' }}</b>
+            <span>Harga emas Antam 1 gram · per {{ \App\Data\Harian::tanggalHargaTeks() ?? '-' }}</span>
         </div>
         <div class="fb-stat">
-            <b>{{ $nisab ? 'Rp' . number_format($nisab, 0, ',', '.') : '—' }}</b>
-            <span>Nisab zakat mal (setara 85 gram emas, harga per {{ \App\Data\Harian::tanggalHargaSingkat() ?? '—' }})</span>
+            <b>{{ $nisab ? 'Rp' . number_format($nisab, 0, ',', '.') : '-' }}</b>
+            <span>Nisab zakat mal (setara 85 gram emas, harga per {{ \App\Data\Harian::tanggalHargaSingkat() ?? '-' }})</span>
         </div>
         <div class="fb-stat">
-            <b>{{ $nisabPenghasilanBulanan ? 'Rp' . number_format($nisabPenghasilanBulanan, 0, ',', '.') : '—' }}</b>
+            <b>{{ $nisabPenghasilanBulanan ? 'Rp' . number_format($nisabPenghasilanBulanan, 0, ',', '.') : '-' }}</b>
             <span>Nisab zakat penghasilan per bulan (nisab tahunan dibagi 12)</span>
         </div>
         <div class="fb-stat">
-            <b>{{ \App\Data\Harian::tanggalHijriahTeks() ?? '—' }}</b>
-            <span>{{ \App\Data\Harian::tanggalMasehi() ?? '—' }}</span>
+            <b>{{ \App\Data\Harian::tanggalHijriahTeks() ?? '-' }}</b>
+            <span>{{ \App\Data\Harian::tanggalMasehi() ?? '-' }}</span>
         </div>
     </div>
 
@@ -31,19 +31,19 @@
             <tbody>
                 <tr>
                     <th scope="row">Tanggal</th>
-                    <td>{{ \App\Data\Harian::tanggalMasehi() ?? '—' }} bertepatan {{ \App\Data\Harian::tanggalHijriahTeks() ?? '—' }} (hisab tabular; penetapan resmi awal bulan mengikuti pemerintah/Kementerian Agama)</td>
+                    <td>{{ \App\Data\Harian::tanggalMasehi() ?? '-' }} bertepatan {{ \App\Data\Harian::tanggalHijriahTeks() ?? '-' }} (hisab tabular; penetapan resmi awal bulan mengikuti pemerintah/Kementerian Agama)</td>
                 </tr>
                 <tr>
                     <th scope="row">Harga emas</th>
-                    <td>{{ \App\Data\Harian::hargaEmasTeks() ?? '—' }} per gram — harga dasar emas batangan Antam 1 gram, belum termasuk pajak, per {{ \App\Data\Harian::tanggalHargaTeks() ?? '—' }}</td>
+                    <td>{{ \App\Data\Harian::hargaEmasTeks() ?? '-' }} per gram, harga dasar emas batangan Antam 1 gram, belum termasuk pajak, per {{ \App\Data\Harian::tanggalHargaTeks() ?? '-' }}</td>
                 </tr>
                 <tr>
                     <th scope="row">Nisab zakat mal</th>
-                    <td>{{ $nisab ? 'Rp' . number_format($nisab, 0, ',', '.') : '—' }} — setara 85 gram emas; harta yang mencapai nisab dan haul dikenai zakat 2,5%</td>
+                    <td>{{ $nisab ? 'Rp' . number_format($nisab, 0, ',', '.') : '-' }}, setara 85 gram emas; harta yang mencapai nisab dan haul dikenai zakat 2,5%</td>
                 </tr>
                 <tr>
                     <th scope="row">Nisab zakat penghasilan</th>
-                    <td>{{ $nisabPenghasilanBulanan ? 'Rp' . number_format($nisabPenghasilanBulanan, 0, ',', '.') : '—' }} per bulan — dihitung dari nisab tahunan setara 85 gram emas dibagi 12; penghasilan bulanan yang mencapai ambang ini dikenai zakat 2,5% dari penghasilan{{ $zakatPenghasilanMinimal ? ', setara Rp' . number_format($zakatPenghasilanMinimal, 0, ',', '.') . ' pada batas nisabnya' : '' }}</td>
+                    <td>{{ $nisabPenghasilanBulanan ? 'Rp' . number_format($nisabPenghasilanBulanan, 0, ',', '.') : '-' }} per bulan, dihitung dari nisab tahunan setara 85 gram emas dibagi 12; penghasilan bulanan yang mencapai ambang ini dikenai zakat 2,5% dari penghasilan{{ $zakatPenghasilanMinimal ? ', setara Rp' . number_format($zakatPenghasilanMinimal, 0, ',', '.') . ' pada batas nisabnya' : '' }}</td>
                 </tr>
                 <tr>
                     <th scope="row">Pembaruan data</th>

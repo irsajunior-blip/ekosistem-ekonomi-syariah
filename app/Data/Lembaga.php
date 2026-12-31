@@ -237,7 +237,7 @@ class Lembaga
 
             // ---------- Pasar Modal ----------
             [
-                'slug' => 'idx-islamic', 'nama' => 'Bursa Efek Indonesia — IDX Islamic', 'singkatan' => 'IDX Islamic',
+                'slug' => 'idx-islamic', 'nama' => 'Bursa Efek Indonesia, IDX Islamic', 'singkatan' => 'IDX Islamic',
                 'kategori' => 'pasar-modal',
                 'peran' => 'Penyelenggara pasar modal syariah: indeks saham syariah, sukuk, dan reksa dana syariah.',
                 'deskripsi' => 'BEI menerbitkan Indeks Saham Syariah Indonesia (ISSI, diluncurkan 12 Mei 2011) berisi seluruh saham syariah dalam Daftar Efek Syariah OJK, Jakarta Islamic Index (JII, 3 Juli 2000) berisi 30 saham syariah paling likuid, dan JII70 berisi 70 saham syariah. Konstituen ditinjau dua kali setahun mengikuti jadwal review DES OJK.',

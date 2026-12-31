@@ -77,7 +77,7 @@ class RadarInfo
                 'judul' => 'Kegiatan Usaha Bulion Berdasarkan Prinsip Syariah',
                 'tanggal' => '11 Februari 2026',
                 'tanggal_iso' => '2026-02-11',
-                'ringkasan' => 'Fatwa ini menjadi landasan syariah kegiatan usaha bulion (emas batangan) oleh lembaga jasa keuangan, termasuk kedudukan emas sebagai objek transaksi, pilihan akad, kepemilikan, dan penyerahan. OJK menyebut fatwa ini dalam Roadmap Pengembangan dan Penguatan Kegiatan Usaha dan Ekosistem Bulion 2026–2031.',
+                'ringkasan' => 'Fatwa ini menjadi landasan syariah kegiatan usaha bulion (emas batangan) oleh lembaga jasa keuangan, termasuk kedudukan emas sebagai objek transaksi, pilihan akad, kepemilikan, dan penyerahan. OJK menyebut fatwa ini dalam Roadmap Pengembangan dan Penguatan Kegiatan Usaha dan Ekosistem Bulion 2026 sampai 2031.',
                 'url' => 'https://ojk.go.id:443/id/berita-dan-kegiatan/siaran-pers/Pages/OJK-Luncurkan-Roadmap-Bulion-2026-2031.aspx',
                 'materi' => ['perbankan-syariah', 'akad-jual-beli-murabahah-salam-istishna'],
                 'sumber' => 'Siaran pers resmi OJK (ojk.go.id)',
@@ -100,7 +100,7 @@ class RadarInfo
             ],
             [
                 'judul' => 'BPJPH dorong sertifikasi halal RPH dan RPU di Jawa Timur',
-                'tanggal' => '22–24 Desember 2026',
+                'tanggal' => '22 sampai 24 Desember 2026',
                 'tanggal_iso' => '2026-12-24',
                 'ringkasan' => 'BPJPH mendorong percepatan sertifikasi halal Rumah Potong Hewan (RPH) dan Rumah Potong Unggas (RPU) di Jawa Timur agar kehalalan daging terjamin sejak proses penyembelihan. Sertifikasi di hulu ini dinilai menentukan kemudahan warung, katering, dan restoran memperoleh sertifikat halal.',
                 'url' => 'https://bpjph.halal.go.id/read/perkuat-perlindungan-konsumen-bpjph-dorong-sertifikasi-rph-dan-rpu-di-jawa-timur',

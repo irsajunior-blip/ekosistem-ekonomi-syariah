@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Profil — Ekosistem Ekonomi Syariah')
+@section('title', 'Profil: Ekosistem Ekonomi Syariah')
 @section('content')
 <div class="akun-shell">
 @include('partials.akun-side')

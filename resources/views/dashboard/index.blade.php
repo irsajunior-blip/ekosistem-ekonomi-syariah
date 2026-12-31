@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Dashboard — Ekosistem Ekonomi Syariah')
+@section('title', 'Dashboard: Ekosistem Ekonomi Syariah')
 @section('content')
 @php
     $dbReady = $dbReady ?? false;

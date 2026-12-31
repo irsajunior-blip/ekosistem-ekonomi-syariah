@@ -10,15 +10,15 @@ use Illuminate\Validation\ValidationException;
  *
  * Empat simulasi dalam satu halaman, masing-masing dikirim sebagai
  * POST dengan penanda "simulasi":
- *  a. murabahah         — jual beli dengan margin terbuka dibandingkan
+ *  a. murabahah: jual beli dengan margin terbuka dibandingkan
  *                         kredit konvensional berbunga (anuitas),
  *                         lengkap dengan tabel angsuran per bulan.
- *  b. wadiah-mudharabah — titipan wadiah dengan bonus sukarela
+ *  b. wadiah-mudharabah: titipan wadiah dengan bonus sukarela
  *                         dibandingkan investasi mudharabah bagi hasil.
- *  c. bagi-hasil-usaha  — pembiayaan usaha musyarakah dan mudharabah:
+ *  c. bagi-hasil-usaha: pembiayaan usaha musyarakah dan mudharabah:
  *                         modal, nisbah, dan asumsi keuntungan bulanan
  *                         yang dinyatakan jelas sebagai ilustrasi.
- *  d. ijarah            — sewa manfaat aset: nilai aset, uang muka
+ *  d. ijarah: sewa manfaat aset: nilai aset, uang muka
  *                         bila ada, tenor, ujrah bulanan, dan total.
  *
  * Setiap hasil disertai ringkasan siap salin. Seluruh angka hasil
@@ -78,7 +78,7 @@ class SimulasiController extends Controller
     public function hitung(Request $request)
     {
         $jenis = $request->validate([
-            'simulasi' => ['required', 'in:murabahah,wadiah-mudharabah,bagi-hasil-usaha,ijarah'],
+            'simulasi' => ['required', 'in:murabahah,wadiah-mudharabah:bagi-hasil-usaha:ijarah'],
         ])['simulasi'];
 
         return match ($jenis) {

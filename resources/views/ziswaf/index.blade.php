@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'ZISWAF — Ekosistem Ekonomi Syariah')
+@section('title', 'ZISWAF: Ekosistem Ekonomi Syariah')
 @section('content')
 @include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'ZISWAF', 'url' => null]], 'kembali' => null])
 <h1 class="page-title">Zakat, Infak, Sedekah &amp; Wakaf</h1>

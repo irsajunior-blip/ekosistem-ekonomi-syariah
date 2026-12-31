@@ -94,7 +94,7 @@
   .fb-copy-text{min-height:140px}
 }
 
-/* Jejak Ponorogo–Madiun: filter, kartu, dan halaman detail entri */
+/* Jejak Ponorogo dan Madiun: filter, kartu, dan halaman detail entri */
 .fb-jejak-filter-aksi{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .fb-jejak-hasil{display:flex;gap:10px;flex-wrap:wrap;align-items:center;
   justify-content:space-between;margin:14px 0 4px}

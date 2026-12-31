@@ -36,7 +36,7 @@ use Illuminate\Validation\ValidationException;
  *
  * Di luar cakupan (dinyatakan jujur di halaman): kakek/nenek,
  * cucu, saudara seayah/seibu, paman, dzawil arham, wasiat wajibah,
- * dan sengketa status ahli waris — diarahkan kepada ahli faraid
+ * dan sengketa status ahli waris, diarahkan kepada ahli faraid
  * atau Pengadilan Agama.
  */
 class FaraidController extends Controller

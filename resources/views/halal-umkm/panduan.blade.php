@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Panduan Sertifikasi Halal UMKM — Ekosistem Ekonomi Syariah')
+@section('title', 'Panduan Sertifikasi Halal UMKM: Ekosistem Ekonomi Syariah')
 @section('content')
 @include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Panduan Sertifikasi Halal UMKM', 'url' => null]], 'kembali' => null])
 <h1 class="page-title">Panduan Sertifikasi Halal UMKM</h1>
@@ -8,7 +8,7 @@
 <div class="fb-aksi">
     <a class="btn btn-primary" href="https://ptsp.halal.go.id" target="_blank" rel="noopener">Daftar di SIHALAL (PTSP)</a>
     <a class="btn btn-outline-dark" href="https://bpjph.halal.go.id" target="_blank" rel="noopener">Cek Produk Halal BPJPH</a>
-    <a class="btn btn-outline-dark" href="{{ route('umkm-halal.index') }}">Direktori UMKM Halal Ponorogo–Madiun</a>
+    <a class="btn btn-outline-dark" href="{{ route('umkm-halal.index') }}">Direktori UMKM Halal Ponorogo dan Madiun</a>
 </div>
 
 <section class="panel">
@@ -16,8 +16,8 @@
     <p>Berdasarkan PP Nomor 40 Tahun 2026, masa penahapan kewajiban sertifikasi halal untuk makanan, minuman, hasil sembelihan, dan jasa penyembelihan dari usaha mikro dan kecil disesuaikan <strong>sampai 17 Oktober 2028</strong>. Untuk usaha menengah dan besar pada kelompok yang sama, kewajiban tersebut telah berlaku sejak 18 Oktober 2024.</p>
     <p>Penyesuaian jadwal bukan penghapusan kewajiban. UMKM yang bersertifikat halal lebih awal memperoleh kepercayaan konsumen, akses pasar yang lebih luas, dan kesiapan penuh sebelum batas penahapan berakhir.</p>
     <div class="dalil-list">
-        <blockquote class="dalil">QS Al-Baqarah [2]:168 — Wahai manusia, makanlah dari apa yang ada di bumi yang halal lagi baik.</blockquote>
-        <blockquote class="dalil">UU Nomor 33 Tahun 2014 tentang Jaminan Produk Halal — produk yang masuk, beredar, dan diperdagangkan di Indonesia wajib bersertifikat halal, dilaksanakan secara bertahap.</blockquote>
+        <blockquote class="dalil">QS Al-Baqarah [2]:168. Wahai manusia, makanlah dari apa yang ada di bumi yang halal lagi baik.</blockquote>
+        <blockquote class="dalil">UU Nomor 33 Tahun 2014 tentang Jaminan Produk Halal, produk yang masuk, beredar, dan diperdagangkan di Indonesia wajib bersertifikat halal, dilaksanakan secara bertahap.</blockquote>
     </div>
 </section>
 
@@ -139,9 +139,9 @@ Pengajuan daring melalui SIHALAL di ptsp.halal.go.id.</textarea>
     <p class="muted">Panduan ini disusun dari publikasi resmi BPJPH dan dicek pada 31 Desember 2026. Tarif, kuota SEHATI, dan jadwal dapat berubah; keputusan akhir mengikuti SIHALAL dan pengumuman BPJPH.</p>
     <style>.ux-panduan-sumber a{display:inline-flex;align-items:center;min-height:48px;padding:4px 2px}</style>
     <ul class="layanan ux-panduan-sumber">
-        <li><a href="https://bpjph.halal.go.id/read/penyesuaian-penahapan-kewajiban-sertifikasi-halal-diatur-dalam-pp-40-tahun-2026-begini-rinciannya" target="_blank" rel="noopener">BPJPH — Penyesuaian penahapan kewajiban sertifikasi halal PP 40 Tahun 2026</a></li>
-        <li><a href="https://ptsp.halal.go.id" target="_blank" rel="noopener">SIHALAL / PTSP BPJPH — pendaftaran sertifikasi halal</a></li>
-        <li><a href="https://bpjph.halal.go.id" target="_blank" rel="noopener">BPJPH — cek produk halal dan informasi layanan</a></li>
+        <li><a href="https://bpjph.halal.go.id/read/penyesuaian-penahapan-kewajiban-sertifikasi-halal-diatur-dalam-pp-40-tahun-2026-begini-rinciannya" target="_blank" rel="noopener">BPJPH, Penyesuaian penahapan kewajiban sertifikasi halal PP 40 Tahun 2026</a></li>
+        <li><a href="https://ptsp.halal.go.id" target="_blank" rel="noopener">SIHALAL / PTSP BPJPH, pendaftaran sertifikasi halal</a></li>
+        <li><a href="https://bpjph.halal.go.id" target="_blank" rel="noopener">BPJPH, cek produk halal dan informasi layanan</a></li>
     </ul>
 </section>
 

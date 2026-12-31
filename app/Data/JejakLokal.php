@@ -366,7 +366,7 @@ class JejakLokal
                 'diperiksa' => '31 Desember 2026',
             ],
             [
-                'slug' => 'kawasan-ekosistem-halal-prc-psc-kota-madiun', 'nama' => 'Kawasan Ekosistem Halal Pahlawan Religi Center–Pahlawan Street Center', 'singkatan' => 'Ekosistem Halal PRC–PSC',
+                'slug' => 'kawasan-ekosistem-halal-prc-psc-kota-madiun', 'nama' => 'Kawasan Ekosistem Halal Pahlawan Religi Center dan Pahlawan Street Center', 'singkatan' => 'Ekosistem Halal PRC dan PSC',
                 'kategori' => 'umkm-halal', 'wilayah' => 'kota-madiun',
                 'alamat' => 'Jalan Pahlawan, Kecamatan Manguharjo, Kota Madiun',
                 'peran' => 'Kawasan wisata religi dan pengembangan UMKM halal yang disiapkan Pemerintah Kota Madiun di PRC dan PSC dengan pendampingan pemerintah provinsi dan BPJPH.',

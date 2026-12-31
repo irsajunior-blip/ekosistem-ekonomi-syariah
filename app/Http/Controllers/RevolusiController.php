@@ -35,14 +35,14 @@ class RevolusiController extends Controller
                 'route' => 'peta.index',
                 'ikon' => 'jejak',
                 'judul' => 'Peta Ekosistem',
-                'ringkasan' => 'Sebaran Jejak Ponorogo–Madiun dalam satu pandangan wilayah dan kategori, dari perbankan syariah dan BMT sampai UMKM halal, pendidikan, dan masjid, agar layanan syariah terdekat mudah ditemukan.',
+                'ringkasan' => 'Sebaran Jejak Ponorogo dan Madiun dalam satu pandangan wilayah dan kategori, dari perbankan syariah dan BMT sampai UMKM halal, pendidikan, dan masjid, agar layanan syariah terdekat mudah ditemukan.',
                 'catatan' => 'Alamat mengikuti sumber verifikasinya; sebelum berkunjung, cek kembali melalui tautan resmi lembaga.',
             ],
             [
                 'route' => 'cek-halal.index',
                 'ikon' => 'pasar',
                 'judul' => 'Cek Halal',
-                'ringkasan' => 'Panduan memeriksa status halal produk dan UMKM secara benar, termasuk membaca status sertifikat pada direktori UMKM halal Ponorogo–Madiun beserta tahun dan sumber klaimnya.',
+                'ringkasan' => 'Panduan memeriksa status halal produk dan UMKM secara benar, termasuk membaca status sertifikat pada direktori UMKM halal Ponorogo dan Madiun beserta tahun dan sumber klaimnya.',
                 'catatan' => 'Pemeriksaan akhir dan keberlakuan sertifikat halal tetap melalui kanal resmi BPJPH; halaman ini membantu membaca dan menelusurinya.',
             ],
             [
@@ -70,7 +70,7 @@ class RevolusiController extends Controller
                 'route' => 'data-terbuka.index',
                 'ikon' => 'skor',
                 'judul' => 'Data Terbuka',
-                'ringkasan' => 'Statistik agregat dan daftar publik portal yang dapat diunduh sebagai JSON: lembaga per kategori, UMKM halal per wilayah, Jejak Ponorogo–Madiun, materi edukasi, serta harga emas dan penanggalan hari ini, lengkap dengan sumber dan tanggal tinjau.',
+                'ringkasan' => 'Statistik agregat dan daftar publik portal yang dapat diunduh sebagai JSON: lembaga per kategori, UMKM halal per wilayah, Jejak Ponorogo dan Madiun, materi edukasi, serta harga emas dan penanggalan hari ini, lengkap dengan sumber dan tanggal tinjau.',
                 'catatan' => 'Hanya data publik dan agregat yang dibuka; data pribadi anggota tidak pernah disertakan.',
             ],
             [

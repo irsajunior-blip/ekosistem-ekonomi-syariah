@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', $artikel['judul'] . ' — Edukasi Ekonomi Syariah')
+@section('title', $artikel['judul'] . ', Edukasi Ekonomi Syariah')
 @section('content')
 @include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Edukasi', 'url' => route('edukasi.index')], ['label' => $artikel['judul'], 'url' => null]], 'kembali' => ['label' => 'Kembali ke Edukasi', 'url' => route('edukasi.index')]])
 <h1 class="page-title">{{ $artikel['judul'] }}</h1>

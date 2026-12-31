@@ -1,9 +1,9 @@
 @extends('layouts.app')
-@section('title', 'Edukasi & Literasi — Ekosistem Ekonomi Syariah')
+@section('title', 'Edukasi & Literasi: Ekosistem Ekonomi Syariah')
 @section('content')
 @include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Edukasi & Literasi', 'url' => null]], 'kembali' => null])
 <h1 class="page-title">Edukasi &amp; Literasi Ekonomi Syariah</h1>
-<p class="lead">{{ count($artikel) }} materi inti ekonomi syariah — prinsip, akad, zakat-wakaf, hingga fintech — disusun singkat, padat, dan jelas, lengkap dengan dalil Al-Qur'an, hadis, dan fatwa DSN-MUI beserta sumber rujukannya.</p>
+<p class="lead">{{ count($artikel) }} materi inti ekonomi syariah, prinsip, akad, zakat-wakaf, hingga fintech, disusun singkat, padat, dan jelas, lengkap dengan dalil Al-Qur'an, hadis, dan fatwa DSN-MUI beserta sumber rujukannya.</p>
 <h2 class="section-title">Materi Inti</h2>
 <section class="grid">
     @foreach($artikel as $a)

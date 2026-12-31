@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Kalkulator Zakat — Ekosistem Ekonomi Syariah')
+@section('title', 'Kalkulator Zakat: Ekosistem Ekonomi Syariah')
 @section('content')
 @include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Kalkulator Zakat', 'url' => null]], 'kembali' => null])
 <h1 class="page-title">Kalkulator Zakat</h1>
@@ -50,7 +50,7 @@
         <table class="table">
             <tr><th>Nisab</th><td>Rp {{ number_format($hasil['nisab'], 0, ',', '.') }}</td></tr>
             <tr><th>Harta / dasar perhitungan</th><td>Rp {{ number_format($hasil['dasar'], 0, ',', '.') }}</td></tr>
-            <tr><th>Status</th><td>{{ $hasil['wajib'] ? 'Mencapai nisab — wajib zakat' : 'Belum mencapai nisab — belum wajib zakat' }}</td></tr>
+            <tr><th>Status</th><td>{{ $hasil['wajib'] ? 'Mencapai nisab, wajib zakat' : 'Belum mencapai nisab, belum wajib zakat' }}</td></tr>
             <tr><th>Zakat yang dikeluarkan (2,5%)</th><td><strong>Rp {{ number_format($hasil['zakat'], 0, ',', '.') }}</strong></td></tr>
         </table>
         </div>

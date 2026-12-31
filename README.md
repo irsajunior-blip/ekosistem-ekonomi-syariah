@@ -2,7 +2,7 @@
 
 Aplikasi web **Laravel 11** untuk ekosistem ekonomi syariah yang holistik:
 keuangan syariah, zakat-infaq-sedekah-wakaf (ZISWAF), pasar halal, UMKM
-syariah, dan edukasi literasi — dalam Bahasa Indonesia.
+syariah, dan edukasi literasi, dalam Bahasa Indonesia.
 
 Live di **https://ekosistem-syariah.my.id**, di-deploy ke
 **Vercel** memakai runtime PHP komunitas
@@ -19,27 +19,35 @@ Live di **https://ekosistem-syariah.my.id**, di-deploy ke
 > masing-masing lembaga dan ditampilkan untuk keperluan identifikasi;
 > transaksi dan layanan dilakukan melalui kanal resmi lembaga terkait.
 
+## Aturan penulisan
+
+Jangan gunakan em dash (U+2014) dan en dash (U+2013) di teks web, judul,
+deskripsi meta, materi, data, email, maupun dokumen proyek. Pemilik menilai
+tanda itu identik tulisan AI. Pakai koma, titik, titik dua, atau kata
+penghubung yang manusiawi. Rentang angka ditulis dengan kata "sampai",
+misalnya "Hari 1 sampai 7". Penanda data kosong memakai tanda hubung biasa.
+
 ## Fitur / Modul
 
-1. **Beranda** (`/`) — pilar ekosistem + lembaga unggulan.
-2. **Kalkulator Zakat** (`/kalkulator-zakat`) — zakat mal, zakat
+1. **Beranda** (`/`), pilar ekosistem + lembaga unggulan.
+2. **Kalkulator Zakat** (`/kalkulator-zakat`), zakat mal, zakat
    penghasilan/profesi, dan zakat perdagangan. Nisab setara **85 gram emas**,
    kadar **2,5%**, harga emas per gram bisa diubah pengguna. Perhitungan
    dilakukan di sisi server (POST).
-3. **Direktori Lembaga** (`/lembaga`, `/lembaga/{slug}`) — pencarian dan
+3. **Direktori Lembaga** (`/lembaga`, `/lembaga/{slug}`), pencarian dan
    filter kategori lembaga + halaman profil tiap lembaga.
-4. **ZISWAF** (`/ziswaf`) — BAZNAS, Dompet Dhuafa, Lazismu, dan BWI dengan
+4. **ZISWAF** (`/ziswaf`), BAZNAS, Dompet Dhuafa, Lazismu, dan BWI dengan
    tautan kanal resmi (tanpa angka penggalangan).
-5. **Keuangan Syariah** (`/keuangan-syariah`) — bank syariah, BMT/koperasi,
+5. **Keuangan Syariah** (`/keuangan-syariah`), bank syariah, BMT/koperasi,
    gadai, fintech, asuransi, dan pasar modal syariah +
    **simulasi angsuran murabahah** di sisi server.
-6. **Pasar Halal & UMKM** (`/pasar-halal-umkm`) — BPJPH, LPPOM MUI, cara cek
+6. **Pasar Halal & UMKM** (`/pasar-halal-umkm`), BPJPH, LPPOM MUI, cara cek
    produk halal, dan sertifikasi halal untuk UMKM.
-7. **Akun Pengguna** (`/masuk`, `/daftar`, `/dashboard`) — login, daftar,
+7. **Akun Pengguna** (`/masuk`, `/daftar`, `/dashboard`), login, daftar,
    keluar, dashboard pribadi, dan riwayat hitungan zakat tersimpan.
    Berfungsi penuh setelah database eksternal terhubung (lihat di bawah);
    sebelum itu halaman masuk/daftar menampilkan pemberitahuan status layanan.
-8. **Edukasi & Literasi** (`/edukasi`, `/edukasi/{slug}`) — materi dasar,
+8. **Edukasi & Literasi** (`/edukasi`, `/edukasi/{slug}`), materi dasar,
    daftar fatwa DSN-MUI rujukan akad, dan glosarium istilah.
 
 Logo orisinal `public/logo.svg` (kubah/arch emas + bintang delapan sudut di
@@ -74,7 +82,7 @@ manual.
   dibaca lewat `app/Data/Harian.php`.
 - **Gagal aman:** bila laman Logam Mulia tidak terjangkau, harga terakhir
   yang terverifikasi dipertahankan beserta tanggalnya dan kegagalan dicatat
-  di `status_pembaruan_terakhir` — nilai terakhir yang terverifikasi tetap ditampilkan beserta tanggalnya.
+  di `status_pembaruan_terakhir`, nilai terakhir yang terverifikasi tetap ditampilkan beserta tanggalnya.
 - **Tanggal Hijriah** adalah perhitungan kalender tabular (hisab);
   penetapan resmi awal bulan mengikuti keputusan pemerintah/Kemenag.
 - **Profil lembaga** tidak berubah harian; ditinjau manual berkala dari
@@ -160,11 +168,11 @@ php artisan migrate
 Vercel adalah platform serverless untuk JavaScript; PHP berjalan lewat
 runtime komunitas `vercel-php`. Konsekuensinya:
 
-- **Filesystem tidak persisten** — file yang ditulis saat runtime (upload,
+- **Filesystem tidak persisten**, file yang ditulis saat runtime (upload,
   log file, cache file, session file) akan hilang. Gunakan
   `SESSION_DRIVER=cookie`, `CACHE_STORE=array` (atau Redis eksternal), dan
   simpan upload ke object storage (S3/Cloudflare R2/Supabase Storage).
-- **Database harus eksternal** — tidak ada MySQL/SQLite persisten di Vercel.
+- **Database harus eksternal**, tidak ada MySQL/SQLite persisten di Vercel.
   Gunakan Neon/Supabase (PostgreSQL) atau MySQL cloud, lalu isi
   `DB_CONNECTION`, `DB_HOST`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`
   (atau `DB_URL`) di environment variable Vercel.
@@ -175,7 +183,7 @@ runtime komunitas `vercel-php`. Konsekuensinya:
 - Cold start dan batas waktu eksekusi serverless berlaku.
 
 Bila nanti aplikasi tumbuh (auth penuh, pembayaran, upload banyak), pertimbangkan
-hosting PHP konvensional (VPS, Railway, Render, Laravel Forge/Cloud) — kode
+hosting PHP konvensional (VPS, Railway, Render, Laravel Forge/Cloud), kode
 Laravel-nya sama, tinggal pindah.
 
 ## Mengaktifkan Login (Database Gratis Neon/Supabase)
@@ -220,7 +228,7 @@ Pendaftaran tidak langsung mengaktifkan dashboard. Skemanya:
    pakai (disposable), kata sandi minimal 10 karakter dengan huruf
    besar, huruf kecil, dan angka, serta batas laju berbasis basis data
    (maksimal 5 pendaftaran per IP per jam dan 3 per email per hari,
-   tabel `auth_attempts` — cache serverless tidak persisten, jadi batas
+   tabel `auth_attempts`, cache serverless tidak persisten, jadi batas
    laju tidak mengandalkan cache).
 4. Akun belum terverifikasi **dihapus otomatis setelah 14 hari** beserta
    data pribadinya, secara idempoten dari `DatabaseSetup::cleanup()`.
@@ -242,7 +250,7 @@ jangan commit ke repo.
    Anda di Resend (Domains → Add Domain), lalu pasang catatan DNS
    SPF/DKIM yang diberikan Resend pada domain tersebut. Tanpa domain
    terverifikasi, alamat pengirim bawaan `onboarding@resend.dev` hanya
-   dapat mengirim ke alamat email pemilik akun Resend — cukup untuk
+   dapat mengirim ke alamat email pemilik akun Resend, cukup untuk
    uji coba, belum cukup untuk pengguna umum.
 3. Buat API key di Resend (API Keys → Create API Key).
 4. Di Vercel → project `ekosistem-ekonomi-syariah` → **Settings →
@@ -301,9 +309,9 @@ Environment Variables berikut di Vercel → project
 `ekosistem-ekonomi-syariah` → **Settings → Environment Variables**
 (Production), lalu redeploy:
 
-- `SPONSOR_CONTACT_EMAIL` — alamat email pemilik/portal untuk pengajuan
+- `SPONSOR_CONTACT_EMAIL`, alamat email pemilik/portal untuk pengajuan
   kemitraan. Ditampilkan sebagai tautan email.
-- `SPONSOR_CONTACT_WHATSAPP` — nomor WhatsApp pemilik, misalnya format
+- `SPONSOR_CONTACT_WHATSAPP`, nomor WhatsApp pemilik, misalnya format
   internasional `+62...` atau format lokal `08...`. Ditampilkan sebagai
   tautan `wa.me`.
 
@@ -329,4 +337,4 @@ dan tetap tampil di dashboard.
 
 ## Lisensi
 
-MIT — bebas dikembangkan untuk pembelajaran dan kemaslahatan.
+MIT, bebas dikembangkan untuk pembelajaran dan kemaslahatan.

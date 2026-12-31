@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Hasil Skor Kesiapan Syariah — Ekosistem Ekonomi Syariah')
+@section('title', 'Hasil Skor Kesiapan Syariah: Ekosistem Ekonomi Syariah')
 @section('content')
 @include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Skor Kesiapan Syariah', 'url' => route('skor.index')], ['label' => 'Hasil Skor', 'url' => null]], 'kembali' => ['label' => 'Kembali ke Skor Kesiapan Syariah', 'url' => route('skor.index')]])
 <h1 class="page-title">Hasil Skor Kesiapan Syariah</h1>
@@ -22,7 +22,7 @@
                     @else
                         <span class="fb-trend fb-trend-tetap">Tetap</span>
                     @endif
-                    dibandingkan perhitungan sebelumnya ({{ $hasil['sebelumnya']['skor'] }}/100 — {{ $hasil['sebelumnya']['kategori'] }}, {{ $hasil['sebelumnya']['dihitung_pada'] }}).
+                    dibandingkan perhitungan sebelumnya ({{ $hasil['sebelumnya']['skor'] }}/100, {{ $hasil['sebelumnya']['kategori'] }}, {{ $hasil['sebelumnya']['dihitung_pada'] }}).
                 </p>
             @endif
         </div>
@@ -30,7 +30,7 @@
     <div class="fb-bar" role="img" aria-label="Skor {{ $hasil['skor'] }} dari 100">
         <span style="width: {{ $hasil['skor'] }}%"></span>
     </div>
-    <p class="muted">Kategori: Pemula (0–39) · Berkembang (40–64) · Mapan (65–84) · Teladan (85–100).</p>
+    <p class="muted">Kategori: Pemula (0 sampai 39) · Berkembang (40 sampai 64) · Mapan (65 sampai 84) · Teladan (85 sampai 100).</p>
 
     <div class="fb-copy-box">
         <h3>Bagikan Hasil Anda</h3>
@@ -139,7 +139,7 @@
         <h3>Riwayat Skor Anda</h3>
         <ol class="fb-riwayat-list">
             @foreach($hasil['riwayat'] as $r)
-                <li><strong>{{ $r['skor'] }}/100 — {{ $r['kategori'] }}</strong> <span class="muted">({{ $r['dihitung_pada'] }})</span></li>
+                <li><strong>{{ $r['skor'] }}/100, {{ $r['kategori'] }}</strong> <span class="muted">({{ $r['dihitung_pada'] }})</span></li>
             @endforeach
         </ol>
     @endif

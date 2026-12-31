@@ -36,7 +36,7 @@ DATA_FILE = ROOT / "app" / "Data" / "harian.json"
 WIB = timezone(timedelta(hours=7), name="WIB")
 
 SUMBER_EMAS = {
-    "nama": "Logam Mulia — PT Aneka Tambang Tbk (Antam)",
+    "nama": "Logam Mulia, PT Aneka Tambang Tbk (Antam)",
     "url": "https://www.logammulia.com/id/harga-emas-hari-ini",
 }
 

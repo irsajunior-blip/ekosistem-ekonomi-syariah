@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Verifikasi Email — Ekosistem Ekonomi Syariah')
+@section('title', 'Verifikasi Email: Ekosistem Ekonomi Syariah')
 @section('content')
 <style>
 .verify-shell{max-width:640px;margin:8px auto 0}

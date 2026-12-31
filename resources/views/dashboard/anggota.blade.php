@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Panel Anggota — Ekosistem Ekonomi Syariah')
+@section('title', 'Panel Anggota: Ekosistem Ekonomi Syariah')
 @section('content')
 <div class="akun-shell">
 @include('partials.akun-side')
@@ -38,11 +38,11 @@
         <tbody>
           @foreach($daftarAnggota as $a)
           <tr>
-            <td><span class="anggota-id">{{ $a['member_no'] !== null ? 'ID Unique : ' . $a['member_no'] : '—' }}</span></td>
+            <td><span class="anggota-id">{{ $a['member_no'] !== null ? 'ID Unique : ' . $a['member_no'] : '-' }}</span></td>
             <td class="anggota-nama">{{ $a['name'] }}</td>
             <td class="anggota-email">{{ $a['email'] }}</td>
             <td><span class="anggota-status {{ $a['terverifikasi'] ? 'anggota-status-ok' : 'anggota-status-belum' }}">{{ $a['terverifikasi'] ? 'Terverifikasi' : 'Belum terverifikasi' }}</span></td>
-            <td>{{ $a['daftar_pada'] ?? '—' }}</td>
+            <td>{{ $a['daftar_pada'] ?? '-' }}</td>
             <td>{{ $a['metode'] }}</td>
           </tr>
           @endforeach

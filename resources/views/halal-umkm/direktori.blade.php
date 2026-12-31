@@ -1,8 +1,8 @@
 @extends('layouts.app')
-@section('title', 'UMKM Halal Ponorogo–Madiun — Ekosistem Ekonomi Syariah')
+@section('title', 'UMKM Halal Ponorogo dan Madiun: Ekosistem Ekonomi Syariah')
 @section('content')
 @include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Direktori UMKM Halal', 'url' => null]], 'kembali' => null])
-<h1 class="page-title">Direktori UMKM Halal Ponorogo–Madiun</h1>
+<h1 class="page-title">Direktori UMKM Halal Ponorogo dan Madiun</h1>
 <p class="lead">UMKM dan produk halal dari Kabupaten Ponorogo, Kota Madiun, dan Kabupaten Madiun, daerah tempat ekosistem ini tumbuh, yang kami verifikasi dengan cermat dari sumber publik resmi. Setiap entri mencantumkan status halal dan sumber verifikasinya, agar konsumen dapat memeriksa kembali ke sumbernya.</p>
 
 <div class="fb-aksi">

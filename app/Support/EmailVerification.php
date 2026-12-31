@@ -12,8 +12,8 @@ use Illuminate\Support\Facades\URL;
  * Pengiriman tautan verifikasi email.
  *
  * Dua jalur yang didukung, dipilih dari environment:
- *  1. Resend API  — RESEND_API_KEY (+ MAIL_FROM_ADDRESS/MAIL_FROM_NAME).
- *  2. SMTP        — MAIL_MAILER=smtp + MAIL_HOST/MAIL_PORT/MAIL_USERNAME/
+ *  1. Resend API, RESEND_API_KEY (+ MAIL_FROM_ADDRESS/MAIL_FROM_NAME).
+ *  2. SMTP: MAIL_MAILER=smtp + MAIL_HOST/MAIL_PORT/MAIL_USERNAME/
  *                   MAIL_PASSWORD/MAIL_FROM_ADDRESS.
  *
  * Bila keduanya belum dikonfigurasi, configured() bernilai false dan

@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Data Terbuka — Ekosistem Ekonomi Syariah')
+@section('title', 'Data Terbuka: Ekosistem Ekonomi Syariah')
 @section('content')
 @include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Data Terbuka', 'url' => null]], 'kembali' => null])
 
@@ -14,11 +14,11 @@
         </div>
         <div class="fb-stat">
             <b>{{ number_format($data['ringkasan']['total_umkm_halal'], 0, ',', '.') }}</b>
-            <span>UMKM halal Ponorogo–Madiun</span>
+            <span>UMKM halal Ponorogo dan Madiun</span>
         </div>
         <div class="fb-stat">
             <b>{{ number_format($data['ringkasan']['total_jejak_lokal'], 0, ',', '.') }}</b>
-            <span>Entri Jejak Ponorogo–Madiun</span>
+            <span>Entri Jejak Ponorogo dan Madiun</span>
         </div>
         <div class="fb-stat">
             <b>{{ number_format($data['ringkasan']['total_materi_edukasi'], 0, ',', '.') }}</b>
@@ -96,7 +96,7 @@
     </div>
 </section>
 
-<h2 class="section-title">Jejak Ponorogo–Madiun per Wilayah dan Kategori</h2>
+<h2 class="section-title">Jejak Ponorogo dan Madiun per Wilayah dan Kategori</h2>
 <p class="lead">{{ $data['jejak_lokal']['sumber'] }} Tanggal tinjau: {{ $data['jejak_lokal']['tanggal_tinjau'] }}; pembaruan terakhir: {{ $data['jejak_lokal']['tanggal_pembaruan'] }}.</p>
 <section class="panel">
     <div class="fb-table-wrap">
@@ -145,7 +145,7 @@
     </div>
     <p class="muted">{{ $data['jejak_lokal']['catatan'] }}</p>
     <div class="fb-aksi">
-        <a class="btn btn-outline-dark" href="{{ route('jejak.index') }}">Lihat Jejak Ponorogo–Madiun</a>
+        <a class="btn btn-outline-dark" href="{{ route('jejak.index') }}">Lihat Jejak Ponorogo dan Madiun</a>
     </div>
 </section>
 
@@ -166,7 +166,7 @@
                     <th scope="row">Harga emas</th>
                     <td>
                         @if($data['harian']['harga_emas_teks'])
-                            {{ $data['harian']['harga_emas_teks'] }} per gram — {{ $data['harian']['satuan_harga_emas'] }}, per {{ $data['harian']['tanggal_harga_teks'] ?? '—' }}{{ $data['harian']['harga_adalah_hari_ini'] ? ' (harga terbitan hari ini)' : ' (harga terverifikasi terakhir yang tersedia)' }}.
+                            {{ $data['harian']['harga_emas_teks'] }} per gram, {{ $data['harian']['satuan_harga_emas'] }}, per {{ $data['harian']['tanggal_harga_teks'] ?? '-' }}{{ $data['harian']['harga_adalah_hari_ini'] ? ' (harga terbitan hari ini)' : ' (harga terverifikasi terakhir yang tersedia)' }}.
                         @else
                             Harga emas sedang tidak tersedia dari sumbernya; angka terakhir yang terverifikasi akan tampil kembali begitu pembaruan pagi berikutnya berhasil.
                         @endif

@@ -1,9 +1,9 @@
 @extends('layouts.app')
-@section('title', 'Peta Ekosistem Hidup Ponorogo–Madiun — Ekosistem Ekonomi Syariah')
+@section('title', 'Peta Ekosistem Hidup Ponorogo dan Madiun: Ekosistem Ekonomi Syariah')
 @section('content')
 @include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Peta Ekosistem', 'url' => null]], 'kembali' => null])
 <section class="panel">
-    <h1 class="page-title">Peta Ekosistem Hidup Ponorogo–Madiun</h1>
+    <h1 class="page-title">Peta Ekosistem Hidup Ponorogo dan Madiun</h1>
     <p class="lead">{{ $total }} titik ekonomi syariah yang hidup di sekitar kita: {{ $jumlahJejak }} lembaga dan titik jejak lokal serta {{ $jumlahUmkm }} UMKM halal di Kabupaten Ponorogo, Kota Madiun, dan Kabupaten Madiun. Pilih wilayah atau kategori, lalu buka rute ke lokasinya melalui Google Maps.</p>
     <div class="fb-stat-grid">
         @foreach($wilayahList as $wk => $wv)
@@ -104,7 +104,7 @@
     <h2>Sebelum Berkunjung</h2>
     <p>Tombol rute membuka Google Maps dengan tujuan nama, alamat atau kecamatan, dan wilayah entri persis seperti tercantum pada sumber verifikasinya. Alamat dan jam layanan dapat berubah; untuk keperluan penting, konfirmasikan dahulu melalui kanal resmi lembaga. Untuk UMKM halal, status halal mengikuti sumber yang tercantum pada kartu, dan keberlakuan sertifikatnya dapat diperiksa melalui BPJPH.</p>
     <div class="fb-aksi">
-        <a class="btn btn-primary" href="{{ route('jejak.index') }}">Jejak Ponorogo–Madiun</a>
+        <a class="btn btn-primary" href="{{ route('jejak.index') }}">Jejak Ponorogo dan Madiun</a>
         <a class="btn btn-outline-dark" href="{{ route('umkm-halal.index') }}">Direktori UMKM Halal</a>
     </div>
 </section>

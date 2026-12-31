@@ -1,12 +1,12 @@
 @extends('layouts.app')
-@section('title', 'Kalkulator Faraid — Ekosistem Ekonomi Syariah')
+@section('title', 'Kalkulator Faraid: Ekosistem Ekonomi Syariah')
 @section('content')
 @php
     $rp = fn ($n) => 'Rp ' . number_format($n, 0, ',', '.');
 @endphp
 @include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Kalkulator Faraid', 'url' => null]], 'kembali' => null])
 <h1 class="page-title">Kalkulator Faraid (Waris Islam)</h1>
-<p class="lead">Hitung pembagian harta waris untuk ahli waris inti — pasangan, anak, ayah, ibu, dan saudara kandung — setelah biaya pengurusan jenazah, utang, dan wasiat diselesaikan. Setiap bagian disertai kaidah dan dalilnya, dan hasilnya siap disalin untuk dibahas bersama keluarga.</p>
+<p class="lead">Hitung pembagian harta waris untuk ahli waris inti, pasangan, anak, ayah, ibu, dan saudara kandung, setelah biaya pengurusan jenazah, utang, dan wasiat diselesaikan. Setiap bagian disertai kaidah dan dalilnya, dan hasilnya siap disalin untuk dibahas bersama keluarga.</p>
 
 @if($errors->any())
     <div class="alert alert-error"><ul>@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>
@@ -98,9 +98,9 @@
             <p class="muted">{{ $c }}</p>
         @endforeach
         <div class="dalil-list">
-            <blockquote class="dalil">QS An-Nisa [4]:11 — Allah mensyariatkan pembagian waris untuk anak, ayah, dan ibu, setelah wasiat ditunaikan dan utang dibayar.</blockquote>
-            <blockquote class="dalil">QS An-Nisa [4]:12 — Bagian suami dan istri ditetapkan setengah, seperempat, atau seperdelapan bergantung ada atau tidaknya anak.</blockquote>
-            <blockquote class="dalil">QS An-Nisa [4]:176 — Ketentuan kalalah mengatur bagian saudara kandung bila pewaris tidak meninggalkan anak dan ayah.</blockquote>
+            <blockquote class="dalil">QS An-Nisa [4]:11. Allah mensyariatkan pembagian waris untuk anak, ayah, dan ibu, setelah wasiat ditunaikan dan utang dibayar.</blockquote>
+            <blockquote class="dalil">QS An-Nisa [4]:12. Bagian suami dan istri ditetapkan setengah, seperempat, atau seperdelapan bergantung ada atau tidaknya anak.</blockquote>
+            <blockquote class="dalil">QS An-Nisa [4]:176. Ketentuan kalalah mengatur bagian saudara kandung bila pewaris tidak meninggalkan anak dan ayah.</blockquote>
         </div>
         <div class="fb-copy-box">
             <h3>Ringkasan Siap Salin</h3>

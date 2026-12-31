@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 
 /**
  * Cek Halal: pencarian nama usaha dan produk pada data UMKM halal
- * lokal Ponorogo–Madiun yang sudah terverifikasi di situs ini.
+ * lokal Ponorogo dan Madiun yang sudah terverifikasi di situs ini.
  *
  * Status halal yang ditampilkan ditulis persis mengikuti sumber
  * verifikasinya, lengkap dengan nama sumber, tautan, dan tanggal
@@ -16,7 +16,7 @@ use Illuminate\Http\Request;
  * dicek melalui kanal resmi BPJPH di https://bpjph.halal.go.id/.
  * Produk yang tidak ditemukan di data lokal bukan berarti tidak
  * halal; data lokal situs ini memang terbatas pada UMKM
- * Ponorogo–Madiun yang sumbernya dapat diverifikasi.
+ * Ponorogo dan Madiun yang sumbernya dapat diverifikasi.
  */
 class CekHalalController extends Controller
 {

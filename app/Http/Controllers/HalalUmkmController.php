@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 
 /**
  * Panduan Sertifikasi Halal UMKM dan Direktori UMKM Halal
- * Ponorogo–Madiun.
+ * Ponorogo dan Madiun.
  *
  * Panduan disusun dari publikasi resmi BPJPH yang dicek
  * 31 Desember 2026: Keputusan Kepala BPJPH Nomor 146 Tahun 2025

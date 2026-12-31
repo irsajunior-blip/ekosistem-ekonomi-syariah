@@ -449,12 +449,12 @@ class SkorController extends Controller
     {
         $baris = [
             'Skor Kesiapan Syariah Saya',
-            'Skor: ' . $skor . '/100 — Kategori: ' . $kategori,
+            'Skor: ' . $skor . '/100. Kategori: ' . $kategori,
         ];
 
         if ($petaJalan) {
             $baris[] = 'Fokus perbaikan: ' . implode(', ', array_column(array_slice($petaJalan, 0, 3), 'aspek')) . '.';
-            $baris[] = 'Target 30 hari (' . $target['hari30']['tanggal'] . '): skor ' . $target['hari30']['skor'] . '/100 — ' . implode(' ', $target['hari30']['langkah']);
+            $baris[] = 'Target 30 hari (' . $target['hari30']['tanggal'] . '): skor ' . $target['hari30']['skor'] . '/100. ' . implode(' ', $target['hari30']['langkah']);
             $baris[] = 'Target 90 hari (' . $target['hari90']['tanggal'] . '): skor ' . $target['hari90']['skor'] . '/100 dengan menuntaskan peta jalan aspek terlemah.';
         } else {
             $baris[] = 'Seluruh aspek kesiapan syariah sudah berjalan; target berikutnya menjaga konsistensi.';

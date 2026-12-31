@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Simulasi Akad Interaktif — Ekosistem Ekonomi Syariah')
+@section('title', 'Simulasi Akad Interaktif: Ekosistem Ekonomi Syariah')
 @section('content')
 @php
     $rp = fn ($n) => 'Rp ' . number_format($n, 0, ',', '.');
@@ -107,8 +107,8 @@
             </table>
         </div>
         <div class="dalil-list">
-            <blockquote class="dalil">QS Al-Baqarah [2]:275 — Allah menghalalkan jual beli dan mengharamkan riba.</blockquote>
-            <blockquote class="dalil">Fatwa DSN-MUI No. 04/DSN-MUI/IV/2000 tentang Murabahah — harga jual adalah harga pokok ditambah margin yang disepakati, dan nasabah membayarnya sesuai kesepakatan.</blockquote>
+            <blockquote class="dalil">QS Al-Baqarah [2]:275. Allah menghalalkan jual beli dan mengharamkan riba.</blockquote>
+            <blockquote class="dalil">Fatwa DSN-MUI No. 04/DSN-MUI/IV/2000 tentang Murabahah, harga jual adalah harga pokok ditambah margin yang disepakati, dan nasabah membayarnya sesuai kesepakatan.</blockquote>
         </div>
         <div class="fb-copy-box">
             <h3>Ringkasan Siap Salin</h3>
@@ -190,8 +190,8 @@
             <p>Pada asumsi ilustratif ini, estimasi kedua skema sama besar; yang berbeda adalah akadnya: titipan melawan investasi bagi hasil.</p>
         @endif
         <div class="dalil-list">
-            <blockquote class="dalil">Fatwa DSN-MUI No. 01/DSN-MUI/IV/2000 tentang Giro dan No. 02/DSN-MUI/IV/2000 tentang Tabungan — simpanan wadiah bersifat titipan yang dapat diambil sewaktu-waktu, dan bonusnya tidak boleh disyaratkan di awal.</blockquote>
-            <blockquote class="dalil">Fatwa DSN-MUI No. 03/DSN-MUI/IV/2000 tentang Deposito — deposito mudharabah adalah investasi berjangka dengan pembagian hasil sesuai nisbah yang disepakati.</blockquote>
+            <blockquote class="dalil">Fatwa DSN-MUI No. 01/DSN-MUI/IV/2000 tentang Giro dan No. 02/DSN-MUI/IV/2000 tentang Tabungan, simpanan wadiah bersifat titipan yang dapat diambil sewaktu-waktu, dan bonusnya tidak boleh disyaratkan di awal.</blockquote>
+            <blockquote class="dalil">Fatwa DSN-MUI No. 03/DSN-MUI/IV/2000 tentang Deposito, deposito mudharabah adalah investasi berjangka dengan pembagian hasil sesuai nisbah yang disepakati.</blockquote>
         </div>
         <div class="fb-copy-box">
             <h3>Ringkasan Siap Salin</h3>
@@ -213,8 +213,8 @@
     <input type="hidden" name="simulasi" value="bagi-hasil-usaha">
     <label>Akad pembiayaan usaha
         <select name="akad_usaha" required>
-            <option value="musyarakah" @selected(old('akad_usaha', $inputBagiHasil['akad_usaha']) === 'musyarakah')>Musyarakah — kedua pihak menyetor modal</option>
-            <option value="mudharabah" @selected(old('akad_usaha', $inputBagiHasil['akad_usaha']) === 'mudharabah')>Mudharabah — modal dari lembaga, usaha dikelola pengusaha</option>
+            <option value="musyarakah" @selected(old('akad_usaha', $inputBagiHasil['akad_usaha']) === 'musyarakah')>Musyarakah, kedua pihak menyetor modal</option>
+            <option value="mudharabah" @selected(old('akad_usaha', $inputBagiHasil['akad_usaha']) === 'mudharabah')>Mudharabah, modal dari lembaga, usaha dikelola pengusaha</option>
         </select>
     </label>
     <label>Modal lembaga (Rp)
@@ -274,13 +274,13 @@
         </div>
         <p class="muted">*Dengan asumsi usaha berjalan sesuai ilustrasi keuntungan di atas dan modal kembali utuh pada akhir jangka. Total keuntungan ilustratif selama jangka sebesar {{ $rp($hasilBagiHasil['total_keuntungan']) }}.</p>
         @if($hasilBagiHasil['akad'] === 'musyarakah')
-            <p>Contoh skenario rugi: bila usaha merugi {{ $rp($hasilBagiHasil['contoh_rugi']) }} (ilustrasi 10% modal total), kerugian ditanggung sesuai porsi modal — lembaga {{ $rp($hasilBagiHasil['rugi_lembaga']) }} dan pengusaha {{ $rp($hasilBagiHasil['rugi_pengusaha']) }} — bukan sesuai nisbah keuntungan.</p>
+            <p>Contoh skenario rugi: bila usaha merugi {{ $rp($hasilBagiHasil['contoh_rugi']) }} (ilustrasi 10% modal total), kerugian ditanggung sesuai porsi modal, lembaga {{ $rp($hasilBagiHasil['rugi_lembaga']) }} dan pengusaha {{ $rp($hasilBagiHasil['rugi_pengusaha']) }}, bukan sesuai nisbah keuntungan.</p>
         @else
             <p>Contoh skenario rugi: bila usaha merugi {{ $rp($hasilBagiHasil['contoh_rugi']) }} (ilustrasi 10% modal total), kerugian finansial ditanggung lembaga sebagai pemilik modal sebesar {{ $rp($hasilBagiHasil['rugi_lembaga']) }}, sedangkan pengusaha kehilangan hasil jerih payahnya; pengecualian berlaku bila terbukti ada kelalaian atau pelanggaran pengelola.</p>
         @endif
         <div class="dalil-list">
-            <blockquote class="dalil">QS An-Nisa [4]:29 — jangan memakan harta sesama dengan cara batil, kecuali perdagangan atas dasar suka sama suka.</blockquote>
-            <blockquote class="dalil">Fatwa DSN-MUI No. 07/DSN-MUI/IV/2000 tentang Pembiayaan Mudharabah dan No. 08/DSN-MUI/IV/2000 tentang Pembiayaan Musyarakah — keuntungan dibagi menurut nisbah yang disepakati, kerugian mengikuti kaidah masing-masing akad.</blockquote>
+            <blockquote class="dalil">QS An-Nisa [4]:29. Jangan memakan harta sesama dengan cara batil, kecuali perdagangan atas dasar suka sama suka.</blockquote>
+            <blockquote class="dalil">Fatwa DSN-MUI No. 07/DSN-MUI/IV/2000 tentang Pembiayaan Mudharabah dan No. 08/DSN-MUI/IV/2000 tentang Pembiayaan Musyarakah, keuntungan dibagi menurut nisbah yang disepakati, kerugian mengikuti kaidah masing-masing akad.</blockquote>
         </div>
         <div class="card-actions">
             <a class="btn btn-outline-dark" href="{{ route('edukasi.show', 'bagi-hasil-mudharabah-musyarakah') }}">Materi: Bagi Hasil Mudharabah dan Musyarakah</a>
@@ -320,8 +320,8 @@
     </label>
     <label>Akhir masa sewa
         <select name="akhir_ijarah" required>
-            <option value="imbt" @selected(old('akhir_ijarah', $inputIjarah['akhir_ijarah']) === 'imbt')>Ijarah muntahiya bittamlik — kepemilikan berpindah di akhir</option>
-            <option value="murni" @selected(old('akhir_ijarah', $inputIjarah['akhir_ijarah']) === 'murni')>Ijarah murni — aset kembali kepada pemberi sewa</option>
+            <option value="imbt" @selected(old('akhir_ijarah', $inputIjarah['akhir_ijarah']) === 'imbt')>Ijarah muntahiya bittamlik, kepemilikan berpindah di akhir</option>
+            <option value="murni" @selected(old('akhir_ijarah', $inputIjarah['akhir_ijarah']) === 'murni')>Ijarah murni, aset kembali kepada pemberi sewa</option>
         </select>
     </label>
     <button class="btn btn-primary" type="submit">Simulasikan Ijarah</button>
@@ -338,7 +338,7 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <th>Dasar perhitungan ujrah (nilai aset − uang muka)</th>
+                        <th>Dasar perhitungan ujrah (nilai aset dikurangi uang muka)</th>
                         <td>{{ $rp($hasilIjarah['dasar_sewa']) }}</td>
                     </tr>
                     <tr>
@@ -366,8 +366,8 @@
         </div>
         <p>Selama masa sewa, kepemilikan aset berada pada pemberi sewa dan penyewa membayar ujrah atas manfaat yang diterima; ketentuan pemeliharaan dan risiko kerusakan mengikuti kesepakatan dalam akad.</p>
         <div class="dalil-list">
-            <blockquote class="dalil">QS Al-Qasas [28]:26 — sebaik-baik orang yang dipekerjakan adalah yang kuat lagi dapat dipercaya.</blockquote>
-            <blockquote class="dalil">Fatwa DSN-MUI No. 09/DSN-MUI/IV/2000 tentang Pembiayaan Ijarah — ujrah dan jangka waktu sewa harus disepakati dan dinyatakan jelas dalam akad.</blockquote>
+            <blockquote class="dalil">QS Al-Qasas [28]:26. Sebaik-baik orang yang dipekerjakan adalah yang kuat lagi dapat dipercaya.</blockquote>
+            <blockquote class="dalil">Fatwa DSN-MUI No. 09/DSN-MUI/IV/2000 tentang Pembiayaan Ijarah, ujrah dan jangka waktu sewa harus disepakati dan dinyatakan jelas dalam akad.</blockquote>
         </div>
         <div class="card-actions">
             <a class="btn btn-outline-dark" href="{{ route('edukasi.show', 'ijarah') }}">Materi: Ijarah (Sewa dan Upah)</a>

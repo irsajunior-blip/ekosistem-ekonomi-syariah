@@ -7,7 +7,7 @@ use App\Data\UmkmHalal;
 use Illuminate\Http\Request;
 
 /**
- * Peta Ekosistem Hidup Ponorogo–Madiun.
+ * Peta Ekosistem Hidup Ponorogo dan Madiun.
  *
  * Menggabungkan titik JejakLokal (lembaga, BMT, zakat-wakaf,
  * kampung halal, pendidikan, masjid) dengan direktori UMKM halal

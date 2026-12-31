@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', $lembaga['nama'] . ' — Ekosistem Ekonomi Syariah')
+@section('title', $lembaga['nama'] . ': Ekosistem Ekonomi Syariah')
 @section('content')
 @include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Lembaga', 'url' => route('lembaga.index')], ['label' => $lembaga['nama'], 'url' => null]], 'kembali' => ['label' => 'Kembali ke Direktori Lembaga', 'url' => route('lembaga.index')]])
 <section class="panel lembaga-detail">

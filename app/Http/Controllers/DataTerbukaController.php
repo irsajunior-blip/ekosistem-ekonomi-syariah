@@ -16,7 +16,7 @@ use Illuminate\Http\JsonResponse;
  *
  * Halaman ini membuka statistik agregat dan daftar publik yang
  * memang sudah tampil di portal: lembaga per kategori, UMKM halal
- * per wilayah, Jejak Ponorogo–Madiun per wilayah dan kategori,
+ * per wilayah, Jejak Ponorogo dan Madiun per wilayah dan kategori,
  * jumlah materi edukasi, serta harga emas dan penanggalan hari ini
  * dari Harian. Seluruh angka dihitung langsung dari kelas data
  * portal (Lembaga, UmkmHalal, JejakLokal, MateriEdukasi, Harian)

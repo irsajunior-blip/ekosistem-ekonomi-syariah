@@ -7,7 +7,7 @@ use App\Data\UmkmHalal;
 /**
  * UMKM Naik Kelas.
  *
- * Menampilkan UMKM halal Ponorogo–Madiun yang sudah terverifikasi di
+ * Menampilkan UMKM halal Ponorogo dan Madiun yang sudah terverifikasi di
  * direktori (App\Data\UmkmHalal) beserta status sertifikasi persis
  * mengikuti sumbernya, lalu memetakan kebutuhan pendampingan yang umum
  * dihadapi UMKM pada tahap berikutnya. Kebutuhan yang ditulis bersifat
