@@ -8,7 +8,7 @@ class Seo
         $rute = request()->route()?->getName() ?? '';
         $peta = [
             'home' => 'Portal ekosistem ekonomi syariah Indonesia: direktori lembaga resmi, keuangan syariah, ZISWAF, pasar halal dan UMKM, kalkulator zakat, serta edukasi berdalil.',
-            'lembaga.index' => 'Direktori 25 lembaga ekosistem ekonomi syariah Indonesia dari regulator, perbankan, ZISWAF, halal, pasar modal, fintech, dan takaful, ditinjau dari sumber resmi.',
+            'lembaga.index' => 'Direktori 50 lembaga ekosistem ekonomi syariah Indonesia dari regulator, perbankan, ZISWAF, halal, pasar modal, fintech, dan takaful, ditinjau dari sumber resmi.',
             'keuangan.index' => 'Lembaga keuangan syariah Indonesia: bank syariah, BMT, pegadaian syariah, fintech syariah, dan asuransi syariah berizin, beserta simulasi murabahah.',
             'ziswaf.index' => 'Zakat, infak, sedekah, dan wakaf melalui BAZNAS, LAZNAS, dan Badan Wakaf Indonesia, lengkap dengan program dan kanal resmi.',
             'pasar.index' => 'Pasar halal dan UMKM Indonesia: sertifikasi halal BPJPH, fatwa halal MUI, panduan halal UMKM, dan direktori UMKM halal.',

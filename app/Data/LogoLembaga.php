@@ -3,7 +3,7 @@
 namespace App\Data;
 
 /**
- * URL logo resmi ke-25 lembaga, semuanya hotlink dari domain resmi
+ * URL logo resmi lembaga, semuanya hotlink dari domain resmi
  * lembaga itu sendiri (termasuk subdomain resminya), digali dari
  * header/footer/favicon/og:image situs resmi dan diperiksa ulang
  * 30 Desember 2026. URL tidak pernah dikarang dan tidak memakai
@@ -128,7 +128,7 @@ class LogoLembaga
 
     /**
      * Slug lembaga yang memakai monogram karena logo resmi belum
-     * terverifikasi. Saat ini kosong: ke-25 lembaga sudah punya
+     * terverifikasi. Saat ini kosong: lembaga sudah punya
      * logo resmi di all(); monogram hanya tampil sebagai fallback
      * otomatis bila hotlink gagal dimuat.
      */

@@ -6,7 +6,7 @@ class KeuanganController extends Controller
 {
     public function index()
     {
-        return view('keuangan.index', ['lembaga' => Lembaga::byKategori(['perbankan','mikro','fintech','asuransi','pasar-modal']), 'kategoriList' => Lembaga::KATEGORI, 'simulasi' => null, 'input' => []]);
+        return view('keuangan.index', ['lembaga' => Lembaga::byKategori(['perbankan','mikro','fintech','asuransi','pasar-modal','pembiayaan']), 'kategoriList' => Lembaga::KATEGORI, 'simulasi' => null, 'input' => []]);
     }
     public function simulasiMurabahah(Request $request)
     {
@@ -23,6 +23,6 @@ class KeuanganController extends Controller
         $sisa = $hargaJual - $uangMuka;
         $angsuran = $sisa / (int) $data['tenor_bulan'];
         $simulasi = compact('pokok','margin','hargaJual','uangMuka','sisa','angsuran') + ['tenor' => (int) $data['tenor_bulan']];
-        return view('keuangan.index', ['lembaga' => Lembaga::byKategori(['perbankan','mikro','fintech','asuransi','pasar-modal']), 'kategoriList' => Lembaga::KATEGORI, 'simulasi' => $simulasi, 'input' => $data]);
+        return view('keuangan.index', ['lembaga' => Lembaga::byKategori(['perbankan','mikro','fintech','asuransi','pasar-modal','pembiayaan']), 'kategoriList' => Lembaga::KATEGORI, 'simulasi' => $simulasi, 'input' => $data]);
     }
 }
