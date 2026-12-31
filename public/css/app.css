@@ -761,3 +761,235 @@ html[dir="rtl"] .pendiri-kutipan{border-radius:var(--radius-sm,12px) 0 0 var(--r
   .pendiri-grid{grid-template-columns:minmax(0,1fr);gap:26px}
   .pendiri-figura{width:min(272px,76vw);margin-inline:auto}
 }
+
+/* ============================================================
+   Sistem desain perusahaan elite (v46, 31 Des 2026).
+   Bahasa visual institusional: warna flat zamrud-emas, garis
+   rambut, radius konsisten kecil, bayangan nyaris nol, hierarki
+   tipografi tegas. Menggantikan gradien, kartu kaca, ornamen
+   lingkaran/bintang, dan pil generik khas template.
+   Font Fraunces + Plus Jakarta Sans dipertahankan.
+   ============================================================ */
+:root{
+  --bg:#f6f7f4; --surface:#ffffff; --garis:#dde3da; --seksi:#eef2ec;
+  --radius:10px; --radius-sm:8px; --radius-lg:14px;
+  --bayang:0 1px 2px rgba(6,40,29,.05);
+  --bayang-hover:0 8px 24px -16px rgba(6,40,29,.25);
+}
+body{font-size:16px;line-height:1.62}
+.container{width:min(1180px,100% - 40px)}
+main.container{padding:40px 0 72px}
+h1{letter-spacing:-.02em}
+h2{letter-spacing:-.015em}
+h3{font-size:1.16rem;letter-spacing:-.01em}
+.lead{font-size:1.06rem;line-height:1.65}
+.section{margin-top:56px}
+.section-title{margin:56px 0 24px;padding-bottom:14px;
+  border-bottom:1px solid var(--garis);font-size:clamp(1.4rem,3vw,1.8rem)}
+.section-title::after{content:none}
+.skip-link{border-radius:8px;box-shadow:var(--bayang-hover)}
+:focus-visible{outline:2px solid var(--fokus);outline-offset:2px;border-radius:4px}
+
+/* Header dan strip data: flat korporat, garis emas rambut */
+.site-header{background:var(--zamrud-950);box-shadow:none;
+  border-bottom:1px solid rgba(242,201,76,.35)}
+.logo-lockup img{border-radius:8px;box-shadow:none}
+.brand-text strong{letter-spacing:.005em}
+.brand-text small{letter-spacing:.12em}
+.data-strip{background:#0a3527}
+.data-strip .dot{width:6px;height:6px;border-radius:1px;background:var(--emas-300);
+  box-shadow:none;animation:none}
+.btn-login{border-radius:8px;border-width:1px}
+.btn-register{border-radius:8px;background:var(--emas-300);box-shadow:none}
+.btn-register:hover{background:var(--emas-400);color:#fff}
+.user-chip{border-radius:8px}
+.lang-switch{border-radius:8px;background:transparent}
+.lang-switch a{border-radius:6px}
+.main-nav{border-radius:10px;background:transparent;
+  border-color:rgba(255,255,255,.14)}
+.main-nav a{border-radius:7px}
+.main-nav a:hover{transform:none;background:rgba(255,255,255,.1)}
+.main-nav a.active{background:var(--emas-300);box-shadow:none}
+.nav-desktop{border-radius:10px;background:transparent;
+  border-color:rgba(255,255,255,.14)}
+.nav-desktop .nav-grup-utama{border-radius:7px}
+.nav-desktop .nav-grup-utama.active{background:var(--emas-300)}
+.nav-dropdown{border-radius:10px;box-shadow:0 16px 36px -18px rgba(6,40,29,.4)}
+.nav-dropdown a{border-radius:7px}
+.nav-menu-mobile summary{border-radius:8px}
+.nav-menu-mobile .nav-menu-panel{border-radius:12px;
+  box-shadow:0 16px 36px -18px rgba(6,40,29,.4)}
+.nav-menu-panel a{border-radius:8px}
+.nav-menu-ikon{border-radius:7px}
+.akun-menu{border-radius:12px;box-shadow:0 16px 36px -18px rgba(6,40,29,.4)}
+.akun-menu a,.akun-menu button{border-radius:8px}
+.akun-menu-tombol{border-radius:8px}
+
+/* Hero: bidang zamrud flat, statistik berkolom garis rambut */
+.hero{background:var(--zamrud-950);border-radius:14px;box-shadow:none;
+  border:1px solid rgba(242,201,76,.3);
+  padding:clamp(28px,4.5vw,52px) clamp(24px,4.5vw,56px)}
+.hero::after{content:none}
+.hero h1{font-size:clamp(1.7rem,4.4vw,2.9rem);letter-spacing:-.02em;max-width:15em}
+.hero p{color:#d7e6db}
+.hero-stats{gap:0;margin-top:28px;padding-top:22px;
+  border-top:1px solid rgba(255,255,255,.16)}
+.hero-stat{background:transparent;border:none;border-radius:0;
+  padding:0 18px;backdrop-filter:none}
+.hero-stat:first-child{padding-left:0}
+.hero-stat + .hero-stat{border-left:1px solid rgba(255,255,255,.16)}
+.hero-stat b{font-size:1.3rem}
+.hero-stat span{font-size:.85rem}
+html[dir="rtl"] .hero-stat:first-child{padding-left:18px;padding-right:0}
+html[dir="rtl"] .hero-stat + .hero-stat{border-left:none;
+  border-right:1px solid rgba(255,255,255,.16)}
+
+/* Tombol: persegi membulat halus, flat, tanpa gradien */
+.btn{border-radius:8px;min-height:50px;padding:11px 24px;font-weight:700;
+  border-width:1px;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.btn:hover{transform:none}
+.btn-gold{background:var(--emas-300);box-shadow:none}
+.btn-gold:hover{background:var(--emas-400);color:#fff}
+.btn-primary{background:var(--zamrud-800);box-shadow:none}
+.btn-primary:hover{background:var(--zamrud-950)}
+.btn-secondary{box-shadow:none;border-color:#b9c8b6}
+.btn-secondary:hover{border-color:var(--zamrud-800)}
+.btn-outline{border-color:rgba(255,255,255,.5)}
+.btn-kembali{border-radius:8px;box-shadow:none;border-width:1px}
+.btn-kembali:hover{transform:none;box-shadow:none}
+.btn-kembali-ikon{border-radius:6px}
+
+/* Kartu editorial: garis rambut, tanpa bayangan, hover tegas */
+.grid{gap:18px}
+.card{border-radius:10px;padding:24px;box-shadow:none;
+  transition:border-color .15s ease}
+.card:hover{transform:none;box-shadow:none;border-color:#b9c8b6}
+.card-icon{width:44px;height:44px;border-radius:8px;margin-bottom:14px;
+  background:var(--zamrud-50);border:1px solid var(--garis)}
+.card-icon .ikon{width:24px;height:24px}
+.badge{background:transparent;border:1px solid var(--emas-100);
+  color:var(--emas-600);border-radius:4px;padding:3px 8px;
+  font-size:.7rem;letter-spacing:.07em}
+.card-actions{border-top:1px solid var(--garis)}
+.logo-lembaga{border-radius:8px;box-shadow:none}
+.logo-lembaga-lg{border-radius:10px}
+.logo-lembaga .monogram{background:var(--zamrud-800);border-radius:6px}
+.logo-alami img,.logo-bca-syariah img,.logo-bsi img,
+.logo-bank-aladin-syariah img{border-radius:6px}
+.quick-card{border-radius:10px;box-shadow:none;padding:24px;
+  transition:border-color .15s ease}
+.quick-card:hover{transform:none;box-shadow:none;border-color:#b9c8b6}
+.logo-strip a{border-radius:10px;box-shadow:none}
+.logo-strip a:hover{transform:none;box-shadow:none;border-color:#b9c8b6}
+.panel{border-radius:12px;box-shadow:none}
+.prinsip-item{border-top:2px solid var(--emas-400);padding-top:18px}
+.home-prinsip{margin-top:56px}
+
+/* Tabel dan data institusional */
+.table-wrap{border-radius:8px}
+.table thead th{background:var(--seksi);font-size:.8rem;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--zamrud-900)}
+.table tbody tr:hover{background:var(--zamrud-50)}
+.dalil{border-left:3px solid var(--emas-400);background:var(--emas-50);
+  border-radius:0 8px 8px 0}
+.materi .contoh{border:1px solid var(--garis);border-radius:8px}
+.result{border:1px solid var(--emas-400);border-top:3px solid var(--emas-400);
+  background:#fff}
+.layanan li::before{top:10px;width:13px;height:13px}
+
+/* Formulir: tegas, fokus jelas */
+.form input[type=text],.form input[type=email],.form input[type=password],
+.form input[type=number],.form input[type=search],.form select,
+.filter-bar input[type=search],.filter-bar select{
+  border:1px solid #c3d0bf;border-radius:8px}
+.form textarea{border:1px solid #c3d0bf;border-radius:8px}
+.form input:focus,.form select:focus,.form textarea:focus,
+.filter-bar input:focus,.filter-bar select:focus{
+  border-color:var(--zamrud-700);box-shadow:0 0 0 3px rgba(10,92,64,.16)}
+.form fieldset{border:1px solid var(--garis);border-radius:10px}
+.alert{border-radius:8px;border-width:1px}
+.bahasa-notice{border-radius:8px}
+.auth-card{border-radius:14px;box-shadow:var(--bayang-hover)}
+.dash-avatar{background:var(--zamrud-800)}
+
+/* Akun: flat, menu persegi */
+.akun-kepala-kartu{background:var(--zamrud-950);border-radius:14px;
+  box-shadow:none;border:1px solid rgba(242,201,76,.3)}
+.akun-side-avatar{background:var(--emas-300)}
+.akun-id{background:var(--emas-300);border-radius:6px}
+.akun-nav a{border-radius:8px;border-width:1px}
+.akun-shell .akun-nav a,.akun-nav-keluar button{border-radius:8px;
+  box-shadow:none;border:1px solid var(--garis)}
+.akun-progress{height:8px;border-radius:4px}
+.akun-progress>span{border-radius:4px}
+.akun-tren-bar{border-radius:4px 4px 0 0;background:var(--zamrud-700)}
+.akun-rincian li{border-bottom:1px solid var(--garis)}
+.akun-unggah{border:1px solid var(--garis);border-radius:10px}
+.akun-bahaya{background:#fff}
+.akun-admin{border:1px solid var(--emas-400);border-top:3px solid var(--emas-400)}
+
+/* Sponsor: panel institusional halus */
+.sponsor{border:1px solid rgba(154,106,0,.4);border-radius:12px;
+  background:#fff}
+.sponsor-label{background:var(--zamrud-950);color:var(--emas-300);
+  border-radius:4px;letter-spacing:.1em}
+
+/* Footer korporat flat */
+.site-footer{background:var(--zamrud-950);
+  border-top:1px solid rgba(242,201,76,.35)}
+.footer-grid{padding:60px 0 40px}
+.footer-judul{letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+.footer-links a{min-height:40px}
+
+/* Navigasi bawah HP: flat, tanpa cincin */
+.bottom-nav{border-radius:14px;background:var(--zamrud-950);
+  box-shadow:0 12px 32px -16px rgba(6,40,29,.55);backdrop-filter:none;
+  border:1px solid rgba(255,255,255,.1)}
+.bottom-nav a{border-radius:9px}
+.bottom-nav a.active{background:rgba(242,201,76,.16);box-shadow:none}
+
+/* Fitur (skor, simulasi, tanya, radar, jejak): samakan bahasa desain */
+body .fb-chip{border-radius:8px;border-width:1px}
+body .fb-chip:hover{transform:none}
+body .fb-stat{border-radius:10px;box-shadow:none;border-top:2px solid var(--zamrud-800)}
+body .fb-skor-angka{border-radius:10px;box-shadow:none}
+body .fb-bar,body .fb-bar span{border-radius:4px}
+body .fb-copy-box{border:1px solid var(--garis);border-radius:10px;background:#fff}
+body .fb-copy-text{border-width:1px;border-radius:8px}
+body .fb-table-wrap,body .fb-scroll-table{border-radius:8px}
+body .form label.fb-opsi{border-radius:8px}
+body .fb-riwayat a{border-radius:8px;border-width:1px}
+
+/* Profil pendiri: frame flat elegan, tanpa ornamen bintang */
+.pendiri{border-top:2px solid var(--emas-400)}
+.pendiri-figura{background:var(--zamrud-950);border-radius:14px;
+  border:1px solid rgba(242,201,76,.45);box-shadow:none;padding:10px}
+.pendiri-figura::before{inset:4px;border-radius:10px;
+  border-color:rgba(242,201,76,.25)}
+.pendiri-foto{border-radius:8px}
+.pendiri-figura figcaption::before{content:none}
+.pendiri-kutipan{background:var(--seksi);border-radius:0 8px 8px 0}
+html[dir="rtl"] .pendiri-kutipan{border-radius:8px 0 0 8px}
+.pendiri-ig a{border-radius:8px;border-width:1px}
+
+/* Mobile: proporsi tetap kecil profesional, hero ringkas */
+@media (max-width:820px){
+  main.container{padding:18px 0 48px}
+  .section{margin-top:34px}
+  .section-title{margin:34px 0 18px;padding-bottom:10px}
+  .hero{padding:22px 20px;border-radius:12px}
+  .hero-home{padding:20px 18px 18px}
+  .hero-stats{gap:0;margin-top:16px;padding-top:14px}
+  .hero-stat{padding:0 8px}
+  .hero-stat:first-child{padding-left:0}
+  .hero-home .hero-stat{padding:0 6px;text-align:left}
+  .hero-home .hero-stat b{font-size:.82rem}
+  .hero-home .hero-actions .btn{border-radius:8px}
+  .card{padding:20px}
+  .footer-grid{padding:44px 0 30px}
+  .main-nav{border-radius:999px}
+  .main-nav a{border-radius:999px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}

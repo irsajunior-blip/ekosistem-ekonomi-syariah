@@ -3,10 +3,10 @@
 @section('content')
 <style>
 .verify-shell{max-width:640px;margin:8px auto 0}
-.verify-card{background:#fff;border:1px solid var(--garis,#e4ddc8);border-radius:24px;padding:clamp(24px,4.5vw,38px);box-shadow:var(--bayang-hover)}
+.verify-card{background:#fff;border:1px solid var(--garis,#e4ddc8);border-radius:14px;padding:clamp(24px,4.5vw,38px);box-shadow:var(--bayang)}
 .verify-card h1{font-size:clamp(1.5rem,4vw,1.85rem);margin-bottom:8px}
-.verify-email{display:inline-block;background:#f3efe0;border:1px solid #e3cf8a;border-radius:999px;padding:6px 14px;font-weight:700;color:var(--zamrud-800);word-break:break-all}
-.verify-note{background:#fdf6e0;border:1px solid #e3cf8a;border-radius:14px;padding:14px 16px;line-height:1.65;margin:16px 0}
+.verify-email{display:inline-block;background:var(--emas-50);border:1px solid var(--emas-100);border-radius:6px;padding:6px 14px;font-weight:700;color:var(--zamrud-800);word-break:break-all}
+.verify-note{background:var(--emas-50);border:1px solid var(--emas-100);border-radius:8px;padding:14px 16px;line-height:1.65;margin:16px 0}
 .verify-seksi{border-top:1px solid #ece5d2;margin-top:26px;padding-top:22px}
 .verify-seksi h2{font-size:1.08rem;margin-bottom:6px}
 .verify-submit{min-height:54px;font-size:1.02rem}
