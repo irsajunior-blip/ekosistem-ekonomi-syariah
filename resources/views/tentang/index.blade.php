@@ -18,7 +18,7 @@
 
 <section class="panel pendiri" aria-labelledby="judul-pendiri">
   <div class="pendiri-atas">
-    <div class="pendiri-medali" aria-hidden="true">IP</div>
+    <img class="pendiri-foto" src="{{ \App\Data\FotoPendiri::uri() }}" alt="{{ \App\Support\Bahasa::t('about.founder_alt') }}" width="480" height="480">
     <div>
       <p class="pendiri-eyebrow">{{ \App\Support\Bahasa::t('about.founder_eyebrow') }}</p>
       <h2 id="judul-pendiri">M. IRSA PERMANA</h2>
