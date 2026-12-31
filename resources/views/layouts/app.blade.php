@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=29' }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=30' }}">
     @include('partials.fitur-baru-css')
 </head>
 <body>
@@ -59,7 +59,7 @@
         </nav>
 
         <details class="nav-menu-mobile" id="nav-menu-mobile">
-            <summary aria-label="{{ \App\Support\Bahasa::t('nav.main') }}"><span class="nav-menu-burger" aria-hidden="true"><i></i><i></i></span>Menu</summary>
+            <summary aria-label="{{ \App\Support\Bahasa::t('nav.main') }}"><span class="nav-menu-burger" aria-hidden="true"><i></i><i></i></span><span class="nav-menu-label">Menu</span></summary>
             <div class="nav-menu-panel">
                 <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}" {!! request()->routeIs('home') ? 'aria-current="page"' : '' !!}><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'beranda'])</span><span>{{ \App\Support\Bahasa::t('nav.home') }}</span></a>
                 <a href="{{ route('lembaga.index') }}" class="{{ request()->routeIs('lembaga.*') ? 'active' : '' }}" {!! request()->routeIs('lembaga.*') ? 'aria-current="page"' : '' !!}><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'lembaga'])</span><span>{{ \App\Support\Bahasa::t('nav.institutions') }}</span></a>
