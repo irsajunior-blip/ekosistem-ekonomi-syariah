@@ -29,7 +29,7 @@ class GoogleController extends Controller
         $state = Str::random(48);
         $request->session()->put('google_oauth_state', $state);
         $query = http_build_query([
-            'client_id' => config('services.google.client_id'),
+            'client_id' => GoogleAuth::clientId(),
             'redirect_uri' => GoogleAuth::redirectUri(),
             'response_type' => 'code',
             'scope' => 'openid email profile',
@@ -47,6 +47,8 @@ class GoogleController extends Controller
             return $gagal('Masuk dengan Google sedang disiapkan. Untuk sementara, silakan masuk dengan email dan kata sandi.');
         }
         if ($request->filled('error')) {
+            // Kode error Google aman dicatat (bukan secret/code).
+            Log::warning('Google OAuth callback error: ' . Str::limit((string) $request->query('error'), 64, ''));
             return $gagal('Masuk dengan Google dibatalkan. Anda tetap dapat masuk dengan email dan kata sandi.');
         }
         $stateSesi = (string) $request->session()->pull('google_oauth_state', '');
@@ -63,13 +65,21 @@ class GoogleController extends Controller
         try {
             $token = Http::asForm()->timeout(15)->post('https://oauth2.googleapis.com/token', [
                 'code' => $request->query('code'),
-                'client_id' => config('services.google.client_id'),
-                'client_secret' => config('services.google.client_secret'),
+                'client_id' => GoogleAuth::clientId(),
+                'client_secret' => GoogleAuth::clientSecret(),
                 'redirect_uri' => GoogleAuth::redirectUri(),
                 'grant_type' => 'authorization_code',
             ]);
             if (!$token->successful() || !$token->json('access_token')) {
-                Log::warning('Google OAuth token gagal: HTTP ' . $token->status());
+                // Catat kode error Google saja (invalid_client,
+                // invalid_grant, redirect_uri_mismatch, ...), tanpa
+                // secret, code, atau token.
+                $kodeError = Str::limit((string) $token->json('error', ''), 64, '');
+                Log::warning('Google OAuth token gagal: HTTP ' . $token->status()
+                    . ($kodeError !== '' ? ' error=' . $kodeError : ''));
+                if ($kodeError === 'invalid_client') {
+                    return $gagal('Konfigurasi Masuk dengan Google belum tepat di sisi pengelola. Silakan masuk dengan email dan kata sandi untuk sementara.');
+                }
                 return $gagal('Masuk dengan Google belum berhasil. Silakan coba lagi, atau masuk dengan email dan kata sandi.');
             }
             $profil = Http::withToken($token->json('access_token'))->timeout(15)
