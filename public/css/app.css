@@ -718,16 +718,36 @@ html[dir="rtl"] input[type="number"],html[dir="rtl"] input[type="tel"]{direction
   .sponsor .btn{min-height:40px;padding:8px 18px;font-size:.9rem}
 }
 
-/* Profil pendiri di Tentang Kami */
+/* Profil pendiri di Tentang Kami: foto utuh tanpa crop dalam frame
+   kartu potret zamrud-emas, teks di sisinya pada desktop. */
 .pendiri{border-top:3px solid var(--emas-400,#c9a227)}
-.pendiri-atas{display:flex;align-items:center;gap:18px;margin-bottom:18px}
-.pendiri-foto{flex:0 0 auto;width:96px;height:96px;border-radius:50%;object-fit:cover;
-  border:3px solid var(--emas-400,#c9a227);box-shadow:var(--bayang)}
+.pendiri-grid{display:grid;grid-template-columns:300px minmax(0,1fr);
+  gap:36px;align-items:start}
+.pendiri-figura{position:relative;margin:0;padding:11px;
+  background:linear-gradient(165deg,var(--zamrud-800,#0b5d3b),
+    var(--zamrud-950,#06281d) 58%,#0a3d2a);
+  border:1px solid rgba(242,201,76,.55);border-radius:26px;
+  box-shadow:0 28px 52px -26px rgba(6,40,29,.6),
+    inset 0 1px 0 rgba(242,201,76,.35)}
+.pendiri-figura::before{content:"";position:absolute;inset:5px;
+  border:1px solid rgba(242,201,76,.32);border-radius:21px;
+  pointer-events:none}
+.pendiri-foto{display:block;width:100%;height:auto;object-fit:contain;
+  border-radius:16px}
+.pendiri-figura figcaption{position:relative;padding:14px 8px 6px;
+  text-align:center}
+.pendiri-figura figcaption::before{content:"\2726";display:block;
+  margin-bottom:6px;color:var(--emas-300,#f2c94c);font-size:.8rem;
+  line-height:1}
+.pendiri-figura figcaption strong{display:block;
+  font-family:var(--font-judul);font-size:1.02rem;letter-spacing:.06em;
+  color:#fff}
+.pendiri-figura figcaption span{display:block;margin-top:3px;
+  font-size:.82rem;color:var(--emas-100,#f3e3b3)}
 .pendiri-eyebrow{margin:0 0 4px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--emas-600,#a07d1c)}
 .pendiri h2{margin:0;font-size:clamp(1.5rem,4vw,2rem);letter-spacing:.02em}
-.pendiri-peran{margin:4px 0 0;color:var(--tinta-2);font-weight:600}
-.pendiri>p{max-width:74ch;line-height:1.8;font-size:1.02rem}
-.pendiri>p+p{margin-top:15px}
+.pendiri-peran{margin:4px 0 18px;color:var(--tinta-2);font-weight:600}
+.pendiri-isi>p{line-height:1.8;font-size:1.02rem}
 .pendiri-kutipan{margin:22px 0 0;padding:16px 20px;border-inline-start:3px solid var(--emas-400,#c9a227);
   background:var(--zamrud-50,#ecfdf5);border-radius:0 var(--radius-sm,12px) var(--radius-sm,12px) 0;
   font-family:Fraunces,serif;font-size:1.12rem;line-height:1.65;color:var(--zamrud-900,#064e3b)}
@@ -737,4 +757,7 @@ html[dir="rtl"] .pendiri-kutipan{border-radius:var(--radius-sm,12px) 0 0 var(--r
   border:1.5px solid var(--zamrud-700,#047857);color:var(--zamrud-800,#065f46);font-weight:700;text-decoration:none}
 .pendiri-ig a:hover{background:var(--zamrud-50,#ecfdf5)}
 .pendiri-ig svg{width:19px;height:19px}
-@media (max-width:560px){.pendiri-foto{width:72px;height:72px}.pendiri-atas{gap:14px}}
+@media (max-width:760px){
+  .pendiri-grid{grid-template-columns:minmax(0,1fr);gap:26px}
+  .pendiri-figura{width:min(272px,76vw);margin-inline:auto}
+}
