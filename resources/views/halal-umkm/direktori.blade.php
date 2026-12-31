@@ -3,7 +3,7 @@
 @section('content')
 @include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Direktori UMKM Halal', 'url' => null]], 'kembali' => null])
 <h1 class="page-title">Direktori UMKM Halal Ponorogo–Madiun</h1>
-<p class="lead">UMKM dan produk halal dari Kabupaten Ponorogo, Kota Madiun, dan Kabupaten Madiun, daerah akar ekosistem ini yang terbuka untuk semua dan berjangkauan global, yang terverifikasi dari sumber publik resmi. Setiap entri mencantumkan status halal dan sumber verifikasinya, agar konsumen dapat memeriksa kembali ke sumbernya.</p>
+<p class="lead">UMKM dan produk halal dari Kabupaten Ponorogo, Kota Madiun, dan Kabupaten Madiun, daerah tempat ekosistem ini tumbuh, yang kami verifikasi dengan cermat dari sumber publik resmi. Setiap entri mencantumkan status halal dan sumber verifikasinya, agar konsumen dapat memeriksa kembali ke sumbernya.</p>
 
 <div class="fb-aksi">
     <a class="btn btn-primary" href="{{ route('halal.panduan') }}">Panduan Sertifikasi Halal UMKM</a>

@@ -17,9 +17,12 @@
     <p class="hero-note">{{ \App\Support\Bahasa::t('home.note', ['date' => $tanggalAkses]) }}</p>
 </section>
 
-<section class="panel home-universal" aria-labelledby="judul-universal">
-    <h2 id="judul-universal">{{ \App\Support\Bahasa::t('home.universal_t') }}</h2>
-    <p>{{ \App\Support\Bahasa::t('home.universal') }}</p>
+<section class="panel home-about" aria-labelledby="judul-tentang">
+    <h2 id="judul-tentang">{{ \App\Support\Bahasa::t('home.about_t') }}</h2>
+    <p>{{ \App\Support\Bahasa::t('home.about_1') }}</p>
+    <p>{{ \App\Support\Bahasa::t('home.about_2') }}</p>
+    <p>{{ \App\Support\Bahasa::t('home.about_3') }}</p>
+    <p>{{ \App\Support\Bahasa::t('home.about_4') }}</p>
 </section>
 
 <section class="section" aria-labelledby="judul-pilar">

@@ -653,5 +653,6 @@ html[dir="rtl"] input[type="number"],html[dir="rtl"] input[type="tel"]{direction
   .btn-login,.header-actions .btn-register{padding:5px 9px;font-size:.74rem}
   .lang-switch a{min-width:24px;padding:3px 5px;font-size:.64rem}
 }
-.home-universal{margin-top:28px}
-.home-universal p{max-width:72ch}
+.home-about{margin-top:28px}
+.home-about p{max-width:72ch;line-height:1.75}
+.home-about p+p{margin-top:14px}
