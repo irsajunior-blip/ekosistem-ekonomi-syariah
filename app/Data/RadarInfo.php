@@ -8,7 +8,7 @@ namespace App\Data;
  * Hanya item yang terverifikasi dari sumber resmi (mui.or.id,
  * dsnmui.or.id, ojk.go.id, bpjph.halal.go.id) yang dicantumkan, lengkap
  * dengan tanggal dan tautan sumbernya agar pengunjung dapat memeriksa
- * langsung. Data diperiksa pada 30 Desember 2026 dan ditinjau manual
+ * langsung. Data diperiksa pada 31 Desember 2026 dan ditinjau manual
  * berkala; angka dan kebijakan dapat berubah mengikuti sumber resmi.
  *
  * Setiap item juga memuat tanggal_iso (untuk pengurutan arsip;
@@ -18,7 +18,7 @@ namespace App\Data;
  */
 class RadarInfo
 {
-    public const TANGGAL_AKSES = '30 Desember 2026';
+    public const TANGGAL_AKSES = '31 Desember 2026';
 
     public static function all(): array
     {
@@ -90,6 +90,15 @@ class RadarInfo
     {
         return [
             [
+                'judul' => 'Laboratorium Halal BPJPH menerima hibah peralatan RT-PCR dari LPS',
+                'tanggal' => '30 Desember 2026',
+                'tanggal_iso' => '2026-12-30',
+                'ringkasan' => 'Laboratorium Halal BPJPH menerima hibah peralatan RT-PCR dari Lembaga Penjamin Simpanan (LPS) yang diserahkan di Kantor BPJPH, Jakarta. Hibah ini memperkuat kapasitas pengujian laboratorium untuk pengawasan Jaminan Produk Halal.',
+                'url' => 'https://bpjph.halal.go.id/read/laboratorium-halal-bpjph-terima-hibah-peralatan-rt-pcr-dari-lps',
+                'materi' => ['sertifikasi-halal'],
+                'sumber' => 'Situs resmi BPJPH (bpjph.halal.go.id)',
+            ],
+            [
                 'judul' => 'BPJPH dorong sertifikasi halal RPH dan RPU di Jawa Timur',
                 'tanggal' => '22–24 Desember 2026',
                 'tanggal_iso' => '2026-12-24',
@@ -123,15 +132,6 @@ class RadarInfo
                 'ringkasan' => 'PP Nomor 40 Tahun 2026 mengubah PP Nomor 42 Tahun 2024: masa penahapan wajib halal makanan, minuman, hasil sembelihan, dan jasa penyembelihan UMK disesuaikan sampai 17 Oktober 2028, begitu pula sejumlah produk lain seperti kosmetik dan barang gunaan tertentu. Kewajiban bagi usaha menengah dan besar yang berlaku sejak 18 Oktober 2024 tidak berubah, dan BPJPH menegaskan penyesuaian ini bukan alasan menunda sertifikasi.',
                 'url' => 'https://bpjph.halal.go.id/read/penyesuaian-penahapan-kewajiban-sertifikasi-halal-diatur-dalam-pp-40-tahun-2026-begini-rinciannya',
                 'materi' => ['sertifikasi-halal', 'prinsip-dasar-ekonomi-syariah'],
-                'sumber' => 'Situs resmi BPJPH (bpjph.halal.go.id)',
-            ],
-            [
-                'judul' => '141.352 Pendamping PPH dalam 410 LP3H di seluruh Indonesia',
-                'tanggal' => '26 Juni 2026',
-                'tanggal_iso' => '2026-06-26',
-                'ringkasan' => 'BPJPH menyatakan telah memiliki 141.352 Pendamping Proses Produk Halal (PPH) yang tergabung dalam 410 Lembaga Pendamping Proses Produk Halal (LP3H). Pendamping PPH mendampingi UMK memperoleh sertifikat halal, termasuk melalui skema fasilitasi atau program SEHATI (Sertifikasi Halal Gratis).',
-                'url' => 'https://bpjph.halal.go.id/read/kepala-bpjph-pendamping-pph-berperan-strategis-perkuat-ekosistem-halal-nasional',
-                'materi' => ['sertifikasi-halal', 'keuangan-mikro-bmt'],
                 'sumber' => 'Situs resmi BPJPH (bpjph.halal.go.id)',
             ],
         ];

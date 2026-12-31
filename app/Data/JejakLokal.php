@@ -10,12 +10,12 @@ namespace App\Data;
  * kecamatan persis seperti tertulis pada sumber, layanan singkat,
  * URL resmi bila ada, dan URL sumber verifikasi ('sumber_url').
  * Alamat kantor dapat berubah; sebelum berkunjung, cek kembali
- * melalui URL resmi lembaga. Data diperiksa pada 30 Desember 2026;
+ * melalui URL resmi lembaga. Data diperiksa pada 31 Desember 2026;
  * tanggal pemeriksaan terakhir tercantum per entri ('diperiksa').
  */
 class JejakLokal
 {
-    public const TANGGAL_AKSES = '30 Desember 2026';
+    public const TANGGAL_AKSES = '31 Desember 2026';
 
     /** Tanggal penambahan/pembaruan entri terakhir. */
     public const TANGGAL_PEMBARUAN = '31 Desember 2026';
@@ -250,12 +250,12 @@ class JejakLokal
             [
                 'slug' => 'bank-muamalat-kcp-madiun', 'nama' => 'Bank Muamalat Kantor Cabang Pembantu Madiun', 'singkatan' => 'Muamalat KCP Madiun',
                 'kategori' => 'perbankan', 'wilayah' => 'kota-madiun',
-                'alamat' => 'Jalan Kolonel Marhadi No. 28, Pangongangan, Kecamatan Manguharjo, Kota Madiun',
+                'alamat' => 'Jl. Kolonel Marhadi No. 20, Pangongangan, Kecamatan Manguharjo, Kota Madiun, Jawa Timur 63129',
                 'peran' => 'Kantor cabang pembantu Bank Muamalat di Kota Madiun.',
                 'layanan' => ['Tabungan iB Hijrah', 'Pembiayaan & KPR iB Muamalat', 'Muamalat DIN (digital banking)'],
                 'url' => 'https://www.bankmuamalat.co.id',
-                'sumber' => 'Penelitian IAIN Kediri, tabel perbandingan layanan digital bank syariah di Madiun',
-                'sumber_url' => 'https://etheses.iainkediri.ac.id/12346/2/934203119_bab1.pdf',
+                'sumber' => 'Skripsi UIN Ponorogo (2026), lokasi penelitian Bank Muamalat Madiun di Jl. Kolonel Marhadi No. 20 Pangongangan',
+                'sumber_url' => 'https://etheses.uinponorogo.ac.id/40936/1/402220025_Arlinda%20Estiningrum_Perbankan%20Syariah.pdf',
             ],
             [
                 'slug' => 'bank-jatim-syariah-cabang-madiun', 'nama' => 'Bank Jatim Syariah Cabang Madiun', 'singkatan' => 'Bank Jatim Syariah Madiun',
@@ -268,14 +268,14 @@ class JejakLokal
                 'sumber_url' => 'https://bankjatim.id/id/informasi/jaringan-kantor',
             ],
             [
-                'slug' => 'btn-syariah-kcps-madiun', 'nama' => 'BTN Syariah Kantor Cabang Pembantu Syariah Madiun', 'singkatan' => 'BTN Syariah KCPS Madiun',
+                'slug' => 'btn-syariah-kcps-madiun', 'nama' => 'Bank Syariah Nasional (BSN) Kantor Madiun, eks BTN Syariah KCPS Madiun', 'singkatan' => 'BSN Madiun',
                 'kategori' => 'perbankan', 'wilayah' => 'kota-madiun',
                 'alamat' => 'Jl. Cokroaminoto No. 93, Kec. Taman, Kota Madiun, Jawa Timur',
-                'peran' => 'Kantor cabang pembantu syariah BTN di Kota Madiun, antara lain melayani pembiayaan perumahan syariah.',
+                'peran' => 'Kantor BSN di Kota Madiun yang sebelumnya beroperasi sebagai BTN Syariah KCPS Madiun; sejak 22 Desember 2025 seluruh jaringan kantor BTN Syariah beralih kepada PT Bank Syariah Nasional (BSN), antara lain melayani pembiayaan perumahan syariah.',
                 'layanan' => ['Pembiayaan KPR syariah', 'Tabungan dan deposito syariah'],
-                'url' => 'https://www.btn.co.id/syariah/business/jasa-layanan/layanan-transaksi/virtual-account-btn-syariah',
-                'sumber' => 'Skripsi UIN Ponorogo tentang BTN Syariah Kantor Cabang Pembantu Madiun',
-                'sumber_url' => 'https://etheses.uinponorogo.ac.id/id/eprint/9607/contents',
+                'url' => 'https://bankbsn.co.id',
+                'sumber' => 'Pengumuman resmi BTN tentang pemisahan BTN Syariah menjadi Bank Syariah Nasional efektif 22 Desember 2025; alamat kantor dari skripsi UIN Ponorogo tentang BTN Syariah KCP Madiun',
+                'sumber_url' => 'https://www.btn.co.id/id/About/Gallery/News/News/Listing/2025/12/12/Informasi-Proses-Pemisahan-BTN-Syariah-menjadi-Bank-Syariah-Nasional',
             ],
             [
                 'slug' => 'pegadaian-syariah-kota-madiun', 'nama' => 'Pegadaian Syariah Unit Madiun', 'singkatan' => 'Pegadaian Syariah Madiun',
