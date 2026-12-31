@@ -19,6 +19,10 @@
             "dest": "/public/logos/$1"
         },
         {
+            "src": "/robots\\.txt",
+            "dest": "/public/robots.txt"
+        },
+        {
             "src": "/google41333e0a38f505fe\\.html",
             "dest": "/public/google41333e0a38f505fe.html"
         },
