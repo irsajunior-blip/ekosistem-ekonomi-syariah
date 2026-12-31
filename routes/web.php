@@ -34,6 +34,20 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
+// Kanal laporan keamanan resmi (RFC 9116). Laporan diarahkan ke
+// halaman kerja sama sampai alamat email keamanan khusus aktif.
+Route::get('/.well-known/security.txt', function () {
+    $isi = implode("\n", [
+        'Contact: https://ekosistem-syariah.my.id/kerja-sama',
+        'Expires: 2027-12-31T23:59:59+07:00',
+        'Preferred-Languages: id, en',
+        'Canonical: https://ekosistem-syariah.my.id/.well-known/security.txt',
+        'Policy: https://ekosistem-syariah.my.id/tentang-kami',
+        '',
+    ]);
+    return response($isi, 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
+})->name('security.txt');
+
 // Pengalih bahasa antarmuka: pilihan tersimpan satu tahun di cookie.
 Route::get('/bahasa/{locale}', function (string $locale) {
     abort_unless(in_array($locale, \App\Support\Bahasa::DIDUKUNG, true), 404);
@@ -41,12 +55,12 @@ Route::get('/bahasa/{locale}', function (string $locale) {
 })->name('bahasa');
 
 Route::get('/kalkulator-zakat', [ZakatController::class, 'index'])->name('zakat.index');
-Route::post('/kalkulator-zakat', [ZakatController::class, 'hitung'])->name('zakat.hitung');
+Route::post('/kalkulator-zakat', [ZakatController::class, 'hitung'])->middleware('throttle:60,1')->name('zakat.hitung');
 
 Route::get('/ziswaf', [ZiswafController::class, 'index'])->name('ziswaf.index');
 
 Route::get('/keuangan-syariah', [KeuanganController::class, 'index'])->name('keuangan.index');
-Route::post('/keuangan-syariah/simulasi-murabahah', [KeuanganController::class, 'simulasiMurabahah'])->name('keuangan.murabahah');
+Route::post('/keuangan-syariah/simulasi-murabahah', [KeuanganController::class, 'simulasiMurabahah'])->middleware('throttle:60,1')->name('keuangan.murabahah');
 
 Route::get('/pasar-halal-umkm', [PasarController::class, 'index'])->name('pasar.index');
 
@@ -59,11 +73,11 @@ Route::get('/lembaga/{slug}', [LembagaController::class, 'show'])->name('lembaga
 // Autentikasi & dashboard pengguna
 Route::middleware('guest')->group(function () {
     Route::get('/masuk', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/masuk', [AuthController::class, 'login']);
+    Route::post('/masuk', [AuthController::class, 'login'])->middleware('throttle:10,1');
     Route::get('/daftar', [AuthController::class, 'showRegister'])->name('register');
-    Route::post('/daftar', [AuthController::class, 'register']);
-    Route::get('/auth/google', [GoogleController::class, 'redirect'])->name('google.redirect');
-    Route::get('/auth/google/callback', [GoogleController::class, 'callback'])->name('google.callback');
+    Route::post('/daftar', [AuthController::class, 'register'])->middleware('throttle:5,60');
+    Route::get('/auth/google', [GoogleController::class, 'redirect'])->middleware('throttle:20,1')->name('google.redirect');
+    Route::get('/auth/google/callback', [GoogleController::class, 'callback'])->middleware('throttle:20,1')->name('google.callback');
 });
 Route::post('/keluar', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 // Membuka /keluar langsung tidak boleh error. Keluar tetap hanya lewat
@@ -85,42 +99,42 @@ Route::middleware('auth')->group(function () {
     Route::get('/verifikasi-email/{id}/{hash}', [AuthController::class, 'verify'])
         ->middleware('signed')->name('verification.verify');
     Route::post('/verifikasi-email/kirim-ulang', [AuthController::class, 'resendVerification'])
-        ->name('verification.resend');
+        ->middleware('throttle:6,60')->name('verification.resend');
     Route::post('/verifikasi-email/ganti-email', [AuthController::class, 'changeEmail'])
-        ->name('verification.change-email');
+        ->middleware('throttle:5,60')->name('verification.change-email');
 });
 Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard');
 // Panel anggota khusus pemilik (ID Unique : 1); penjagaan di controller.
 Route::get('/dashboard/anggota', [DashboardController::class, 'anggota'])->middleware(['auth', 'verified'])->name('dashboard.anggota');
-Route::post('/dashboard/hapus-akun', [AuthController::class, 'destroy'])->middleware('auth')->name('account.destroy');
+Route::post('/dashboard/hapus-akun', [AuthController::class, 'destroy'])->middleware(['auth', 'throttle:5,60'])->name('account.destroy');
 
 // Akun simple: Dashboard, Profil, Pengaturan, Keluar. Ringkasan akun
 // ada di Dashboard. Alamat lama /akun/insight dialihkan ke Dashboard.
 Route::middleware('auth')->group(function () {
     Route::get('/akun/profil', [AccountController::class, 'profile'])->name('akun.profil');
-    Route::post('/akun/profil', [AccountController::class, 'updateProfile'])->name('akun.profil.update');
-    Route::post('/akun/profil/foto-hapus', [AccountController::class, 'removePhoto'])->name('akun.foto.hapus');
+    Route::post('/akun/profil', [AccountController::class, 'updateProfile'])->middleware('throttle:20,1')->name('akun.profil.update');
+    Route::post('/akun/profil/foto-hapus', [AccountController::class, 'removePhoto'])->middleware('throttle:20,1')->name('akun.foto.hapus');
     Route::redirect('/akun/insight', '/dashboard')->name('akun.insight');
     Route::get('/akun/pengaturan', [AccountController::class, 'settings'])->name('akun.pengaturan');
-    Route::post('/akun/pengaturan/password', [AccountController::class, 'updatePassword'])->name('akun.password.update');
-    Route::post('/akun/pengaturan/email', [AccountController::class, 'updateEmail'])->name('akun.email.update');
+    Route::post('/akun/pengaturan/password', [AccountController::class, 'updatePassword'])->middleware('throttle:10,60')->name('akun.password.update');
+    Route::post('/akun/pengaturan/email', [AccountController::class, 'updateEmail'])->middleware('throttle:5,60')->name('akun.email.update');
 });
 
 // Fitur pembeda ekosistem
 Route::get('/skor-kesiapan', [SkorController::class, 'index'])->name('skor.index');
-Route::post('/skor-kesiapan', [SkorController::class, 'hitung'])->name('skor.hitung');
+Route::post('/skor-kesiapan', [SkorController::class, 'hitung'])->middleware('throttle:60,1')->name('skor.hitung');
 Route::get('/radar-syariah', [RadarController::class, 'index'])->name('radar.index');
 Route::get('/jejak-ponorogo-madiun', [JejakController::class, 'index'])->name('jejak.index');
 Route::get('/jejak-ponorogo-madiun/{slug}', [JejakController::class, 'show'])->name('jejak.show');
 Route::get('/simulasi-akad', [SimulasiController::class, 'index'])->name('simulasi.index');
-Route::post('/simulasi-akad', [SimulasiController::class, 'hitung'])->name('simulasi.hitung');
+Route::post('/simulasi-akad', [SimulasiController::class, 'hitung'])->middleware('throttle:60,1')->name('simulasi.hitung');
 Route::get('/tanya-syariah', [TanyaController::class, 'index'])->name('tanya.index');
 
 // Fitur bernilai tambah: faraid, kalender syariah, halal UMKM
 Route::get('/kalkulator-faraid', [FaraidController::class, 'index'])->name('faraid.index');
-Route::post('/kalkulator-faraid', [FaraidController::class, 'hitung'])->name('faraid.hitung');
+Route::post('/kalkulator-faraid', [FaraidController::class, 'hitung'])->middleware('throttle:60,1')->name('faraid.hitung');
 Route::get('/kalender-syariah', [KalenderController::class, 'index'])->name('kalender.index');
-Route::post('/kalender-syariah/haul', [KalenderController::class, 'haul'])->name('kalender.haul');
+Route::post('/kalender-syariah/haul', [KalenderController::class, 'haul'])->middleware('throttle:60,1')->name('kalender.haul');
 Route::get('/panduan-sertifikasi-halal', [HalalUmkmController::class, 'panduan'])->name('halal.panduan');
 Route::get('/umkm-halal-ponorogo-madiun', [HalalUmkmController::class, 'direktori'])->name('umkm-halal.index');
 
@@ -131,7 +145,7 @@ Route::get('/tentang-kami', [TentangController::class, 'index'])->name('tentang.
 
 // Kerja sama & sponsor halal
 Route::get('/kerja-sama', [KerjasamaController::class, 'index'])->name('kerja-sama.index');
-Route::post('/kerja-sama', [KerjasamaController::class, 'store'])->name('kerja-sama.store');
+Route::post('/kerja-sama', [KerjasamaController::class, 'store'])->middleware('throttle:5,60')->name('kerja-sama.store');
 
 // Sembilan ide revolusi ekosistem
 Route::get('/revolusi', [RevolusiController::class, 'index'])->name('revolusi.index');

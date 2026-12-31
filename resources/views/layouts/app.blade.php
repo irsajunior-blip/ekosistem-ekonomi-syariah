@@ -6,17 +6,22 @@
     <title>@yield('title', 'Ekosistem Ekonomi Syariah')</title>
     <meta name="description" content="{{ \App\Support\Seo::deskripsi() }}">
     <link rel="canonical" href="{{ \App\Support\Seo::kanonik() }}">
-    @if(\App\Support\Seo::noindex())<meta name="robots" content="noindex, nofollow">@endif
+    @if(\App\Support\Seo::noindex())<meta name="robots" content="noindex, nofollow">@else<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">@endif
+    <meta name="author" content="M. Irsa Permana">
+    <meta name="application-name" content="Ekosistem Syariah">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Ekosistem Syariah, Ekonomi Syariah Indonesia">
     <meta property="og:title" content="@yield('title', 'Ekosistem Ekonomi Syariah')">
     <meta property="og:description" content="{{ \App\Support\Seo::deskripsi() }}">
     <meta property="og:url" content="{{ \App\Support\Seo::kanonik() }}">
+    <meta property="og:locale" content="id_ID">
     <meta property="og:image" content="{{ asset('logo.svg') }}">
+    <meta property="og:image:alt" content="Logo Ekosistem Syariah, Ekonomi Syariah Indonesia">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="@yield('title', 'Ekosistem Ekonomi Syariah')">
     <meta name="twitter:description" content="{{ \App\Support\Seo::deskripsi() }}">
-    <script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@graph' => [['@type' => 'Organization', 'name' => 'Ekosistem Syariah, Ekonomi Syariah Indonesia', 'url' => url('/'), 'logo' => asset('logo.svg'), 'description' => 'Portal ekosistem ekonomi syariah Indonesia yang tumbuh dari Ponorogo dan melayani Indonesia.', 'alternateName' => 'Ekosistem Ekonomi Syariah', 'areaServed' => 'ID', 'founder' => ['@type' => 'Person', 'name' => 'M. Irsa Permana', 'sameAs' => ['https://www.instagram.com/irsa.permana']], 'sameAs' => ['https://www.instagram.com/irsa.permana']], ['@type' => 'WebSite', 'name' => 'Ekosistem Ekonomi Syariah', 'url' => url('/'), 'inLanguage' => 'id-ID']]], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+    <meta name="twitter:image" content="{{ asset('logo.svg') }}">
+    <script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@graph' => [['@type' => 'Organization', '@id' => url('/') . '#organisasi', 'name' => 'Ekosistem Syariah, Ekonomi Syariah Indonesia', 'url' => url('/'), 'logo' => asset('logo.svg'), 'description' => 'Portal ekosistem ekonomi syariah Indonesia yang tumbuh dari Ponorogo dan melayani Indonesia.', 'alternateName' => ['Ekosistem Syariah', 'Ekosistem Ekonomi Syariah', 'Ekosistem Syariah Indonesia', 'www.ekosistem-syariah.my.id'], 'areaServed' => 'ID', 'knowsAbout' => ['Ekosistem syariah', 'Ekonomi syariah Indonesia', 'Keuangan syariah', 'Zakat', 'Wakaf', 'Sertifikasi halal', 'UMKM halal'], 'founder' => ['@type' => 'Person', 'name' => 'M. Irsa Permana', 'sameAs' => ['https://www.instagram.com/irsa.permana']], 'sameAs' => ['https://www.instagram.com/irsa.permana']], ['@type' => 'WebSite', '@id' => url('/') . '#situs', 'name' => 'Ekosistem Syariah', 'alternateName' => ['Ekosistem Ekonomi Syariah', 'Ekosistem Syariah Indonesia'], 'url' => url('/'), 'inLanguage' => 'id-ID', 'publisher' => ['@id' => url('/') . '#organisasi'], 'potentialAction' => ['@type' => 'SearchAction', 'target' => ['@type' => 'EntryPoint', 'urlTemplate' => url('/lembaga') . '?q={search_term_string}'], 'query-input' => 'required name=search_term_string']], ['@type' => 'WebPage', '@id' => \App\Support\Seo::kanonik() . '#halaman', 'url' => \App\Support\Seo::kanonik(), 'name' => trim($__env->yieldContent('title', 'Ekosistem Ekonomi Syariah')), 'description' => \App\Support\Seo::deskripsi(), 'inLanguage' => 'id-ID', 'isPartOf' => ['@id' => url('/') . '#situs'], 'about' => ['@id' => url('/') . '#organisasi']]]], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
     <meta name="theme-color" content="#06281d">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="apple-touch-icon" href="{{ asset('logo.svg') }}">

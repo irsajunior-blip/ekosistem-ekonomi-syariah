@@ -325,6 +325,47 @@ pemilik ID Unique : 1 melalui pengirim Resend/SMTP yang sudah
 dikonfigurasi. Bila pengiriman email gagal, pengajuan tetap tersimpan
 dan tetap tampil di dashboard.
 
+## Keamanan, Cadangan, dan Search Engine
+
+Standar operasi portal sejak 31 Desember 2026:
+
+1. Seluruh halaman web mengirim header keamanan melalui
+   `app/Http/Middleware/SecurityHeaders.php`: kebijakan sumber daya,
+   larangan dibingkai situs lain, perlindungan MIME sniffing, kebijakan
+   referrer, pembatasan izin peramban, dan HSTS pada produksi. Versi PHP
+   tidak diumumkan lewat header.
+2. Formulir masuk, daftar, verifikasi email, akun, kerja sama, dan
+   kalkulator dibatasi laju permintaannya. CSRF Laravel tetap aktif pada
+   formulir POST, kata sandi di-hash, tautan verifikasi bertanda tangan,
+   dan masuk Google memeriksa status email terverifikasi dari Google.
+3. Batas jujur saat ini: cache produksi masih array per instans
+   serverless, jadi pembatasan laju adalah lapisan pertahanan, bukan
+   pagar global yang sempurna. Kebijakan sumber daya masih mengizinkan
+   gaya dan skrip sebaris antarmuka. Tahap berikutnya adalah cache
+   bersama yang persisten dan pemindahan skrip sebaris ke berkas
+   terpisah agar kebijakan dapat diperketat.
+4. Rahasia hanya tinggal di environment variable Vercel dan penyedia
+   terkait. Rahasia yang pernah terkirim lewat chat wajib diganti di
+   penyedia, lalu nilai barunya ditempel langsung oleh pemilik ke
+   Vercel. Akun Google, GitHub, Vercel, Cloudflare, Neon, dan Resend
+   wajib memakai verifikasi dua langkah.
+5. Cadangan: kode dan data terkurasi terpelihara di GitHub, sedangkan
+   data anggota tinggal di Neon. Pemilik perlu memeriksa berkala fitur
+   pemulihan titik waktu Neon dan menyimpan ekspor basis data di tempat
+   pribadi yang aman sebelum perubahan besar. Jangan menaruh ekspor atau
+   kredensial di repo.
+6. Dependensi Laravel dan runtime PHP ditinjau berkala. Perbarui hanya
+   setelah membaca catatan rilis, lalu uji halaman kunci dan alur akun
+   pada situs live sebelum menyatakan selesai.
+7. Search engine: nama brand utama adalah Ekosistem Syariah, dengan
+   nama alternatif Ekosistem Ekonomi Syariah dan Ekosistem Syariah
+   Indonesia pada data terstruktur. Sitemap, canonical, robots, dan
+   deskripsi per halaman dipelihara dari kode. Peringkat tidak dapat
+   dijanjikan; yang dikerjakan adalah sinyal brand yang konsisten,
+   konten berbobot dari sumber resmi, tautan internal, kecepatan, dan
+   pemantauan Search Console serta Bing Webmaster Tools.
+8. Laporan keamanan diarahkan melalui `/.well-known/security.txt`.
+
 ## Langkah Berikutnya
 
 1. **Database eksternal** (Neon/Supabase/MySQL cloud) + model & migrasi untuk
