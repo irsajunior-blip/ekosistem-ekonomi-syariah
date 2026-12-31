@@ -3,6 +3,7 @@ namespace App\Http\Controllers;
 
 use App\Data\Lembaga;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 class LembagaController extends Controller
 {
@@ -39,6 +40,30 @@ class LembagaController extends Controller
             'kategoriNama' => Lembaga::KATEGORI[$lembaga['kategori']] ?? $lembaga['kategori'],
             'terkait' => $terkait,
             'tanggalAkses' => Lembaga::TANGGAL_AKSES,
+        ]);
+    }
+
+    /**
+     * Sajikan logo lembaga sebagai berkas tersendiri yang dapat
+     * di-cache peramban, agar HTML direktori tidak lagi memuat
+     * seluruh logo sebagai data URI pada setiap kunjungan.
+     */
+    public function logo(string $slug): Response
+    {
+        $lembaga = Lembaga::find($slug);
+        abort_if($lembaga === null || empty($lembaga['logo']), 404);
+
+        $logo = (string) $lembaga['logo'];
+        if (!preg_match('#^data:(image/(?:svg\+xml|webp|png|jpeg));base64,([A-Za-z0-9+/=]+)$#', $logo, $m)) {
+            abort(404);
+        }
+        $binary = base64_decode($m[2], true);
+        abort_if($binary === false || $binary === '', 404);
+
+        return response($binary, 200, [
+            'Content-Type' => $m[1],
+            'Cache-Control' => 'public, max-age=86400, immutable',
+            'ETag' => '"' . sha1($binary) . '"',
         ]);
     }
 }

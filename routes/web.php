@@ -69,6 +69,7 @@ Route::get('/edukasi/{slug}', [EdukasiController::class, 'show'])->name('edukasi
 
 Route::get('/lembaga', [LembagaController::class, 'index'])->name('lembaga.index');
 Route::get('/lembaga/{slug}', [LembagaController::class, 'show'])->name('lembaga.show');
+Route::get('/logo-lembaga/{slug}', [LembagaController::class, 'logo'])->name('lembaga.logo');
 
 // Autentikasi & dashboard pengguna
 Route::middleware('guest')->group(function () {

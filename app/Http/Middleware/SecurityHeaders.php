@@ -34,6 +34,13 @@ class SecurityHeaders
             $response->headers->set('Strict-Transport-Security', 'max-age=63072000; includeSubDomains');
         }
 
+        if ($request->is('logo-lembaga/*')) {
+            // Logo SVG tidak boleh menjalankan skrip bila dibuka langsung.
+            $response->headers->set('Content-Security-Policy', "default-src 'none'; sandbox");
+            $response->headers->remove('X-Powered-By');
+            return $response;
+        }
+
         $response->headers->set('Content-Security-Policy', implode('; ', [
             "default-src 'self'",
             "base-uri 'self'",
