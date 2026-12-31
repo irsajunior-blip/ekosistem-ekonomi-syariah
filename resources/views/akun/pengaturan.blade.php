@@ -24,9 +24,13 @@
   </p>
   <form method="post" action="{{ route('akun.password.update') }}" class="form">
     @csrf
+    @if($viaGoogle ?? false)
+      <p class="muted">Anda masuk dengan Google, jadi kata sandi lama tidak diperlukan. Atur kata sandi di sini bila ingin juga dapat masuk dengan email dan kata sandi.</p>
+    @else
     <label>Kata Sandi Saat Ini
       <input type="password" name="current_password" required autocomplete="current-password" placeholder="Kata sandi Anda sekarang">
     </label>
+    @endif
     <label>Kata Sandi Baru
       <input type="password" name="password" required autocomplete="new-password" placeholder="Minimal 10 karakter, huruf besar, kecil, dan angka">
       <small>Minimal 10 karakter, memadukan huruf besar, huruf kecil, dan angka, serta berbeda dari kata sandi saat ini.</small>

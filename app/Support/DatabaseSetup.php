@@ -31,7 +31,7 @@ class DatabaseSetup
             // sudah ada dan semua akun sudah bernomor, tanpa belasan
             // query skema ke Neon pada setiap permintaan akun.
             $detail = self::detailKelengkapan();
-            if ($detail && $detail['tabel'] >= 10 && $detail['kolom'] >= 4) {
+            if ($detail && $detail['tabel'] >= 10 && $detail['kolom'] >= 5) {
                 // Skema lengkap; hanya penomoran yang mungkin kurang.
                 if ($detail['tanpa_nomor'] > 0) {
                     MemberId::backfill();
@@ -145,6 +145,12 @@ class DatabaseSetup
                     $table->longText('avatar_data')->nullable();
                 });
             }
+            if (!Schema::hasColumn('users', 'google_id')) {
+                Schema::table('users', function (Blueprint $table) {
+                    // Penanda akun Google tertaut (sub), unik per akun.
+                    $table->string('google_id')->nullable()->unique();
+                });
+            }
             if (!Schema::hasTable('password_changes')) {
                 Schema::create('password_changes', function (Blueprint $table) {
                     $table->id();
@@ -221,7 +227,7 @@ class DatabaseSetup
                 . "AND table_name IN ('users','password_reset_tokens','sessions','zakat_calculations',"
                 . "'readiness_scores','haul_reminders','auth_attempts','email_verification_sends','password_changes','kerjasama_pengajuan')) AS tabel, "
                 . "(SELECT count(*) FROM information_schema.columns WHERE table_schema = 'public' "
-                . "AND table_name = 'users' AND column_name IN ('member_no','bio','city','avatar_data')) AS kolom, "
+                . "AND table_name = 'users' AND column_name IN ('member_no','bio','city','avatar_data','google_id')) AS kolom, "
                 . "(SELECT count(*) FROM users WHERE member_no IS NULL) AS tanpa_nomor"
             );
             if (!$row) {

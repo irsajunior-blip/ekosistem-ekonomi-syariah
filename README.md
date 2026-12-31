@@ -259,6 +259,33 @@ Alternatif SMTP: isi `MAIL_MAILER=smtp`, `MAIL_HOST`, `MAIL_PORT`
 `MAIL_FROM_ADDRESS` dari penyedia email Anda di Environment Variables
 Vercel, lalu redeploy.
 
+### Mengaktifkan Masuk dengan Google
+
+Tombol Masuk dengan Google sudah terpasang di halaman masuk dan daftar.
+Akun hanya dibuat atau ditautkan bila Google menyatakan email pengguna
+terverifikasi; akun baru langsung aktif dan menerima ID Anggota berikutnya.
+Sekali saja, oleh pemilik akun:
+
+1. Buka Google Cloud Console, buat atau pilih project, lalu buka
+   **APIs & Services → OAuth consent screen**: tipe **External**, nama
+   aplikasi `Ekosistem Ekonomi Syariah`, email dukungan dan kontak
+   pengembang memakai email pemilik, lalu publikasikan (Publish app).
+2. Buka **APIs & Services → Credentials → Create Credentials → OAuth
+   client ID**, tipe **Web application**, nama `Ekosistem Ekonomi Syariah`.
+3. **Authorized JavaScript origins**: `https://ekosistem-syariah.my.id`
+4. **Authorized redirect URIs** (persis, tanpa garis miring di akhir):
+   `https://ekosistem-syariah.my.id/auth/google/callback`
+5. Di Vercel → project `ekosistem-ekonomi-syariah` → **Settings →
+   Environment Variables** (Production), isi `GOOGLE_CLIENT_ID` dan
+   `GOOGLE_CLIENT_SECRET` dari client tersebut (tipe Secret). Jangan kirim
+   client secret lewat chat dan jangan commit ke repo.
+6. Redeploy di Vercel, lalu uji tombol Masuk dengan Google sampai masuk
+   ke dashboard.
+
+Selama kedua environment variable itu kosong, tombol tetap tampil dengan
+keterangan jujur bahwa masuk dengan Google sedang disiapkan, dan menekan
+tombolnya mengembalikan pengguna ke halaman masuk dengan pesan yang sama.
+
 ## Kemitraan Berbayar dan Kontak Sponsor
 
 Halaman `/kerja-sama` membuka kemitraan berbayar tanpa paket dan harga

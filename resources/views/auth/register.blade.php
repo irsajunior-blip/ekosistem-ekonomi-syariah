@@ -45,6 +45,8 @@
         <div class="alert alert-error" role="alert"><ul>@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>
     @endif
 
+    @include('partials.google-button')
+
     <form method="post" action="{{ route('register') }}" class="form">
         @csrf
         <label>{{ \App\Support\Bahasa::t('reg.name') }}

@@ -99,6 +99,7 @@ class AccountController extends Controller
             'user' => $user,
             'passwordInfo' => $this->passwordInfo($user),
             'mailReady' => EmailVerification::configured(),
+            'viaGoogle' => $request->session()->get('masuk_via_google') === true && !empty($user->google_id),
         ]);
     }
 
@@ -112,8 +113,9 @@ class AccountController extends Controller
                 . ' hari. Anda dapat mengubahnya lagi mulai ' . $info['boleh_lagi_teks'] . '.']);
         }
 
+        $viaGoogle = $request->session()->get('masuk_via_google') === true && !empty($user->google_id);
         $data = $request->validate([
-            'current_password' => ['required', 'string'],
+            'current_password' => [$viaGoogle ? 'nullable' : 'required', 'string'],
             'password' => ['required', 'confirmed', Password::min(10)->mixedCase()->numbers()],
         ], [
             'password.min' => 'Kata sandi baru minimal 10 karakter.',
@@ -122,7 +124,7 @@ class AccountController extends Controller
             'password.confirmed' => 'Konfirmasi kata sandi baru tidak sama.',
         ]);
 
-        if (!Hash::check($data['current_password'], $user->password)) {
+        if (!$viaGoogle && !Hash::check($data['current_password'], $user->password)) {
             return back()->withErrors(['current_password' => 'Kata sandi saat ini tidak cocok. Kata sandi tidak diubah.']);
         }
         if (Hash::check($data['password'], $user->password)) {
