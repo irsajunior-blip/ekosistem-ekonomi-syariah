@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=48' }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=49' }}">
     @include('partials.fitur-baru-css')
 </head>
 <body>
@@ -31,16 +31,13 @@
 <div class="data-strip">
     <div class="container">
         <span class="dot" aria-hidden="true"></span>
-        <span class="strip-pernyataan">{{ \App\Support\Bahasa::t('strip.statement') }}</span>
         @if(\App\Data\Harian::tanggalMasehi())
             <span class="strip-tanggal">{{ \App\Support\Bahasa::tanggalMasehi() }}@if(\App\Data\Harian::tanggalHijriahTeks()) · <b>{{ \App\Support\Bahasa::tanggalHijriah() }}</b>@endif</span>
         @endif
         @if(\App\Data\Harian::hargaEmasTeks())
             <span class="strip-emas">{{ \App\Support\Bahasa::t('strip.gold') }} <b>{{ \App\Data\Harian::hargaEmasTeks() }}</b>@if(\App\Data\Harian::tanggalHargaTeks()) <span class="strip-emas-tanggal">({{ \App\Support\Bahasa::t('strip.price_date', ['date' => \App\Data\Harian::tanggalHargaTeks()]) }})</span>@endif</span>
         @endif
-        @if(\App\Data\Harian::diperbaruiTeks())
-            <span class="strip-update">{{ \App\Support\Bahasa::t('strip.update', ['date' => \App\Data\Harian::diperbaruiTeks()]) }}</span>
-        @endif
+        <span class="strip-pernyataan">{{ \App\Support\Bahasa::t('strip.statement') }}</span>
     </div>
 </div>
 <header class="site-header">

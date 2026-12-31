@@ -14,7 +14,6 @@
         <div class="hero-stat"><b>{{ \App\Support\Bahasa::tanggalHijriah() }}</b><span>{{ \App\Support\Bahasa::t('home.stat_hijri') }}</span></div>
         <div class="hero-stat"><b>{{ count(\App\Data\JejakLokal::all()) }}</b><span>{{ \App\Support\Bahasa::t('home.stat_local') }}</span></div>
     </div>
-    <p class="hero-note">{{ \App\Support\Bahasa::t('home.note', ['date' => $tanggalAkses]) }}</p>
 </section>
 
 

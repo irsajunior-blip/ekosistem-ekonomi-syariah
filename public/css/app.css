@@ -154,7 +154,6 @@ main:focus{outline:none}
 .hero h1{color:#fff;font-size:clamp(1.55rem,4.2vw,2.6rem);font-weight:700;max-width:16em;line-height:1.15;margin:0 0 12px;position:relative;z-index:1}
 .hero p{color:#e0eee4;font-size:1rem;max-width:42em;position:relative;z-index:1;margin:0}
 .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 4px;position:relative;z-index:1}
-.hero-note{color:#a9cbb5;font-size:.85rem;margin-top:10px;position:relative;z-index:1}
 .hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;
   margin-top:18px;position:relative;z-index:1}
 .hero-stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
@@ -415,13 +414,12 @@ main:focus{outline:none}
   .hero-home .hero-stat{padding:8px 6px;border-radius:12px;text-align:center}
   .hero-home .hero-stat b{font-size:.8rem;line-height:1.25}
   .hero-home .hero-stat span{display:block;font-size:.62rem;line-height:1.35;margin-top:2px}
-  .hero-home .hero-note{display:none}
   .footer-grid{gap:26px 22px;padding:44px 0 30px}
   .table th,.table td{padding:10px 11px}
   .table-wrap .table{min-width:460px}
   .data-strip{font-size:.78rem;line-height:1.45}
   .data-strip .container{gap:2px 14px;padding:7px 0}
-  .data-strip .strip-update,.data-strip .strip-emas-tanggal{display:none}
+  .data-strip .strip-emas-tanggal{display:none}
   .logo-strip{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
 }
 @media (max-width:560px){
@@ -1100,11 +1098,11 @@ html[dir="rtl"] .sponsor{background-position:left -34px center}
   .card:hover::after{transform:none}
 }
 
-/* Strip atas desktop: satu pernyataan resmi, tanpa baris tanggal ramai.
-   Tanggal dan harga emas tetap di statistik hero; HP tetap ringkas. */
+/* Strip atas: tanggal dan harga emas Antam penting, selalu tampil.
+   Desktop ditambah pernyataan resmi ringkas di sisi kanan, tanpa baris ramai. */
 .strip-pernyataan{display:none}
 @media (min-width:821px){
-  .data-strip .strip-pernyataan{display:inline}
-  .data-strip .strip-tanggal,.data-strip .strip-emas,
-  .data-strip .strip-update{display:none}
+  .data-strip .strip-pernyataan{display:inline;margin-inline-start:auto;
+    color:#cfe3d3;font-size:.85rem;white-space:nowrap}
+  .data-strip .strip-tanggal,.data-strip .strip-emas{white-space:nowrap}
 }
