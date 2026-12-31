@@ -1152,3 +1152,28 @@ html[dir="rtl"] .sponsor{background-position:left -34px center}
     border:2px solid var(--emas-300,#e8c766);box-sizing:border-box}
   .lang-switch{margin-inline-start:2px}
 }
+
+/* Menu pojok header mobile bisa diklik dan digeser: strip menu selebar
+   layar di baris sendiri, tidak terjepit avatar/pilihan bahasa, area
+   sentuh lega, geser horizontal dengan jari diizinkan eksplisit. */
+@media (max-width:820px){
+  .nav-wrap{position:relative}
+  .nav-desktop,.nav-menu-mobile{display:none !important}
+  .brand{order:1;position:relative;z-index:2}
+  .header-actions{order:2;margin-left:auto;margin-inline-end:0;position:relative;z-index:3}
+  .header-actions .akun-menu-tombol{width:40px;height:40px}
+  .header-actions .avatar-kecil{width:36px;height:36px}
+  .akun-menu{z-index:80}
+  .lang-switch{order:3;margin-left:auto;position:relative;z-index:3}
+  .lang-switch a{min-height:36px;min-width:38px;padding:6px 9px;font-size:.74rem}
+  .main-nav{order:4;flex:1 1 100%;width:100%;max-width:100%;min-width:0;
+    display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+    justify-content:flex-start;gap:4px;padding:4px;position:relative;z-index:2;
+    pointer-events:auto;touch-action:pan-x pan-y;
+    overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+    scroll-padding-inline:8px}
+  .main-nav a{flex:none;min-height:40px;padding:8px 14px;font-size:.85rem;
+    pointer-events:auto;touch-action:pan-x pan-y;-webkit-tap-highlight-color:transparent}
+  html[dir="rtl"] .header-actions{margin-left:0;margin-right:auto}
+  html[dir="rtl"] .lang-switch{margin-left:0;margin-right:auto}
+}
