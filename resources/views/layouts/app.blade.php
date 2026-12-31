@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=28' }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=29' }}">
     @include('partials.fitur-baru-css')
 </head>
 <body>
@@ -58,26 +58,26 @@
             <a href="{{ route('umkm-halal.index') }}" class="{{ request()->routeIs('umkm-halal.*') ? 'active' : '' }}" {!! request()->routeIs('umkm-halal.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.local_msme') }}</a>
         </nav>
 
-        <details class="nav-menu-mobile">
-            <summary aria-label="{{ \App\Support\Bahasa::t('nav.main') }}">Menu</summary>
+        <details class="nav-menu-mobile" id="nav-menu-mobile">
+            <summary aria-label="{{ \App\Support\Bahasa::t('nav.main') }}"><span class="nav-menu-burger" aria-hidden="true"><i></i><i></i></span>Menu</summary>
             <div class="nav-menu-panel">
-                <a href="{{ route('home') }}">{{ \App\Support\Bahasa::t('nav.home') }}</a>
-                <a href="{{ route('lembaga.index') }}">{{ \App\Support\Bahasa::t('nav.institutions') }}</a>
-                <a href="{{ route('keuangan.index') }}">{{ \App\Support\Bahasa::t('nav.finance') }}</a>
-                <a href="{{ route('ziswaf.index') }}">{{ \App\Support\Bahasa::t('nav.ziswaf') }}</a>
-                <a href="{{ route('pasar.index') }}">{{ \App\Support\Bahasa::t('nav.halal_market') }}</a>
-                <a href="{{ route('zakat.index') }}">{{ \App\Support\Bahasa::t('nav.zakat') }}</a>
-                <a href="{{ route('edukasi.index') }}">{{ \App\Support\Bahasa::t('nav.education') }}</a>
-                <a href="{{ route('skor.index') }}">{{ \App\Support\Bahasa::t('nav.readiness') }}</a>
-                <a href="{{ route('radar.index') }}">{{ \App\Support\Bahasa::t('nav.radar') }}</a>
-                <a href="{{ route('jejak.index') }}">{{ \App\Support\Bahasa::t('nav.local') }}</a>
-                <a href="{{ route('simulasi.index') }}">{{ \App\Support\Bahasa::t('nav.simulation') }}</a>
-                <a href="{{ route('tanya.index') }}">{{ \App\Support\Bahasa::t('nav.ask') }}</a>
-                <a href="{{ route('faraid.index') }}">{{ \App\Support\Bahasa::t('nav.faraid') }}</a>
-                <a href="{{ route('kalender.index') }}">{{ \App\Support\Bahasa::t('nav.calendar') }}</a>
-                <a href="{{ route('halal.panduan') }}">{{ \App\Support\Bahasa::t('nav.halal_cert') }}</a>
-                <a href="{{ route('umkm-halal.index') }}">{{ \App\Support\Bahasa::t('nav.local_msme') }}</a>
-                <a href="{{ route('kerja-sama.index') }}">{{ \App\Support\Bahasa::t('footer.partnership') }}</a>
+                <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}" {!! request()->routeIs('home') ? 'aria-current="page"' : '' !!}><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'beranda'])</span><span>{{ \App\Support\Bahasa::t('nav.home') }}</span></a>
+                <a href="{{ route('lembaga.index') }}" class="{{ request()->routeIs('lembaga.*') ? 'active' : '' }}" {!! request()->routeIs('lembaga.*') ? 'aria-current="page"' : '' !!}><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'lembaga'])</span><span>{{ \App\Support\Bahasa::t('nav.institutions') }}</span></a>
+                <a href="{{ route('keuangan.index') }}" class="{{ request()->routeIs('keuangan.*') ? 'active' : '' }}" {!! request()->routeIs('keuangan.*') ? 'aria-current="page"' : '' !!}><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'keuangan'])</span><span>{{ \App\Support\Bahasa::t('nav.finance') }}</span></a>
+                <a href="{{ route('ziswaf.index') }}" class="{{ request()->routeIs('ziswaf.*') ? 'active' : '' }}" {!! request()->routeIs('ziswaf.*') ? 'aria-current="page"' : '' !!}><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'ziswaf'])</span><span>{{ \App\Support\Bahasa::t('nav.ziswaf') }}</span></a>
+                <a href="{{ route('pasar.index') }}" class="{{ request()->routeIs('pasar.*') ? 'active' : '' }}" {!! request()->routeIs('pasar.*') ? 'aria-current="page"' : '' !!}><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'pasar'])</span><span>{{ \App\Support\Bahasa::t('nav.halal_market') }}</span></a>
+                <a href="{{ route('zakat.index') }}" class="{{ request()->routeIs('zakat.*') ? 'active' : '' }}" {!! request()->routeIs('zakat.*') ? 'aria-current="page"' : '' !!}><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'kalkulator'])</span><span>{{ \App\Support\Bahasa::t('nav.zakat') }}</span></a>
+                <a href="{{ route('edukasi.index') }}" class="{{ request()->routeIs('edukasi.*') ? 'active' : '' }}" {!! request()->routeIs('edukasi.*') ? 'aria-current="page"' : '' !!}><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'edukasi'])</span><span>{{ \App\Support\Bahasa::t('nav.education') }}</span></a>
+                <a href="{{ route('skor.index') }}" class="{{ request()->routeIs('skor.*') ? 'active' : '' }}" {!! request()->routeIs('skor.*') ? 'aria-current="page"' : '' !!}><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'skor'])</span><span>{{ \App\Support\Bahasa::t('nav.readiness') }}</span></a>
+                <a href="{{ route('radar.index') }}" class="{{ request()->routeIs('radar.*') ? 'active' : '' }}" {!! request()->routeIs('radar.*') ? 'aria-current="page"' : '' !!}><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'radar'])</span><span>{{ \App\Support\Bahasa::t('nav.radar') }}</span></a>
+                <a href="{{ route('jejak.index') }}" class="{{ request()->routeIs('jejak.*') ? 'active' : '' }}" {!! request()->routeIs('jejak.*') ? 'aria-current="page"' : '' !!}><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'jejak'])</span><span>{{ \App\Support\Bahasa::t('nav.local') }}</span></a>
+                <a href="{{ route('simulasi.index') }}" class="{{ request()->routeIs('simulasi.*') ? 'active' : '' }}" {!! request()->routeIs('simulasi.*') ? 'aria-current="page"' : '' !!}><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'simulasi'])</span><span>{{ \App\Support\Bahasa::t('nav.simulation') }}</span></a>
+                <a href="{{ route('tanya.index') }}" class="{{ request()->routeIs('tanya.*') ? 'active' : '' }}" {!! request()->routeIs('tanya.*') ? 'aria-current="page"' : '' !!}><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'tanya'])</span><span>{{ \App\Support\Bahasa::t('nav.ask') }}</span></a>
+                <a href="{{ route('faraid.index') }}" class="{{ request()->routeIs('faraid.*') ? 'active' : '' }}" {!! request()->routeIs('faraid.*') ? 'aria-current="page"' : '' !!}><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'faraid'])</span><span>{{ \App\Support\Bahasa::t('nav.faraid') }}</span></a>
+                <a href="{{ route('kalender.index') }}" class="{{ request()->routeIs('kalender.*') ? 'active' : '' }}" {!! request()->routeIs('kalender.*') ? 'aria-current="page"' : '' !!}><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'kalender'])</span><span>{{ \App\Support\Bahasa::t('nav.calendar') }}</span></a>
+                <a href="{{ route('halal.panduan') }}" class="{{ request()->routeIs('halal.*') ? 'active' : '' }}" {!! request()->routeIs('halal.*') ? 'aria-current="page"' : '' !!}><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'sertifikasi'])</span><span>{{ \App\Support\Bahasa::t('nav.halal_cert') }}</span></a>
+                <a href="{{ route('umkm-halal.index') }}" class="{{ request()->routeIs('umkm-halal.*') ? 'active' : '' }}" {!! request()->routeIs('umkm-halal.*') ? 'aria-current="page"' : '' !!}><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'umkm'])</span><span>{{ \App\Support\Bahasa::t('nav.local_msme') }}</span></a>
+                <a href="{{ route('kerja-sama.index') }}" class="{{ request()->routeIs('kerja-sama.*') ? 'active' : '' }}" {!! request()->routeIs('kerja-sama.*') ? 'aria-current="page"' : '' !!}><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'kerja-sama'])</span><span>{{ \App\Support\Bahasa::t('footer.partnership') }}</span></a>
             </div>
         </details>
         <nav class="lang-switch" aria-label="{{ \App\Support\Bahasa::t('lang.label') }}">
@@ -245,6 +245,23 @@ document.querySelectorAll('[data-copy-target]').forEach(function (btn) {
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { tutup(); tombol.focus(); }
+  });
+})();
+</script>
+
+<script>
+// Panel menu HP: mudah ditutup (klik luar, Escape, atau memilih tautan).
+(function () {
+  var menu = document.getElementById('nav-menu-mobile');
+  if (!menu) return;
+  document.addEventListener('click', function (e) {
+    if (menu.open && !menu.contains(e.target)) menu.open = false;
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+  });
+  menu.querySelectorAll('.nav-menu-panel a').forEach(function (a) {
+    a.addEventListener('click', function () { menu.open = false; });
   });
 })();
 </script>
