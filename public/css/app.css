@@ -1099,3 +1099,12 @@ html[dir="rtl"] .sponsor{background-position:left -34px center}
 @media (prefers-reduced-motion:reduce){
   .card:hover::after{transform:none}
 }
+
+/* Strip atas desktop: satu pernyataan resmi, tanpa baris tanggal ramai.
+   Tanggal dan harga emas tetap di statistik hero; HP tetap ringkas. */
+.strip-pernyataan{display:none}
+@media (min-width:821px){
+  .data-strip .strip-pernyataan{display:inline}
+  .data-strip .strip-tanggal,.data-strip .strip-emas,
+  .data-strip .strip-update{display:none}
+}
