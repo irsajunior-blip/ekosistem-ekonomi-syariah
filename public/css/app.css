@@ -678,12 +678,12 @@ html[dir="rtl"] input[type="number"],html[dir="rtl"] input[type="tel"]{direction
     padding:5px 6px;margin-bottom:2px;border-radius:16px;
     background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)}
   .nav-grup{position:relative}
+  .nav-grup-tombol{font:inherit;cursor:pointer;background:none;appearance:none}
   .nav-desktop .nav-grup-utama{display:inline-flex;align-items:center;gap:6px;
     min-height:38px;padding:7px 14px;border-radius:999px;color:#e4f0e7;
     font-weight:600;font-size:.9rem;white-space:nowrap;border:1px solid transparent;
     transition:background .18s ease,border-color .18s ease,color .18s ease}
-  .nav-desktop .nav-grup-utama:hover,.nav-grup:hover .nav-grup-utama,
-  .nav-grup:focus-within .nav-grup-utama{background:rgba(255,255,255,.14);
+  .nav-desktop .nav-grup-utama:hover,.nav-grup.terbuka .nav-grup-utama{background:rgba(255,255,255,.14);
     border-color:rgba(232,196,106,.45);color:#fff;text-decoration:none}
   .nav-desktop .nav-grup-utama.active{background:var(--emas-400);
     color:var(--zamrud-950);font-weight:800}
@@ -696,7 +696,7 @@ html[dir="rtl"] input[type="number"],html[dir="rtl"] input[type="tel"]{direction
     opacity:0;visibility:hidden;transform:translateY(4px);
     transition:opacity .16s ease,transform .16s ease,visibility .16s}
   .nav-dropdown::before{content:"";position:absolute;top:-9px;left:0;right:0;height:9px}
-  .nav-grup:hover .nav-dropdown,.nav-grup:focus-within .nav-dropdown{
+  .nav-grup.terbuka .nav-dropdown{
     opacity:1;visibility:visible;transform:none}
   .nav-dropdown a{display:flex;align-items:center;min-height:42px;padding:8px 12px;
     border-radius:11px;color:var(--zamrud-950);font-weight:600;font-size:.92rem;line-height:1.3}

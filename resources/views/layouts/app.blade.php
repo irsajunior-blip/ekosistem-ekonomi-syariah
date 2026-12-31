@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=41' }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=42' }}">
     @include('partials.fitur-baru-css')
 </head>
 <body>
@@ -58,7 +58,7 @@
         <nav class="nav-desktop" aria-label="{{ \App\Support\Bahasa::t('nav.main') }}">
             <a href="{{ route('home') }}" class="nav-grup-utama {{ request()->routeIs('home') ? 'active' : '' }}" {!! request()->routeIs('home') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.home') }}</a>
             <div class="nav-grup">
-                <a href="{{ route('lembaga.index') }}" class="nav-grup-utama {{ request()->routeIs('lembaga.*','jejak.*','umkm-halal.*') ? 'active' : '' }}">{{ \App\Support\Bahasa::t('nav.institutions') }}<span class="nav-grup-titik" aria-hidden="true"></span></a>
+                <button type="button" class="nav-grup-utama nav-grup-tombol {{ request()->routeIs('lembaga.*','jejak.*','umkm-halal.*') ? 'active' : '' }}" aria-haspopup="true" aria-expanded="false">{{ \App\Support\Bahasa::t('nav.institutions') }}<span class="nav-grup-titik" aria-hidden="true"></span></button>
                 <div class="nav-dropdown">
                     <a href="{{ route('lembaga.index') }}" class="{{ request()->routeIs('lembaga.*') ? 'active' : '' }}" {!! request()->routeIs('lembaga.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('footer.directory') }}</a>
                     <a href="{{ route('jejak.index') }}" class="{{ request()->routeIs('jejak.*') ? 'active' : '' }}" {!! request()->routeIs('jejak.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.local') }}</a>
@@ -66,7 +66,7 @@
                 </div>
             </div>
             <div class="nav-grup">
-                <a href="{{ route('keuangan.index') }}" class="nav-grup-utama {{ request()->routeIs('keuangan.*','zakat.*','faraid.*','simulasi.*') ? 'active' : '' }}">{{ \App\Support\Bahasa::t('nav.finance') }}<span class="nav-grup-titik" aria-hidden="true"></span></a>
+                <button type="button" class="nav-grup-utama nav-grup-tombol {{ request()->routeIs('keuangan.*','zakat.*','faraid.*','simulasi.*') ? 'active' : '' }}" aria-haspopup="true" aria-expanded="false">{{ \App\Support\Bahasa::t('nav.finance') }}<span class="nav-grup-titik" aria-hidden="true"></span></button>
                 <div class="nav-dropdown">
                     <a href="{{ route('keuangan.index') }}" class="{{ request()->routeIs('keuangan.*') ? 'active' : '' }}" {!! request()->routeIs('keuangan.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('footer.finance') }}</a>
                     <a href="{{ route('zakat.index') }}" class="{{ request()->routeIs('zakat.*') ? 'active' : '' }}" {!! request()->routeIs('zakat.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.zakat') }}</a>
@@ -76,7 +76,7 @@
             </div>
             <a href="{{ route('ziswaf.index') }}" class="nav-grup-utama {{ request()->routeIs('ziswaf.*') ? 'active' : '' }}" {!! request()->routeIs('ziswaf.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.ziswaf') }}</a>
             <div class="nav-grup">
-                <a href="{{ route('pasar.index') }}" class="nav-grup-utama {{ request()->routeIs('pasar.*','halal.*','umkm-halal.*') ? 'active' : '' }}">{{ \App\Support\Bahasa::t('nav.halal_market') }}<span class="nav-grup-titik" aria-hidden="true"></span></a>
+                <button type="button" class="nav-grup-utama nav-grup-tombol {{ request()->routeIs('pasar.*','halal.*','umkm-halal.*') ? 'active' : '' }}" aria-haspopup="true" aria-expanded="false">{{ \App\Support\Bahasa::t('nav.halal_market') }}<span class="nav-grup-titik" aria-hidden="true"></span></button>
                 <div class="nav-dropdown">
                     <a href="{{ route('pasar.index') }}" class="{{ request()->routeIs('pasar.*') ? 'active' : '' }}" {!! request()->routeIs('pasar.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('footer.market') }}</a>
                     <a href="{{ route('halal.panduan') }}" class="{{ request()->routeIs('halal.*') ? 'active' : '' }}" {!! request()->routeIs('halal.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.halal_cert') }}</a>
@@ -84,7 +84,7 @@
                 </div>
             </div>
             <div class="nav-grup">
-                <a href="{{ route('edukasi.index') }}" class="nav-grup-utama {{ request()->routeIs('edukasi.*','tanya.*','kalender.*') ? 'active' : '' }}">{{ \App\Support\Bahasa::t('nav.education') }}<span class="nav-grup-titik" aria-hidden="true"></span></a>
+                <button type="button" class="nav-grup-utama nav-grup-tombol {{ request()->routeIs('edukasi.*','tanya.*','kalender.*') ? 'active' : '' }}" aria-haspopup="true" aria-expanded="false">{{ \App\Support\Bahasa::t('nav.education') }}<span class="nav-grup-titik" aria-hidden="true"></span></button>
                 <div class="nav-dropdown">
                     <a href="{{ route('edukasi.index') }}" class="{{ request()->routeIs('edukasi.*') ? 'active' : '' }}" {!! request()->routeIs('edukasi.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('footer.education') }}</a>
                     <a href="{{ route('tanya.index') }}" class="{{ request()->routeIs('tanya.*') ? 'active' : '' }}" {!! request()->routeIs('tanya.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.ask') }}</a>
@@ -92,7 +92,7 @@
                 </div>
             </div>
             <div class="nav-grup">
-                <a href="{{ route('skor.index') }}" class="nav-grup-utama {{ request()->routeIs('skor.*','radar.*','simulasi.*','tanya.*') ? 'active' : '' }}">{{ \App\Support\Bahasa::t('nav.features') }}<span class="nav-grup-titik" aria-hidden="true"></span></a>
+                <button type="button" class="nav-grup-utama nav-grup-tombol {{ request()->routeIs('skor.*','radar.*','simulasi.*','tanya.*') ? 'active' : '' }}" aria-haspopup="true" aria-expanded="false">{{ \App\Support\Bahasa::t('nav.features') }}<span class="nav-grup-titik" aria-hidden="true"></span></button>
                 <div class="nav-dropdown">
                     <a href="{{ route('skor.index') }}" class="{{ request()->routeIs('skor.*') ? 'active' : '' }}" {!! request()->routeIs('skor.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.readiness') }}</a>
                     <a href="{{ route('radar.index') }}" class="{{ request()->routeIs('radar.*') ? 'active' : '' }}" {!! request()->routeIs('radar.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.radar') }}</a>
@@ -101,7 +101,7 @@
                 </div>
             </div>
             <div class="nav-grup">
-                <a href="{{ route('tentang.index') }}" class="nav-grup-utama {{ request()->routeIs('tentang.*','kerja-sama.*') ? 'active' : '' }}">{{ \App\Support\Bahasa::t('nav.about') }}<span class="nav-grup-titik" aria-hidden="true"></span></a>
+                <button type="button" class="nav-grup-utama nav-grup-tombol {{ request()->routeIs('tentang.*','kerja-sama.*') ? 'active' : '' }}" aria-haspopup="true" aria-expanded="false">{{ \App\Support\Bahasa::t('nav.about') }}<span class="nav-grup-titik" aria-hidden="true"></span></button>
                 <div class="nav-dropdown">
                     <a href="{{ route('tentang.index') }}" class="{{ request()->routeIs('tentang.*') ? 'active' : '' }}" {!! request()->routeIs('tentang.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.about') }}</a>
                     <a href="{{ route('kerja-sama.index') }}" class="{{ request()->routeIs('kerja-sama.*') ? 'active' : '' }}" {!! request()->routeIs('kerja-sama.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('footer.partnership') }}</a>
@@ -314,6 +314,47 @@ document.querySelectorAll('[data-copy-target]').forEach(function (btn) {
   });
   menu.querySelectorAll('.nav-menu-panel a').forEach(function (a) {
     a.addEventListener('click', function () { menu.open = false; });
+  });
+})();
+</script>
+
+<script>
+// Menu desktop berkelompok: klik pertama membuka pilihan dropdown dulu,
+// pengguna lalu mengklik pilihan tujuannya. Klik di luar / Escape menutup.
+(function () {
+  var grups = document.querySelectorAll('.nav-desktop .nav-grup');
+  if (!grups.length) return;
+  function tutupSemua(kecuali) {
+    grups.forEach(function (g) {
+      if (g !== kecuali) {
+        g.classList.remove('terbuka');
+        var t = g.querySelector('.nav-grup-tombol');
+        if (t) t.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+  grups.forEach(function (g) {
+    var tombol = g.querySelector('.nav-grup-tombol');
+    if (!tombol) return;
+    tombol.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var akanBuka = !g.classList.contains('terbuka');
+      tutupSemua(g);
+      g.classList.toggle('terbuka', akanBuka);
+      tombol.setAttribute('aria-expanded', akanBuka ? 'true' : 'false');
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.nav-desktop .nav-grup')) tutupSemua(null);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var terbuka = document.querySelector('.nav-desktop .nav-grup.terbuka');
+    if (terbuka) {
+      tutupSemua(null);
+      var t = terbuka.querySelector('.nav-grup-tombol');
+      if (t) t.focus();
+    }
   });
 })();
 </script>
