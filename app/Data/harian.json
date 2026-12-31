@@ -1,6 +1,6 @@
 {
-  "diperbarui_pada": "2026-12-31T08:00:09+07:00",
-  "diperbarui_teks": "Kamis, 31 Desember 2026 pukul 08.00 WIB",
+  "diperbarui_pada": "2026-12-31T09:50:49+07:00",
+  "diperbarui_teks": "Kamis, 31 Desember 2026 pukul 09.50 WIB",
   "tanggal_masehi": "Kamis, 31 Desember 2026",
   "tanggal_hijriah": {
     "hari": 21,
@@ -19,9 +19,9 @@
     "tanggal_harga_teks": "Kamis, 31 Desember 2026"
   },
   "status_pembaruan_terakhir": {
-    "harga_emas": "berhasil via pemberitaan terverifikasi berbasis laman Logam Mulia (investor.id, 31 Desember 2026) setelah fetch langsung ditolak HTTP 403",
-    "dijalankan_oleh": "Update harian terjadwal Muse (scripts/update-harian.py + verifikasi pemberitaan)"
+    "harga_emas": "berhasil via pemberitaan terverifikasi berbasis laman Logam Mulia (investor.id, 31 Desember 2026) setelah fetch langsung ditolak HTTP 403; tinjauan ulang 09.50 WIB mempertahankan harga terverifikasi hari ini",
+    "dijalankan_oleh": "Update harian terjadwal Muse (scripts/update-harian.py + verifikasi pemberitaan + tinjauan 25 lembaga)"
   },
   "jadwal": "Otomatis setiap pagi WIB; hasilnya di-push ke GitHub main, Vercel auto-deploy, lalu diverifikasi tampil di situs live.",
-  "peninjauan_lembaga": "Profil lembaga ditinjau manual berkala dari situs resmi masing-masing; tanggal pemeriksaan terakhir tercantum per lembaga."
+  "peninjauan_lembaga": "25 lembaga ditinjau 31 Desember 2026 terhadap situs resmi masing-masing: nama dan tautan resmi tidak berubah; 21 situs terkonfirmasi langsung, 4 terhalang proteksi bot (BTPN Syariah, Bank Aladin Syariah, IDX Islamic, ALAMI) terverifikasi nama/domainnya dari dokumen resmi dan indeks situs resmi."
 }

@@ -9,7 +9,7 @@ namespace App\Data;
  * dicantumkan: nama resmi, peran, layanan/produk nyata, dan tautan resmi.
  * Statistik, angka penggalangan, dan progres program TIDAK ditampilkan
  * karena berubah-ubah dan harus dicek langsung di situs resmi lembaga.
- * Data diperiksa pada 30 Desember 2026 dan ditinjau manual berkala;
+ * Data diperiksa pada 31 Desember 2026 dan ditinjau manual berkala;
  * tanggal pemeriksaan terakhir tercantum per lembaga ('diperiksa').
  * Logo resmi tiap lembaga ada di LogoLembaga (URL dari domain resmi
  * lembaga, terverifikasi hidup); lembaga tanpa logo terverifikasi
@@ -18,7 +18,7 @@ namespace App\Data;
  */
 class Lembaga
 {
-    public const TANGGAL_AKSES = '30 Desember 2026';
+    public const TANGGAL_AKSES = '31 Desember 2026';
 
     public const KATEGORI = [
         'regulator' => 'Regulator & Fatwa',
