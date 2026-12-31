@@ -57,11 +57,15 @@ CSS ditulis sendiri di `public/css/app.css` (tanpa build step).
 Vital: data yang berubah harian **diperbarui otomatis setiap hari**, bukan
 manual.
 
-- **Mekanisme:** GitHub Actions terjadwal
-  (`.github/workflows/update-harian.yml`, cron 00.30 UTC = **07.30 WIB**)
-  menjalankan `scripts/update-harian.py`, lalu commit hasilnya ke `main`
-  sehingga Vercel auto-deploy. Bisa juga dijalankan manual dari tab Actions
-  (workflow_dispatch) atau lokal: `python3 scripts/update-harian.py`.
+- **Mekanisme:** jadwal Muse setiap pagi menjalankan
+  `scripts/update-harian.py`, lalu hasilnya **wajib di-push ke GitHub
+  `main`** (`app/Data/harian.json`) sehingga Vercel auto-deploy, dan
+  **wajib dibuktikan tampil di situs live** dengan
+  `python3 scripts/update-harian.py --verifikasi-live` (harga yang sama
+  harus muncul di beranda dan kalkulator zakat live). Update yang hanya
+  berhenti di workspace dianggap gagal. Workflow GitHub Actions di
+  `.github/workflows/update-harian.yml` belum ter-push karena izin
+  workflows, jadi jangan mengandalkannya.
 - **Yang diperbarui:** harga dasar emas batangan Antam 1 gram dari laman
   resmi [Logam Mulia](https://www.logammulia.com/id/harga-emas-hari-ini)
   (nilai awal kalkulator zakat), tanggal Masehi + Hijriah hari berjalan,

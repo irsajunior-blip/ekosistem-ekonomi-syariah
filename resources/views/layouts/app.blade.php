@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=26' }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=28' }}">
     @include('partials.fitur-baru-css')
 </head>
 <body>
@@ -57,6 +57,29 @@
             <a href="{{ route('halal.panduan') }}" class="{{ request()->routeIs('halal.*') ? 'active' : '' }}" {!! request()->routeIs('halal.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.halal_cert') }}</a>
             <a href="{{ route('umkm-halal.index') }}" class="{{ request()->routeIs('umkm-halal.*') ? 'active' : '' }}" {!! request()->routeIs('umkm-halal.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.local_msme') }}</a>
         </nav>
+
+        <details class="nav-menu-mobile">
+            <summary aria-label="{{ \App\Support\Bahasa::t('nav.main') }}">Menu</summary>
+            <div class="nav-menu-panel">
+                <a href="{{ route('home') }}">{{ \App\Support\Bahasa::t('nav.home') }}</a>
+                <a href="{{ route('lembaga.index') }}">{{ \App\Support\Bahasa::t('nav.institutions') }}</a>
+                <a href="{{ route('keuangan.index') }}">{{ \App\Support\Bahasa::t('nav.finance') }}</a>
+                <a href="{{ route('ziswaf.index') }}">{{ \App\Support\Bahasa::t('nav.ziswaf') }}</a>
+                <a href="{{ route('pasar.index') }}">{{ \App\Support\Bahasa::t('nav.halal_market') }}</a>
+                <a href="{{ route('zakat.index') }}">{{ \App\Support\Bahasa::t('nav.zakat') }}</a>
+                <a href="{{ route('edukasi.index') }}">{{ \App\Support\Bahasa::t('nav.education') }}</a>
+                <a href="{{ route('skor.index') }}">{{ \App\Support\Bahasa::t('nav.readiness') }}</a>
+                <a href="{{ route('radar.index') }}">{{ \App\Support\Bahasa::t('nav.radar') }}</a>
+                <a href="{{ route('jejak.index') }}">{{ \App\Support\Bahasa::t('nav.local') }}</a>
+                <a href="{{ route('simulasi.index') }}">{{ \App\Support\Bahasa::t('nav.simulation') }}</a>
+                <a href="{{ route('tanya.index') }}">{{ \App\Support\Bahasa::t('nav.ask') }}</a>
+                <a href="{{ route('faraid.index') }}">{{ \App\Support\Bahasa::t('nav.faraid') }}</a>
+                <a href="{{ route('kalender.index') }}">{{ \App\Support\Bahasa::t('nav.calendar') }}</a>
+                <a href="{{ route('halal.panduan') }}">{{ \App\Support\Bahasa::t('nav.halal_cert') }}</a>
+                <a href="{{ route('umkm-halal.index') }}">{{ \App\Support\Bahasa::t('nav.local_msme') }}</a>
+                <a href="{{ route('kerja-sama.index') }}">{{ \App\Support\Bahasa::t('footer.partnership') }}</a>
+            </div>
+        </details>
         <nav class="lang-switch" aria-label="{{ \App\Support\Bahasa::t('lang.label') }}">
             @foreach(['id' => 'ID', 'en' => 'EN', 'ar' => 'عربي'] as $kode => $label)
                 <a href="{{ route('bahasa', $kode) }}" lang="{{ $kode }}" class="{{ \App\Support\Bahasa::current() === $kode ? 'active' : '' }}" {!! \App\Support\Bahasa::current() === $kode ? 'aria-current="true"' : '' !!}>{{ $label }}</a>

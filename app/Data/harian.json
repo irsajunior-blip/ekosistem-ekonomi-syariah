@@ -22,6 +22,6 @@
     "harga_emas": "berhasil via pemberitaan terverifikasi berbasis laman Logam Mulia (investor.id, 31 Desember 2026) setelah fetch langsung ditolak HTTP 403",
     "dijalankan_oleh": "Update harian terjadwal Muse (scripts/update-harian.py + verifikasi pemberitaan)"
   },
-  "jadwal": "Otomatis setiap hari pukul 07.30 WIB melalui GitHub Actions; commit hasilnya memicu auto-deploy Vercel.",
+  "jadwal": "Otomatis setiap pagi WIB; hasilnya di-push ke GitHub main, Vercel auto-deploy, lalu diverifikasi tampil di situs live.",
   "peninjauan_lembaga": "Profil lembaga ditinjau manual berkala dari situs resmi masing-masing; tanggal pemeriksaan terakhir tercantum per lembaga."
 }

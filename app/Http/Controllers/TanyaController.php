@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 /**
  * Asisten Tanya Syariah Berdalil.
  *
- * Pertanyaan pengguna dicocokkan dengan kata kunci pada 16 materi
+ * Pertanyaan pengguna dicocokkan dengan kata kunci pada 18 materi
  * edukasi terkurasi portal ini (judul, ringkasan, pengertian,
  * dalil) dan diberi skor relevansi sederhana. Kata sehari-hari
  * (bunga, kredit, tabungan, gadai, asuransi, saham, kripto, dan
@@ -62,7 +62,7 @@ class TanyaController extends Controller
     /**
      * Saran pertanyaan lanjutan per materi (slug => pertanyaan).
      * Pertanyaan diarahkan ke materi yang sama atau berkaitan dan
-     * seluruhnya dapat dijawab dari basis 16 materi edukasi.
+     * seluruhnya dapat dijawab dari basis 18 materi edukasi.
      */
     private const PERTANYAAN_LANJUTAN = [
         'prinsip-dasar-ekonomi-syariah' => [

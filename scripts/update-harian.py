@@ -2,9 +2,13 @@
 """
 Pembaruan data harian Ekosistem Ekonomi Syariah.
 
-Dijalankan otomatis setiap hari oleh GitHub Actions
-(.github/workflows/update-harian.yml), hasilnya di-commit ke repo sehingga
-Vercel auto-deploy. Bisa juga dijalankan manual: python3 scripts/update-harian.py
+Dijalankan otomatis setiap hari oleh jadwal Muse. Hasilnya WAJIB di-push
+ke GitHub main (app/Data/harian.json) sehingga Vercel auto-deploy, lalu
+dibuktikan tampil di situs live dengan:
+  python3 scripts/update-harian.py --verifikasi-live
+Update yang hanya berhenti di workspace dianggap GAGAL. Workflow GitHub
+Actions di .github/workflows/update-harian.yml belum ter-push (izin
+workflows), jadi jangan mengandalkan GitHub Actions.
 
 Yang diperbarui:
 1. Harga dasar emas batangan Antam 1 gram dari laman resmi Logam Mulia
@@ -184,9 +188,9 @@ def main() -> int:
         "harga_emas": emas,
         "status_pembaruan_terakhir": {
             "harga_emas": status_emas,
-            "dijalankan_oleh": "GitHub Actions terjadwal harian (scripts/update-harian.py)",
+            "dijalankan_oleh": "Update harian terjadwal Muse (scripts/update-harian.py), di-push ke GitHub main dan diverifikasi live",
         },
-        "jadwal": "Otomatis setiap hari pukul 07.30 WIB melalui GitHub Actions; commit hasilnya memicu auto-deploy Vercel.",
+        "jadwal": "Otomatis setiap pagi WIB; hasilnya di-push ke GitHub main, Vercel auto-deploy, lalu diverifikasi tampil di situs live.",
         "peninjauan_lembaga": "Profil lembaga ditinjau manual berkala dari situs resmi masing-masing; tanggal pemeriksaan terakhir tercantum per lembaga.",
     }
 
@@ -198,5 +202,46 @@ def main() -> int:
     return 0
 
 
+
+SITUS_LIVE = "https://ekosistem-ekonomi-syariah.vercel.app"
+
+def verifikasi_live() -> int:
+    """Buktikan harga di harian.json benar-benar tampil di situs live.
+
+    Mengembalikan 0 bila harga lokal ditemukan di beranda dan halaman
+    kalkulator zakat live; 1 bila tidak (update belum sampai live).
+    """
+    data = muat_data_lama()
+    harga = (data.get("harga_emas") or {}).get("harga_per_gram")
+    if not harga:
+        print("[verifikasi-live] Tidak ada harga lokal untuk diverifikasi.", file=sys.stderr)
+        return 1
+    teks_harga = f"Rp{harga:,}".replace(",", ".")
+    gagal = []
+    for jalur in ("/", "/kalkulator-zakat"):
+        try:
+            req = urllib.request.Request(SITUS_LIVE + jalur, headers={
+                "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                              "(KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+                "Accept-Language": "id-ID,id;q=0.9",
+            })
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                try:
+                    html = resp.read().decode("utf-8", errors="ignore")
+                except Exception as exc:  # IncompleteRead: pakai bagian yang terbaca
+                    html = (getattr(exc, "partial", b"") or b"").decode("utf-8", errors="ignore")
+                    if not html:
+                        raise
+        except Exception as exc:
+            gagal.append(f"{jalur}: tidak terjangkau ({exc})")
+            continue
+        if teks_harga not in html and str(harga) not in html:
+            gagal.append(f"{jalur}: {teks_harga} belum tampil")
+    if gagal:
+        print("[verifikasi-live] GAGAL, update belum sampai live: " + "; ".join(gagal), file=sys.stderr)
+        return 1
+    print(f"[verifikasi-live] OK, {teks_harga} tampil di beranda dan kalkulator zakat live.")
+    return 0
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(verifikasi_live() if "--verifikasi-live" in sys.argv else main())

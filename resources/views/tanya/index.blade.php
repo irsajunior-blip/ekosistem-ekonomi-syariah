@@ -3,7 +3,7 @@
 @section('content')
 @include('partials.breadcrumb', ['jejak' => [['label' => 'Beranda', 'url' => route('home')], ['label' => 'Tanya Syariah', 'url' => null]], 'kembali' => null])
 <h1 class="page-title">Tanya Syariah Berdalil</h1>
-<p class="lead">Tulis pertanyaan seputar ekonomi dan keuangan syariah. Jawaban diambil dari 16 materi edukasi terkurasi portal ini, lengkap dengan dalil Al-Qur'an, hadis, fatwa DSN-MUI, dan sumber rujukannya.</p>
+<p class="lead">Tulis pertanyaan seputar ekonomi dan keuangan syariah. Jawaban diambil dari {{ count(\App\Data\MateriEdukasi::all()) }} materi edukasi terkurasi portal ini, lengkap dengan dalil Al-Qur'an, hadis, fatwa DSN-MUI, dan sumber rujukannya.</p>
 
 <form method="get" action="{{ route('tanya.index') }}" class="panel form" role="search">
     <label>Pertanyaan Anda
