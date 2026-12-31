@@ -25,10 +25,33 @@ class Seo
             'umkm-halal.index' => 'Direktori UMKM dan produk halal Ponorogo dan Madiun dari sumber publik resmi, lengkap status halal dan sumber verifikasi per entri.',
             'tentang.index' => 'Mengenal Ekosistem Syariah, Ekonomi Syariah Indonesia: portal yang tumbuh dari Ponorogo, fokus melayani Indonesia, dan menjadi acuan bagi pembaca global.',
             'kerja-sama.index' => 'Kerja sama dan kemitraan Ekosistem Ekonomi Syariah untuk brand dan lembaga halal, dibahas berdasarkan pengajuan dan disepakati bersama.',
+            'revolusi.index' => 'Sembilan layanan Ekosistem Syariah Indonesia: skor kepercayaan lembaga, peta ekosistem, cek halal, kelas komunitas, peluang syariah, dan data terbuka.',
+            'kepercayaan.index' => 'Lencana terverifikasi dan skor kepercayaan 50 lembaga serta 26 UMKM halal, dinilai transparan dari sumber resmi dan tanggal tinjauan.',
+            'peta.index' => 'Peta ekosistem syariah Ponorogo dan Madiun: BMT, bank syariah, zakat, kampung halal, pesantren, kampus, dan UMKM halal beserta rutenya.',
+            'cek-halal.index' => 'Cek halal UMKM Ponorogo dan Madiun dengan status persis sumber resmi, plus tautan pemeriksaan sertifikat halal BPJPH.',
+            'kelas.index' => 'Kelas ekonomi syariah dan komunitas anggota: kurikulum 18 materi berdalil dan tantangan belajar 30 hari.',
+            'peluang.index' => 'Direktori peluang syariah dari kanal resmi lembaga: karier, kemitraan, dan program ekonomi syariah Indonesia.',
+            'data-terbuka.index' => 'Data terbuka ekosistem ekonomi syariah Indonesia: direktori lembaga, UMKM halal, dan jejak Ponorogo Madiun dalam format JSON.',
+            'umkm-naik-kelas.index' => 'Program UMKM naik kelas: pendampingan sertifikasi halal dan promosi UMKM Ponorogo Madiun tanpa paket harga.',
             'login' => 'Masuk ke akun Ekosistem Ekonomi Syariah untuk dashboard, riwayat zakat, skor kesiapan, dan pengingat haul.',
             'register' => 'Daftar akun Ekosistem Ekonomi Syariah dengan email terverifikasi untuk menyimpan riwayat zakat, skor kesiapan, dan pengingat haul.',
         ];
-        return $peta[$rute] ?? Bahasa::t('meta.desc');
+        if (isset($peta[$rute])) return $peta[$rute];
+        $slug = (string) (request()->route()?->parameter('slug') ?? '');
+        if ($rute === 'lembaga.show' && $slug !== '') {
+            $l = \App\Data\Lembaga::find($slug);
+            if ($l) return mb_substr(($l['nama'] ?? '') . ' — ' . ($l['deskripsi'] ?? 'Profil lembaga ekosistem ekonomi syariah Indonesia dari sumber resmi.'), 0, 300);
+        }
+        if ($rute === 'edukasi.show' && $slug !== '') {
+            foreach (\App\Data\MateriEdukasi::all() as $m) {
+                if (($m['slug'] ?? '') === $slug) return mb_substr(($m['judul'] ?? '') . ': ' . ($m['ringkasan'] ?? ''), 0, 300);
+            }
+        }
+        if ($rute === 'jejak.show' && $slug !== '') {
+            $j = \App\Data\JejakLokal::find($slug);
+            if ($j) return mb_substr(($j['nama'] ?? '') . ' — ' . ($j['deskripsi'] ?? $j['ringkasan'] ?? 'Jejak ekonomi syariah Ponorogo dan Madiun.'), 0, 300);
+        }
+        return Bahasa::t('meta.desc');
     }
 
     public static function kanonik(): string
