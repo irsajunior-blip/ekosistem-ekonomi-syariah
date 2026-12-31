@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=39' }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') . '?v=40' }}">
     @include('partials.fitur-baru-css')
 </head>
 <body>
@@ -53,6 +53,7 @@
             <a href="{{ route('halal.panduan') }}" class="{{ request()->routeIs('halal.*') ? 'active' : '' }}" {!! request()->routeIs('halal.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.halal_cert') }}</a>
             <a href="{{ route('umkm-halal.index') }}" class="{{ request()->routeIs('umkm-halal.*') ? 'active' : '' }}" {!! request()->routeIs('umkm-halal.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.local_msme') }}</a>
             <a href="{{ route('kerja-sama.index') }}" class="nav-kerja-sama-hp {{ request()->routeIs('kerja-sama.*') ? 'active' : '' }}" {!! request()->routeIs('kerja-sama.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('footer.partnership') }}</a>
+            <a href="{{ route('tentang.index') }}" class="{{ request()->routeIs('tentang.*') ? 'active' : '' }}" {!! request()->routeIs('tentang.*') ? 'aria-current="page"' : '' !!}>{{ \App\Support\Bahasa::t('nav.about') }}</a>
         </nav>
 
         <details class="nav-menu-mobile" id="nav-menu-mobile">
@@ -75,6 +76,7 @@
                 <a href="{{ route('halal.panduan') }}" class="{{ request()->routeIs('halal.*') ? 'active' : '' }}" {!! request()->routeIs('halal.*') ? 'aria-current="page"' : '' !!}><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'sertifikasi'])</span><span>{{ \App\Support\Bahasa::t('nav.halal_cert') }}</span></a>
                 <a href="{{ route('umkm-halal.index') }}" class="{{ request()->routeIs('umkm-halal.*') ? 'active' : '' }}" {!! request()->routeIs('umkm-halal.*') ? 'aria-current="page"' : '' !!}><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'umkm'])</span><span>{{ \App\Support\Bahasa::t('nav.local_msme') }}</span></a>
                 <a href="{{ route('kerja-sama.index') }}" class="{{ request()->routeIs('kerja-sama.*') ? 'active' : '' }}" {!! request()->routeIs('kerja-sama.*') ? 'aria-current="page"' : '' !!}><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'kerja-sama'])</span><span>{{ \App\Support\Bahasa::t('footer.partnership') }}</span></a>
+                <a href="{{ route('tentang.index') }}" class="{{ request()->routeIs('tentang.*') ? 'active' : '' }}" {!! request()->routeIs('tentang.*') ? 'aria-current="page"' : '' !!}><span class="nav-menu-ikon">@include('partials.ikon', ['nama' => 'tentang'])</span><span>{{ \App\Support\Bahasa::t('nav.about') }}</span></a>
             </div>
         </details>
         <nav class="lang-switch" aria-label="{{ \App\Support\Bahasa::t('lang.label') }}">
@@ -141,6 +143,7 @@
                 <li><a href="{{ route('pasar.index') }}">{{ \App\Support\Bahasa::t('footer.market') }}</a></li>
                 <li><a href="{{ route('edukasi.index') }}">{{ \App\Support\Bahasa::t('footer.education') }}</a></li>
                 <li><a href="{{ route('kerja-sama.index') }}">{{ \App\Support\Bahasa::t('footer.partnership') }}</a></li>
+                <li><a href="{{ route('tentang.index') }}">{{ \App\Support\Bahasa::t('nav.about') }}</a></li>
             </ul>
         </nav>
         <nav class="footer-nav" aria-label="{{ \App\Support\Bahasa::t('footer.features') }}">

@@ -18,6 +18,7 @@ use App\Http\Controllers\PasarController;
 use App\Http\Controllers\ZakatController;
 use App\Http\Controllers\ZiswafController;
 use App\Http\Controllers\KerjasamaController;
+use App\Http\Controllers\TentangController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -97,6 +98,9 @@ Route::get('/panduan-sertifikasi-halal', [HalalUmkmController::class, 'panduan']
 Route::get('/umkm-halal-ponorogo-madiun', [HalalUmkmController::class, 'direktori'])->name('umkm-halal.index');
 
 
+
+// Tentang Kami: penjelasan ekosistem di halaman sendiri
+Route::get('/tentang-kami', [TentangController::class, 'index'])->name('tentang.index');
 
 // Kerja sama & sponsor halal
 Route::get('/kerja-sama', [KerjasamaController::class, 'index'])->name('kerja-sama.index');
