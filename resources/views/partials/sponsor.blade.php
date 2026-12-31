@@ -1,4 +1,4 @@
-{{-- Slot sponsor berlabel jelas. Kosong = ajakan sponsor pertama yang profesional. --}}
+{{-- Slot sponsor berlabel jelas. Kosong = ajakan kemitraan profesional. --}}
 <aside class="sponsor" aria-label="{{ \App\Support\Bahasa::t('sponsor.aria') }}">
   <span class="sponsor-label">{{ \App\Support\Bahasa::t('sponsor.label') }}</span>
   <div class="sponsor-isi">
