@@ -19,9 +19,11 @@ use App\Http\Controllers\ZakatController;
 use App\Http\Controllers\ZiswafController;
 use App\Http\Controllers\KerjasamaController;
 use App\Http\Controllers\TentangController;
+use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 // Pengalih bahasa antarmuka: pilihan tersimpan satu tahun di cookie.
 Route::get('/bahasa/{locale}', function (string $locale) {

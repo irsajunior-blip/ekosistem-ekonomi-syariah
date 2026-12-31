@@ -4,7 +4,19 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Ekosistem Ekonomi Syariah')</title>
-    <meta name="description" content="{{ \App\Support\Bahasa::t('meta.desc') }}">
+    <meta name="description" content="{{ \App\Support\Seo::deskripsi() }}">
+    <link rel="canonical" href="{{ \App\Support\Seo::kanonik() }}">
+    @if(\App\Support\Seo::noindex())<meta name="robots" content="noindex, nofollow">@endif
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ekosistem Syariah — Ekonomi Syariah Indonesia">
+    <meta property="og:title" content="@yield('title', 'Ekosistem Ekonomi Syariah')">
+    <meta property="og:description" content="{{ \App\Support\Seo::deskripsi() }}">
+    <meta property="og:url" content="{{ \App\Support\Seo::kanonik() }}">
+    <meta property="og:image" content="{{ asset('logo.svg') }}">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="@yield('title', 'Ekosistem Ekonomi Syariah')">
+    <meta name="twitter:description" content="{{ \App\Support\Seo::deskripsi() }}">
+    <script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@graph' => [['@type' => 'Organization', 'name' => 'Ekosistem Syariah — Ekonomi Syariah Indonesia', 'url' => url('/'), 'logo' => asset('logo.svg'), 'description' => 'Portal ekosistem ekonomi syariah Indonesia yang tumbuh dari Ponorogo dan melayani Indonesia.'], ['@type' => 'WebSite', 'name' => 'Ekosistem Ekonomi Syariah', 'url' => url('/'), 'inLanguage' => 'id-ID']]], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
     <meta name="theme-color" content="#06281d">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="apple-touch-icon" href="{{ asset('logo.svg') }}">

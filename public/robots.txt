@@ -1,2 +1,7 @@
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /dashboard
+Disallow: /akun/
+Disallow: /verifikasi-email
+
+Sitemap: https://ekosistem-ekonomi-syariah.vercel.app/sitemap.xml
