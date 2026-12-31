@@ -66,6 +66,18 @@ Route::middleware('guest')->group(function () {
     Route::get('/auth/google/callback', [GoogleController::class, 'callback'])->name('google.callback');
 });
 Route::post('/keluar', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+// Membuka /keluar langsung tidak boleh error. Keluar tetap hanya lewat
+// tombol Keluar (POST) demi keamanan, jadi alamat ini mengarahkan ke
+// Dashboard bagi yang sudah masuk dan ke halaman Masuk bagi tamu.
+Route::get('/keluar', function () {
+    if (auth()->check()) {
+        $tujuan = auth()->user()->hasVerifiedEmail() ? 'dashboard' : 'verification.notice';
+        return redirect()->route($tujuan)
+            ->with('status', 'Untuk keluar, gunakan tombol Keluar pada menu akun.');
+    }
+    return redirect()->route('login')
+        ->with('status', 'Anda belum masuk. Silakan masuk terlebih dahulu.');
+})->name('logout.get');
 // Verifikasi email: akun belum terverifikasi hanya dapat membuka halaman
 // ini, mengganti email, mengirim ulang tautan, keluar, atau menghapus akun.
 Route::middleware('auth')->group(function () {
