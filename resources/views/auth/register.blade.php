@@ -5,9 +5,7 @@
 .auth-shell{display:grid;grid-template-columns:1fr;gap:22px;max-width:980px;margin:8px auto 0;align-items:stretch}
 .auth-shell .auth-card{width:100%;text-align:left}
 .auth-shell .auth-card h1{font-size:clamp(1.55rem,4vw,1.9rem);margin-bottom:6px}
-.auth-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
-.auth-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 12px;border-radius:8px;background:var(--surface);border:1px solid #b9c8b6;font-weight:800;color:var(--zamrud-900);white-space:nowrap;box-shadow:none}.auth-back .ikon{width:18px;height:18px}
-.auth-back:hover{text-decoration:none;color:var(--zamrud-800)}
+.auth-top{display:flex;align-items:center;margin-bottom:18px}
 .auth-benefits{position:relative;overflow:hidden;border-radius:14px;color:#fff;border:1px solid rgba(242,201,76,.3);padding:clamp(26px,4.5vw,40px);
   background:var(--zamrud-950);box-shadow:none}
 .auth-benefits h2{color:#fff;font-size:clamp(1.3rem,3.4vw,1.65rem);font-weight:800;max-width:15em;position:relative;z-index:1}
@@ -34,7 +32,6 @@
   <section class="auth-card" aria-labelledby="auth-judul">
     <div class="auth-top">
       @include('partials.logo', ['ukuran' => 'besar', 'tema' => 'terang'])
-      <a class="auth-back" href="{{ route('home') }}"><span>{{ \App\Support\Bahasa::t('nav.home') }}</span></a>
     </div>
     <h1 id="auth-judul">{{ \App\Support\Bahasa::t('reg.h1') }}</h1>
     <p class="auth-sub">{{ \App\Support\Bahasa::t('reg.sub') }}</p>

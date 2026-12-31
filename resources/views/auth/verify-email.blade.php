@@ -64,7 +64,6 @@
           @csrf
           <button class="btn" type="submit">Keluar</button>
       </form>
-      <a class="btn-kembali" href="{{ route('home') }}"><span>Beranda</span></a>
     </div>
 
     <div class="verify-seksi">

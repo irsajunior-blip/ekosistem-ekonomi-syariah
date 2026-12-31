@@ -1107,14 +1107,9 @@ html[dir="rtl"] .sponsor{background-position:left -34px center}
   .data-strip .strip-tanggal,.data-strip .strip-emas{white-space:nowrap}
 }
 
-/* Kepala kartu auth: logo fix tampil utuh, tombol Beranda tidak menutupi brand */
-.auth-top{flex-wrap:wrap}
+/* Kepala kartu auth: logo fix tampil utuh tanpa tombol Beranda
+   (navigasi bawah HP dan menu atas desktop sudah menyediakan Beranda) */
 .auth-top .logo-lockup,.verify-logo .logo-lockup{flex:none;max-width:100%}
 .auth-top .brand-text,.verify-logo .brand-text{flex:none}
 .auth-top .brand-text strong,.auth-top .brand-text small,
 .verify-logo .brand-text strong,.verify-logo .brand-text small{white-space:nowrap}
-.auth-top .auth-back{flex:none}
-@media (max-width:560px){
-  .auth-top{flex-direction:column;align-items:flex-start;gap:12px}
-  .auth-top .auth-back{align-self:flex-start}
-}
