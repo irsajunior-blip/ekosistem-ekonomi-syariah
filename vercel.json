@@ -19,6 +19,10 @@
             "dest": "/public/logos/$1"
         },
         {
+            "src": "/google41333e0a38f505fe\\.html",
+            "dest": "/public/google41333e0a38f505fe.html"
+        },
+        {
             "src": "/(.*)",
             "dest": "/api/index.php"
         }
