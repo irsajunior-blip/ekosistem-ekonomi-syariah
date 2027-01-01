@@ -1,27 +1,27 @@
 {
-  "diperbarui_pada": "2026-12-31T09:50:49+07:00",
-  "diperbarui_teks": "Kamis, 31 Desember 2026 pukul 09.50 WIB",
-  "tanggal_masehi": "Kamis, 31 Desember 2026",
+  "diperbarui_pada": "2027-01-01T07:59:05+07:00",
+  "diperbarui_teks": "Jumat, 1 Januari 2027 pukul 07.59 WIB",
+  "tanggal_masehi": "Jumat, 1 Januari 2027",
   "tanggal_hijriah": {
-    "hari": 21,
+    "hari": 22,
     "bulan": 7,
     "nama_bulan": "Rajab",
     "tahun": 1448,
-    "teks": "21 Rajab 1448 H",
+    "teks": "22 Rajab 1448 H",
     "catatan": "Perhitungan kalender Hijriah (hisab tabular); penetapan resmi awal bulan mengikuti keputusan pemerintah/Kementerian Agama."
   },
   "harga_emas": {
-    "harga_per_gram": 2412000,
+    "harga_per_gram": 2427000,
     "satuan": "Rp/gram (harga dasar emas batangan Antam 1 gram, belum termasuk pajak)",
-    "sumber": "Logam Mulia, PT Aneka Tambang Tbk (Antam), dipantau investor.id",
-    "sumber_url": "https://investor.id/market/467751/harga-emas-antam-antm-terus-merosotbuybackikut-melorot",
-    "tanggal_harga": "2026-12-31",
-    "tanggal_harga_teks": "Kamis, 31 Desember 2026"
+    "sumber": "Logam Mulia, PT Aneka Tambang Tbk (Antam), dipantau ANTARA",
+    "sumber_url": "https://jawawa.id/newsitem/antam-gold-priced-at-rp2-427-million-per-gram-on-the-first-day-of-2027-1798764664",
+    "tanggal_harga": "2027-01-01",
+    "tanggal_harga_teks": "Jumat, 1 Januari 2027"
   },
   "status_pembaruan_terakhir": {
-    "harga_emas": "berhasil via pemberitaan terverifikasi berbasis laman Logam Mulia (investor.id, 31 Desember 2026) setelah fetch langsung ditolak HTTP 403; tinjauan ulang 09.50 WIB mempertahankan harga terverifikasi hari ini",
-    "dijalankan_oleh": "Update harian terjadwal Muse (scripts/update-harian.py + verifikasi pemberitaan + tinjauan 25 lembaga)"
+    "harga_emas": "berhasil via pemberitaan ANTARA berbasis laman Logam Mulia (1 Januari 2027 pukul 07.00 WIB, naik Rp2.000 dari Rp2.425.000) setelah fetch langsung ditolak HTTP 403",
+    "dijalankan_oleh": "Update harian terjadwal Muse (scripts/update-harian.py + verifikasi pemberitaan + tinjauan lembaga/Jejak/UMKM/Radar)"
   },
   "jadwal": "Otomatis setiap pagi WIB; hasilnya di-push ke GitHub main, Vercel auto-deploy, lalu diverifikasi tampil di situs live.",
-  "peninjauan_lembaga": "25 lembaga ditinjau 31 Desember 2026 terhadap situs resmi masing-masing: nama dan tautan resmi tidak berubah; 21 situs terkonfirmasi langsung, 4 terhalang proteksi bot (BTPN Syariah, Bank Aladin Syariah, IDX Islamic, ALAMI) terverifikasi nama/domainnya dari dokumen resmi dan indeks situs resmi."
+  "peninjauan_lembaga": "50 lembaga ditinjau 1 Januari 2027 terhadap situs resmi masing-masing: nama dan tautan resmi tidak berubah; 34 situs terkonfirmasi langsung, 14 terhalang proteksi bot/putus koneksi terverifikasi nama/domainnya dari indeks dan dokumen resmi, 2 situs (Duha Syariah, LBS Urun Dana) tidak terjangkau sehingga tanggal tinjaunya tetap 31 Desember 2026. Jejak 36 entri, UMKM Halal 26 entri, dan Radar Syariah ditinjau hari yang sama; 2 info BPJPH baru ditambahkan ke Radar."
 }

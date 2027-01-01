@@ -10,15 +10,15 @@ namespace App\Data;
  * kecamatan persis seperti tertulis pada sumber, layanan singkat,
  * URL resmi bila ada, dan URL sumber verifikasi ('sumber_url').
  * Alamat kantor dapat berubah; sebelum berkunjung, cek kembali
- * melalui URL resmi lembaga. Data diperiksa pada 31 Desember 2026;
+ * melalui URL resmi lembaga. Data diperiksa pada 1 Januari 2027;
  * tanggal pemeriksaan terakhir tercantum per entri ('diperiksa').
  */
 class JejakLokal
 {
-    public const TANGGAL_AKSES = '31 Desember 2026';
+    public const TANGGAL_AKSES = '1 Januari 2027';
 
     /** Tanggal penambahan/pembaruan entri terakhir. */
-    public const TANGGAL_PEMBARUAN = '31 Desember 2026';
+    public const TANGGAL_PEMBARUAN = '1 Januari 2027';
 
     public const KATEGORI = [
         'perbankan' => 'Perbankan Syariah',
@@ -105,7 +105,7 @@ class JejakLokal
                 'url' => 'https://bmtberingharjo.com/',
                 'sumber' => 'Buku Saku Anggota KSPPS BMT Beringharjo, daftar kantor cabang',
                 'sumber_url' => 'https://anyflip.com/mnnom/ghom/basic',
-                'diperiksa' => '31 Desember 2026',
+                'diperiksa' => '1 Januari 2027',
             ],
 
             // ---------- Kabupaten Ponorogo: ZISWAF ----------
@@ -211,7 +211,7 @@ class JejakLokal
                 'url' => 'https://darulhudamayak.net/',
                 'sumber' => 'Jurnal Al-Muraqabah UIN Kediri (2024), lokasi penelitian Pondok Pesantren Darul Huda',
                 'sumber_url' => 'https://jurnalfebi.uinkediri.ac.id/index.php/muraqobah/article/download/1813/677',
-                'diperiksa' => '31 Desember 2026',
+                'diperiksa' => '1 Januari 2027',
             ],
             [
                 'slug' => 'universitas-muhammadiyah-ponorogo', 'nama' => 'Universitas Muhammadiyah Ponorogo', 'singkatan' => 'UMPO',
@@ -222,7 +222,7 @@ class JejakLokal
                 'url' => 'https://www.umpo.ac.id',
                 'sumber' => 'Dokumen kerja sama resmi Universitas Muhammadiyah Ponorogo (sikerma.umpo.ac.id)',
                 'sumber_url' => 'https://sikerma.umpo.ac.id/file/1787802412.docx',
-                'diperiksa' => '31 Desember 2026',
+                'diperiksa' => '1 Januari 2027',
             ],
             [
                 'slug' => 'masjid-jami-tegalsari', 'nama' => 'Masjid Jami\' Tegalsari', 'singkatan' => 'Masjid Tegalsari',
@@ -233,7 +233,7 @@ class JejakLokal
                 'url' => null,
                 'sumber' => 'Pemerintah Kabupaten Ponorogo (ponorogo.go.id), 4 April 2023',
                 'sumber_url' => 'https://ponorogo.go.id/2023/04/04/masjid-jami-tegalsari-ponorogo-perpaduan-nuansa-spritual-dan-kultural-bangunan-abad-ke-18/',
-                'diperiksa' => '31 Desember 2026',
+                'diperiksa' => '1 Januari 2027',
             ],
 
             // ---------- Kota Madiun: Perbankan & Gadai Syariah ----------
@@ -297,7 +297,7 @@ class JejakLokal
                 'url' => 'https://bmtberingharjo.com/',
                 'sumber' => 'Buku Saku Anggota KSPPS BMT Beringharjo, daftar kantor cabang',
                 'sumber_url' => 'https://anyflip.com/mnnom/ghom/basic',
-                'diperiksa' => '31 Desember 2026',
+                'diperiksa' => '1 Januari 2027',
             ],
 
             // ---------- Kota Madiun: ZISWAF ----------
@@ -341,7 +341,7 @@ class JejakLokal
                 'url' => 'https://www.instagram.com/lazisnu_kotamadiun',
                 'sumber' => 'Skripsi IAIN Kediri, tabel data lembaga zakat di Kota Madiun',
                 'sumber_url' => 'https://etheses.iainkediri.ac.id/14979/2/934206619_bab1.pdf',
-                'diperiksa' => '31 Desember 2026',
+                'diperiksa' => '1 Januari 2027',
             ],
             [
                 'slug' => 'stainu-madiun', 'nama' => 'Sekolah Tinggi Agama Islam Nahdlatul Ulama Madiun', 'singkatan' => 'STAINU Madiun',
@@ -352,7 +352,7 @@ class JejakLokal
                 'url' => 'https://stainumadiun.ac.id',
                 'sumber' => 'Jurnal resmi STAINU Madiun (ejournal.stainumadiun.ac.id), alamat LPPM',
                 'sumber_url' => 'https://ejournal.stainumadiun.ac.id/index.php/opinia/publication-ethics',
-                'diperiksa' => '31 Desember 2026',
+                'diperiksa' => '1 Januari 2027',
             ],
             [
                 'slug' => 'masjid-agung-baitul-hakim-kota-madiun', 'nama' => 'Masjid Agung Baitul Hakim Kota Madiun', 'singkatan' => 'Masjid Agung Madiun',
@@ -363,7 +363,7 @@ class JejakLokal
                 'url' => null,
                 'sumber' => 'Direktori masjid DKM.or.id, profil Masjid Agung Baitul Hakim',
                 'sumber_url' => 'https://dkm.or.id/dkm/169321/baitul-hakim-a90e9a32f0f6c058aae704e8ee268995',
-                'diperiksa' => '31 Desember 2026',
+                'diperiksa' => '1 Januari 2027',
             ],
             [
                 'slug' => 'kawasan-ekosistem-halal-prc-psc-kota-madiun', 'nama' => 'Kawasan Ekosistem Halal Pahlawan Religi Center dan Pahlawan Street Center', 'singkatan' => 'Ekosistem Halal PRC dan PSC',
@@ -374,7 +374,7 @@ class JejakLokal
                 'url' => 'https://madiunkota.go.id/berita/2026/05/08/perkuat-ekonomi-daerah-plt-wali-kota-kembangkan-ekosistem-halal',
                 'sumber' => 'Pemerintah Kota Madiun (madiunkota.go.id), 8 Mei 2026',
                 'sumber_url' => 'https://madiunkota.go.id/berita/2026/05/08/perkuat-ekonomi-daerah-plt-wali-kota-kembangkan-ekosistem-halal',
-                'diperiksa' => '31 Desember 2026',
+                'diperiksa' => '1 Januari 2027',
             ],
 
             // ---------- Kabupaten Madiun ----------
@@ -417,7 +417,7 @@ class JejakLokal
                 'url' => 'https://bmtberingharjo.com/',
                 'sumber' => 'Skripsi UIN Sunan Ampel Surabaya (2022) tentang praktik musyarakah di BMT Beringharjo Cabang Caruban',
                 'sumber_url' => 'https://digilib.uinsa.ac.id/id/eprint/54448/2/Della%20Elvidya%20Lista_C02218012%20ok.pdf',
-                'diperiksa' => '31 Desember 2026',
+                'diperiksa' => '1 Januari 2027',
             ],
             [
                 'slug' => 'laznas-nurul-hayat-madiun', 'nama' => 'LAZNAS Nurul Hayat Madiun', 'singkatan' => 'Nurul Hayat Madiun',
@@ -428,7 +428,7 @@ class JejakLokal
                 'url' => 'https://nurulhayat.org',
                 'sumber' => 'Aqiqah Nurul Hayat (aqiqahnurulhayat.com), alamat Kantor Cabang Madiun',
                 'sumber_url' => 'https://aqiqahnurulhayat.com/aqiqah-madiun/',
-                'diperiksa' => '31 Desember 2026',
+                'diperiksa' => '1 Januari 2027',
             ],
             [
                 'slug' => 'mahad-umar-bin-khattab-madiun', 'nama' => 'Ma\'had Umar bin Khattab Madiun', 'singkatan' => 'Ma\'had UBK Madiun',
@@ -439,7 +439,7 @@ class JejakLokal
                 'url' => 'https://sites.google.com/view/ubkmadiun',
                 'sumber' => 'Situs resmi Ma\'had Umar bin Khattab Madiun',
                 'sumber_url' => 'https://sites.google.com/view/ubkmadiun',
-                'diperiksa' => '31 Desember 2026',
+                'diperiksa' => '1 Januari 2027',
             ],
         ];
     }

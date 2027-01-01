@@ -9,7 +9,7 @@ namespace App\Data;
  * dicantumkan: nama resmi, peran, layanan/produk nyata, dan tautan resmi.
  * Statistik, angka penggalangan, dan progres program TIDAK ditampilkan
  * karena berubah-ubah dan harus dicek langsung di situs resmi lembaga.
- * Data diperiksa pada 31 Desember 2026 dan ditinjau manual berkala;
+ * Data diperiksa pada 1 Januari 2027 dan ditinjau manual berkala;
  * tanggal pemeriksaan terakhir tercantum per lembaga ('diperiksa').
  * Logo resmi tiap lembaga ada di LogoLembaga (URL dari domain resmi
  * lembaga, terverifikasi hidup); lembaga tanpa logo terverifikasi
@@ -18,7 +18,7 @@ namespace App\Data;
  */
 class Lembaga
 {
-    public const TANGGAL_AKSES = '31 Desember 2026';
+    public const TANGGAL_AKSES = '1 Januari 2027';
 
     public const KATEGORI = [
         'regulator' => 'Regulator & Fatwa',
@@ -457,6 +457,7 @@ class Lembaga
                 'layanan' => ['Pendanaan syariah (P2P)', 'Pembiayaan usaha syariah'],
                 'url' => 'https://duhasyariah.com',
                 'sumber' => 'Direktori penyelenggara fintech OJK',
+                'diperiksa' => '31 Desember 2026',
             ],
             [
                 'slug' => 'lbs-urun-dana', 'nama' => 'PT LBS Urun Dana', 'singkatan' => 'LBS Urun Dana',
@@ -466,6 +467,7 @@ class Lembaga
                 'layanan' => ['Securities crowdfunding syariah', 'Penawaran sukuk UMKM', 'Investasi efek syariah urun dana'],
                 'url' => 'https://lbsurundana.com',
                 'sumber' => 'Publikasi OJK & kajian SCF syariah KNEKS',
+                'diperiksa' => '31 Desember 2026',
             ],
             [
                 'slug' => 'bizhare', 'nama' => 'PT Investasi Digital Nusantara', 'singkatan' => 'Bizhare',

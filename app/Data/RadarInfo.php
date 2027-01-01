@@ -8,7 +8,7 @@ namespace App\Data;
  * Hanya item yang terverifikasi dari sumber resmi (mui.or.id,
  * dsnmui.or.id, ojk.go.id, bpjph.halal.go.id) yang dicantumkan, lengkap
  * dengan tanggal dan tautan sumbernya agar pengunjung dapat memeriksa
- * langsung. Data diperiksa pada 31 Desember 2026 dan ditinjau manual
+ * langsung. Data diperiksa pada 1 Januari 2027 dan ditinjau manual
  * berkala; angka dan kebijakan dapat berubah mengikuti sumber resmi.
  *
  * Setiap item juga memuat tanggal_iso (untuk pengurutan arsip;
@@ -18,7 +18,7 @@ namespace App\Data;
  */
 class RadarInfo
 {
-    public const TANGGAL_AKSES = '31 Desember 2026';
+    public const TANGGAL_AKSES = '1 Januari 2027';
 
     public static function all(): array
     {
@@ -89,6 +89,24 @@ class RadarInfo
     public static function halalTerbaru(): array
     {
         return [
+            [
+                'judul' => 'Kepala BPJPH melantik 15 pejabat untuk memperkuat pengawasan Jaminan Produk Halal',
+                'tanggal' => '31 Desember 2026',
+                'tanggal_iso' => '2026-12-31',
+                'ringkasan' => 'Kepala BPJPH Ahmad Haikal Hasan melantik 15 pejabat administrator, pengawas, dan fungsional di Jakarta pada Kamis, 31 Desember 2026. Pelantikan ini diarahkan untuk memperkuat kapasitas kelembagaan dan sumber daya manusia agar tata kelola, pelayanan, pembinaan, serta pengawasan Jaminan Produk Halal berjalan lebih efektif.',
+                'url' => 'https://bpjph.halal.go.id/read/kepala-bpjph-lantik-15-pejabat-perkuat-kapasitas-organisasi-dan-pengawasan-jaminan-produk-halal',
+                'materi' => ['sertifikasi-halal'],
+                'sumber' => 'Situs resmi BPJPH (bpjph.halal.go.id)',
+            ],
+            [
+                'judul' => 'BPJPH evaluasi proses layanan sertifikasi halal dan sidang fatwa',
+                'tanggal' => '29 sampai 30 Desember 2026',
+                'tanggal_iso' => '2026-12-30',
+                'ringkasan' => 'BPJPH mengevaluasi proses layanan sertifikasi halal dan pelaksanaan sidang fatwa penetapan kehalalan produk bersama Komite Fatwa Produk Halal di Banten pada 29 sampai 30 Desember 2026. Evaluasi mencakup tahapan pengajuan, pemeriksaan, penetapan kehalalan, standar waktu layanan, sistem informasi, serta fasilitasi sertifikasi halal dan sertifikasi halal mandiri.',
+                'url' => 'https://bpjph.halal.go.id/read/perkuat-layanan-sertifikasi-halal-bpjph-evaluasi-proses-layanan-dan-sidang-fatwa',
+                'materi' => ['sertifikasi-halal'],
+                'sumber' => 'Situs resmi BPJPH (bpjph.halal.go.id)',
+            ],
             [
                 'judul' => 'Laboratorium Halal BPJPH menerima hibah peralatan RT-PCR dari LPS',
                 'tanggal' => '30 Desember 2026',
